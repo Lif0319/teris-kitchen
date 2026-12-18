@@ -5,7 +5,7 @@
  */
 
 const GEMINI_ENDPOINT =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
 
 const ALLOWED_CATEGORIES = ["主菜", "副菜", "汁物", "ご飯・麺", "スイーツ", "時短"];
 const ALLOWED_TAGS = ["フライパンだけ", "レンジだけ", "火を使わない"];
