@@ -116,6 +116,7 @@ async function main() {
 
       try {
         const normalized = await normalizeExternalRecipeWithGemini(rawItem, { date: today });
+        if (!normalized.image_url) continue;
         existingIds.add(normalized.id);
         if (normalized.source_url) existingUrls.add(normalized.source_url);
         newlyAdded.push(normalized);
@@ -134,9 +135,9 @@ async function main() {
     });
   }
 
-  // 3. AI生成（キーがあれば毎日1品追加、または外部0件時のフォールバック）
+  // 3. AI生成（写真なしのAI単体生成はデフォルトOFF。必要な場合のみ ENABLE_AI_RECIPE=true で有効化）
   const shouldGenerateAi =
-    process.env.ENABLE_AI_RECIPE !== "false" && Boolean(process.env.GEMINI_API_KEY);
+    process.env.ENABLE_AI_RECIPE === "true" && Boolean(process.env.GEMINI_API_KEY);
 
   if (shouldGenerateAi) {
     const aiRes = await generateDailyAiRecipe({
@@ -168,8 +169,10 @@ async function main() {
     });
   }
 
-  // 4. recipes.json 書き出し（新着を先頭へ）
-  const merged = deduplicateRecipes([...newlyAdded, ...baseRecipes]);
+  // 4. recipes.json 書き出し（写真があるレシピのみ保持・新着順）
+  const merged = deduplicateRecipes([...newlyAdded, ...baseRecipes])
+    .filter((r) => Boolean(r.image_url && String(r.image_url).startsWith("https://")))
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   await fs.writeFile(RECIPES_PATH, JSON.stringify(merged, null, 2) + "\n", "utf-8");
   console.log(`recipes.json 更新完了: 合計 ${merged.length}件（今回追加 ${newlyAdded.length}件）`);
 

@@ -25,16 +25,19 @@
       <!-- PC用ナビゲーション -->
       <nav class="desktop-nav" aria-label="メインメニュー">
         <button type="button" class="nav-btn is-active" data-view="recipes">
-          <span aria-hidden="true">📖</span> レシピ
+          <span aria-hidden="true">🔍</span> さがす
         </button>
         <button type="button" class="nav-btn" data-view="favorites">
           <span aria-hidden="true">❤️</span> お気に入り <span class="badge-count" id="desktop-fav-count">0</span>
         </button>
         <button type="button" class="nav-btn" data-view="shopping">
-          <span aria-hidden="true">🛒</span> 買い物リスト <span class="badge-count" id="desktop-shop-count">0</span>
+          <span aria-hidden="true">🛒</span> 買い物 <span class="badge-count" id="desktop-shop-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="fridge">
+          <span aria-hidden="true">🧊</span> 冷蔵庫 <span class="badge-count" id="desktop-fridge-count">0</span>
         </button>
         <button type="button" class="nav-btn" data-view="gacha">
-          <span aria-hidden="true">🎲</span> 今日のガチャ
+          <span aria-hidden="true">🎲</span> ガチャ
         </button>
       </nav>
     </div>
@@ -52,7 +55,7 @@
               type="search"
               id="search-input"
               class="search-input"
-              placeholder="食材・料理名で検索（例：豚バラ 大根）"
+              placeholder="つかいたい食材は？"
               autocomplete="off"
               aria-label="レシピ検索"
             />
@@ -131,6 +134,9 @@
             <button type="button" id="copy-shopping-btn" class="btn btn-primary btn-sm">
               📋 コピー
             </button>
+            <button type="button" id="move-to-fridge-btn" class="btn btn-secondary btn-sm">
+              🧊 購入済みを冷蔵庫へ
+            </button>
             <button type="button" id="clear-checked-btn" class="btn btn-outline btn-sm">
               購入済みを削除
             </button>
@@ -163,6 +169,55 @@
         </form>
 
         <div id="shopping-list-container" class="shopping-groups"></div>
+      </div>
+    </section>
+
+    <!-- 冷蔵庫 ビュー -->
+    <section id="view-fridge" class="view-section" aria-label="冷蔵庫" hidden>
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">🧊 冷蔵庫の食材</h2>
+            <p class="panel-desc">ストック管理・作った料理から使った食材を消せます</p>
+          </div>
+          <div class="shopping-actions">
+            <button type="button" id="fridge-search-recipes-btn" class="btn btn-primary btn-sm">
+              🍳 ある食材で作れるレシピ
+            </button>
+            <button type="button" id="clear-all-fridge-btn" class="btn btn-danger-outline btn-sm">
+              全削除
+            </button>
+          </div>
+        </div>
+
+        <form id="manual-fridge-form" class="manual-add-form">
+          <input
+            type="text"
+            id="fridge-item-name"
+            class="text-input"
+            placeholder="食材名（例：豚バラ）"
+            required
+            maxlength="60"
+            aria-label="冷蔵庫に追加する食材名"
+          />
+          <input
+            type="text"
+            id="fridge-item-amount"
+            class="text-input text-input-sm"
+            placeholder="量・メモ"
+            maxlength="30"
+            aria-label="量やメモ"
+          />
+          <input
+            type="date"
+            id="fridge-item-expiry"
+            class="text-input text-input-date"
+            aria-label="賞味期限（任意）"
+          />
+          <button type="submit" class="btn btn-secondary">追加</button>
+        </form>
+
+        <div id="fridge-list-container" class="shopping-groups"></div>
       </div>
     </section>
 
@@ -230,8 +285,8 @@
   <!-- スマホ用下部タブバー -->
   <nav class="bottom-nav" aria-label="モバイルナビゲーション">
     <button type="button" class="bottom-nav-btn is-active" data-view="recipes">
-      <span class="bottom-nav-icon" aria-hidden="true">📖</span>
-      <span class="bottom-nav-label">レシピ</span>
+      <span class="bottom-nav-icon" aria-hidden="true">🔍</span>
+      <span class="bottom-nav-label">さがす</span>
     </button>
     <button type="button" class="bottom-nav-btn" data-view="favorites">
       <span class="bottom-nav-icon" aria-hidden="true">❤️</span>
@@ -243,6 +298,11 @@
       <span class="bottom-nav-label">買い物</span>
       <span class="bottom-badge" id="mobile-shop-count" hidden>0</span>
     </button>
+    <button type="button" class="bottom-nav-btn" data-view="fridge">
+      <span class="bottom-nav-icon" aria-hidden="true">🧊</span>
+      <span class="bottom-nav-label">冷蔵庫</span>
+      <span class="bottom-badge" id="mobile-fridge-count" hidden>0</span>
+    </button>
     <button type="button" class="bottom-nav-btn" data-view="gacha">
       <span class="bottom-nav-icon" aria-hidden="true">🎲</span>
       <span class="bottom-nav-label">ガチャ</span>
@@ -252,21 +312,17 @@
   <!-- レシピ詳細モーダル -->
   <div id="recipe-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-dialog" role="document">
-      <div class="modal-sticky-header">
-        <div class="modal-header-left">
-          <span id="modal-category-badge" class="pill pill-cat"></span>
-          <span id="modal-source-badge" class="pill pill-source"></span>
-        </div>
+      <div class="modal-floating-header">
+        <button type="button" id="modal-close-btn" class="btn-float-circle" aria-label="閉じる">
+          ‹
+        </button>
         <div class="modal-header-actions">
-          <button type="button" id="modal-wakelock-btn" class="btn-icon-text" aria-pressed="false" title="画面スリープ防止">
+          <button type="button" id="modal-wakelock-btn" class="btn-float-pill" aria-pressed="false" title="画面スリープ防止">
             <span aria-hidden="true">💡</span>
             <span id="modal-wakelock-label">スリープ防止 OFF</span>
           </button>
-          <button type="button" id="modal-fav-btn" class="btn-icon" aria-label="お気に入りに追加" aria-pressed="false">
+          <button type="button" id="modal-fav-btn" class="btn-float-circle" aria-label="お気に入りに追加" aria-pressed="false">
             🤍
-          </button>
-          <button type="button" id="modal-close-btn" class="btn-icon" aria-label="閉じる">
-            ✕
           </button>
         </div>
       </div>

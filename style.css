@@ -1,20 +1,20 @@
 :root {
-  --bg: #fffaf5;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-soft: #fff3e8;
-  --border: #f0dfd0;
-  --text: #2e241f;
-  --text-muted: #706057;
-  --primary: #e86a33;
-  --primary-hover: #d35822;
-  --primary-soft: #fdebe2;
+  --surface-soft: #f7f5f2;
+  --border: #ebebeb;
+  --text: #222222;
+  --text-muted: #767676;
+  --primary: #ff8b00;
+  --primary-hover: #e57a00;
+  --primary-soft: #fff3e0;
   --accent-green: #2e7d57;
   --accent-green-soft: #e6f4ec;
   --danger: #c93b3b;
-  --shadow-sm: 0 2px 8px rgba(46, 36, 31, 0.06);
-  --shadow-md: 0 8px 24px rgba(46, 36, 31, 0.12);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.14);
   --radius-sm: 8px;
-  --radius-md: 14px;
+  --radius-md: 12px;
   --radius-lg: 20px;
   --bottom-nav-h: 64px;
 }
@@ -59,8 +59,8 @@ body.modal-open {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 250, 245, 0.94);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -158,13 +158,10 @@ body.modal-open {
   display: none;
 }
 
-/* 検索パネル */
+/* 検索パネル（クックパッド風の枠なしスッキリ配置） */
 .search-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 12px;
-  box-shadow: var(--shadow-sm);
+  background: transparent;
+  padding: 2px 0 6px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -184,23 +181,24 @@ body.modal-open {
 
 .search-icon {
   position: absolute;
-  left: 12px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
   font-size: 0.95rem;
   pointer-events: none;
+  opacity: 0.65;
 }
 
 .search-input {
   width: 100%;
-  padding: 10px 12px 10px 36px;
-  border: 1.5px solid var(--border);
+  padding: 11px 14px 11px 38px;
+  border: 1px solid #e5e5e5;
   border-radius: 999px;
-  font-size: 0.92rem;
-  background: var(--bg);
+  font-size: 0.94rem;
+  background: #f3f3f3;
   color: var(--text);
   outline: none;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, background 0.15s;
 }
 
 .search-input:focus {
@@ -369,13 +367,12 @@ body.modal-open {
 
 .recipe-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  display: block;
+  background: #f5f5f5;
+  border: none;
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
 }
@@ -389,7 +386,7 @@ body.modal-open {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: linear-gradient(135deg, #ffd8b8 0%, #ffeede 100%);
+  background: linear-gradient(135deg, #ffe0c2 0%, #fff2e6 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -404,10 +401,10 @@ body.modal-open {
 }
 
 .card-emoji-fallback {
-  font-size: 2.6rem;
+  font-size: 2.3rem;
   line-height: 1;
   user-select: none;
-  margin-bottom: 34px;
+  margin-bottom: 38px;
 }
 
 /* 写真・カード下部グラデーション＋白文字タイトル */
@@ -688,6 +685,59 @@ body.modal-open {
   flex: 0 1 100px;
 }
 
+.text-input-date {
+  flex: 0 1 142px;
+}
+
+.expiry-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #f3f3f3;
+  color: #555;
+}
+
+.expiry-badge.is-soon {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.expiry-badge.is-expired {
+  background: #fde2e2;
+  color: #b91c1c;
+}
+
+.cook-consume-box {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f7f5f2;
+  border: 1px solid var(--border);
+}
+
+.cook-consume-title {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.cook-consume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.cook-consume-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
 .shopping-groups {
   display: flex;
   flex-direction: column;
@@ -838,7 +888,7 @@ body.modal-open {
   border-radius: 999px;
   box-shadow: 0 8px 28px rgba(46, 36, 31, 0.14);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   padding: 0 6px;
 }
 
@@ -908,9 +958,10 @@ body.modal-open {
 }
 
 .modal-dialog {
+  position: relative;
   width: 100%;
-  max-width: 720px;
-  max-height: 92vh;
+  max-width: 680px;
+  max-height: 94vh;
   background: var(--surface);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   display: flex;
@@ -919,88 +970,109 @@ body.modal-open {
   box-shadow: var(--shadow-md);
 }
 
-.modal-sticky-header {
+.modal-floating-header {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  flex-shrink: 0;
+  pointer-events: none;
 }
 
-.modal-header-left {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  min-width: 0;
+.modal-floating-header > * {
+  pointer-events: auto;
 }
 
 .modal-header-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
-.btn-icon {
-  width: 36px;
-  height: 36px;
+.btn-float-circle {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #222;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
 }
 
-.btn-icon-text {
+.btn-float-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 10px;
+  padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  color: #444;
   font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
 }
 
-.btn-icon-text.is-on {
-  background: var(--accent-green-soft);
+.btn-float-pill.is-on {
+  background: var(--accent-green);
   border-color: var(--accent-green);
-  color: var(--accent-green);
+  color: #fff;
 }
 
-.btn-icon-text:disabled {
-  opacity: 0.55;
+.btn-float-pill:disabled {
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
 .modal-body {
-  padding: 16px;
+  padding: 0 0 28px;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.modal-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
+  background: linear-gradient(135deg, #ffe0c2 0%, #fff2e6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.modal-content-pad {
+  padding: 16px 16px 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.modal-media {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #ffe9d6 0%, #fff4eb 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+.modal-desc-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #f7f5f2;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: #444;
 }
 
 .modal-media img {
@@ -1153,27 +1225,26 @@ body.modal-open {
 
 .step-item {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
-  background: var(--bg);
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  font-size: 0.92rem;
+  background: transparent;
+  padding: 6px 2px;
+  font-size: 0.94rem;
 }
 
 .step-num {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--primary);
+  background: #4b4b4b;
   color: #fff;
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 .tips-box {
