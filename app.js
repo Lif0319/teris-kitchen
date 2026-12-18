@@ -1,0 +1,1250 @@
+(() => {
+  "use strict";
+
+  const PAGE_SIZE = 30;
+  const STORAGE_KEYS = {
+    FAVORITES: "teris_kitchen_favorites_v1",
+    SHOPPING: "teris_kitchen_shopping_v1",
+  };
+
+  // メモリフォールバック付き localStorage ラッパー
+  const memoryFallback = new Map();
+  const safeStorage = {
+    get(key, defaultValue) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (raw === null) return defaultValue;
+        return JSON.parse(raw);
+      } catch {
+        return memoryFallback.has(key) ? memoryFallback.get(key) : defaultValue;
+      }
+    },
+    set(key, value) {
+      memoryFallback.set(key, value);
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // プライベートブラウズや容量超過時はメモリ上で動作継続
+      }
+    },
+  };
+
+  // HTMLエスケープ（XSS対策）
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // https:// スキーム検証
+  function isSafeHttpsUrl(value) {
+    if (!value || typeof value !== "string") return false;
+    try {
+      const url = new URL(value.trim());
+      return url.protocol === "https:";
+    } catch {
+      return false;
+    }
+  }
+
+  // 表記ゆれ吸収（全角→半角、カタカナ→ひらがな、代表漢字→ひらがな）
+  const SYNONYM_MAP = [
+    [/玉ねぎ|玉葱/g, "たまねぎ"],
+    [/長ねぎ|長葱|白ねぎ|白葱|葱/g, "ねぎ"],
+    [/人参/g, "にんじん"],
+    [/大根/g, "だいこん"],
+    [/白菜/g, "はくさい"],
+    [/じゃが芋|馬鈴薯/g, "じゃがいも"],
+    [/さつまいも|薩摩芋/g, "さつまいも"],
+    [/豚ばら|豚バラ/g, "ぶたばら"],
+    [/豚ひき肉|豚挽き肉|豚挽肉/g, "ぶたひきにく"],
+    [/鶏もも|鳥もも|鶏モモ/g, "とりもも"],
+    [/鶏むね|鳥むね|鶏胸/g, "とりむね"],
+    [/醤油/g, "しょうゆ"],
+    [/砂糖/g, "さとう"],
+    [/生姜/g, "しょうが"],
+    [/大蒜|にんにく/g, "にんにく"],
+    [/玉子|卵/g, "たまご"],
+    [/豆腐/g, "とうふ"],
+    [/胡麻/g, "ごま"],
+    [/味噌/g, "みそ"],
+    [/胡椒/g, "こしょう"],
+    [/茄子/g, "なす"],
+    [/南瓜/g, "かぼちゃ"],
+    [/蕪/g, "かぶ"],
+  ];
+
+  function normalizeText(value) {
+    let text = String(value ?? "").normalize("NFKC").toLowerCase();
+    // カタカナ -> ひらがな
+    text = text.replace(/[\u30a1-\u30f6]/g, (ch) =>
+      String.fromCharCode(ch.charCodeAt(0) - 0x60)
+    );
+    for (const [pattern, replacement] of SYNONYM_MAP) {
+      text = text.replace(pattern, replacement);
+    }
+    return text.trim();
+  }
+
+  // 今日の日付 (JST YYYY-MM-DD)
+  function getTodayJst() {
+    const now = new Date();
+    const jst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+    return jst.toISOString().slice(0, 10);
+  }
+
+  // 材料・手順・タグのパース正規化
+  function parseIngredients(raw) {
+    if (Array.isArray(raw)) {
+      return raw
+        .map((item) => ({
+          name: String(item?.name ?? "").trim(),
+          amount: String(item?.amount ?? "").trim(),
+        }))
+        .filter((item) => item.name);
+    }
+    if (typeof raw === "string") {
+      return raw
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => {
+          const idx = line.indexOf(":");
+          if (idx === -1) return { name: line, amount: "" };
+          return {
+            name: line.slice(0, idx).trim(),
+            amount: line.slice(idx + 1).trim(),
+          };
+        })
+        .filter((item) => item.name);
+    }
+    return [];
+  }
+
+  function parseSteps(raw) {
+    if (Array.isArray(raw)) {
+      return raw.map((s) => String(s ?? "").trim()).filter(Boolean);
+    }
+    if (typeof raw === "string") {
+      return raw
+        .split(/\r?\n/)
+        .map((line) => line.replace(/^(\d+[.)．]|[①-⑳])\s*/, "").trim())
+        .filter(Boolean);
+    }
+    return [];
+  }
+
+  function parseTags(raw) {
+    if (Array.isArray(raw)) {
+      return raw.map((t) => String(t ?? "").trim()).filter(Boolean);
+    }
+    if (typeof raw === "string") {
+      return raw
+        .split(/[,、]/)
+        .map((t) => t.trim())
+        .filter(Boolean);
+    }
+    return [];
+  }
+
+  // 分量スケーリング（1/2, 2〜3枚, 適量 などのエッジケース対応）
+  function formatScaledNumber(num) {
+    if (!Number.isFinite(num) || num <= 0) return "";
+    const rounded = Math.round(num * 100) / 100;
+    return Number.isInteger(rounded) ? String(rounded) : String(parseFloat(rounded.toFixed(2)));
+  }
+
+  function scaleAmount(amountStr, factor) {
+    const raw = String(amountStr ?? "").trim();
+    if (!raw || factor === 1) return raw;
+    if (/(適量|少々|お好み|ひとつまみ|適宜|好きなだけ)/.test(raw)) {
+      return raw;
+    }
+
+    const normalized = raw.normalize("NFKC");
+    // 分数 (例: 1/2) または 小数・整数 (例: 1.5, 180) にマッチ
+    const replaced = normalized.replace(/(\d+)\s*\/\s*(\d+)|(\d+(?:\.\d+)?)/g, (match, num, den, dec) => {
+      if (num !== undefined && den !== undefined) {
+        const denom = Number(den);
+        if (!denom) return match;
+        const val = (Number(num) / denom) * factor;
+        return formatScaledNumber(val) || match;
+      }
+      const val = Number(dec) * factor;
+      return Number.isFinite(val) ? formatScaledNumber(val) || match : match;
+    });
+
+    return replaced;
+  }
+
+  // 買い物リストの売り場カテゴリ自動仕分け
+  const AISLE_RULES = [
+    {
+      aisle: "肉・魚",
+      keywords: [
+        "豚", "鶏", "牛", "ひき肉", "挽肉", "ベーコン", "ハム", "ソーセージ", "ウインナー",
+        "ささみ", "レバー", "鮭", "さけ", "サケ", "鯖", "さば", "サバ", "ツナ", "ぶり",
+        "ブリ", "たら", "タラ", "えび", "エビ", "いか", "イカ", "たこ", "タコ", "あさり",
+        "しらす", "ちくわ", "かまぼこ", "魚", "肉",
+      ],
+    },
+    {
+      aisle: "野菜",
+      keywords: [
+        "大根", "白菜", "玉ねぎ", "ねぎ", "にんじん", "人参", "キャベツ", "レタス",
+        "きゅうり", "トマト", "ミニトマト", "なす", "ピーマン", "パプリカ", "じゃがいも",
+        "さつまいも", "かぼちゃ", "かぶ", "ごぼう", "れんこん", "もやし", "ほうれん草",
+        "小松菜", "ブロッコリー", "アスパラ", "にら", "ニラ", "しめじ", "えのき", "しいたけ",
+        "エリンギ", "まいたけ", "きのこ", "生姜", "しょうが", "にんにく", "大葉", "オクラ",
+        "アボカド", "ズッキーニ", "枝豆", "コーン", "とうもろこし",
+      ],
+    },
+    {
+      aisle: "調味料",
+      keywords: [
+        "しょうゆ", "醤油", "みそ", "味噌", "さとう", "砂糖", "塩", "こしょう", "胡椒",
+        "酢", "みりん", "酒", "料理酒", "油", "ごま油", "オリーブオイル", "サラダ油",
+        "バター", "マヨネーズ", "ケチャップ", "ソース", "オイスターソース", "ポン酢",
+        "めんつゆ", "白だし", "だしの素", "鶏ガラスープ", "コンソメ", "片栗粉", "小麦粉",
+        "薄力粉", "パン粉", "わさび", "からし", "豆板醤", "コチュジャン", "みりん",
+        "おろしにんにく", "おろし生姜", "塩昆布", "ごま", "いりごま", "すりごま", "はちみつ",
+      ],
+    },
+  ];
+
+  function categorizeIngredient(name) {
+    const norm = normalizeText(name);
+    for (const rule of AISLE_RULES) {
+      for (const kw of rule.keywords) {
+        if (norm.includes(normalizeText(kw))) {
+          return rule.aisle;
+        }
+      }
+    }
+    return "その他";
+  }
+
+  // 分量合算ヘルパー（同じ単位なら数値合算、違えば + 連結）
+  function mergeAmounts(existingAmount, addedAmount) {
+    const a = String(existingAmount ?? "").trim();
+    const b = String(addedAmount ?? "").trim();
+    if (!a) return b;
+    if (!b) return a;
+
+    const matchA = a.normalize("NFKC").match(/^(\d+(?:\.\d+)?)([^\d\s].*)$/);
+    const matchB = b.normalize("NFKC").match(/^(\d+(?:\.\d+)?)([^\d\s].*)$/);
+    if (matchA && matchB && matchA[2] === matchB[2]) {
+      const sum = Number(matchA[1]) + Number(matchB[1]);
+      if (Number.isFinite(sum)) {
+        return `${formatScaledNumber(sum)}${matchA[2]}`;
+      }
+    }
+    if (a === b) return a;
+    return `${a} + ${b}`;
+  }
+
+  // アプリケーション状態
+  const state = {
+    allRecipes: [],
+    loading: true,
+    loadError: null,
+    activeView: "recipes", // recipes | favorites | shopping | gacha
+    searchQuery: "",
+    category: "すべて",
+    selectedTags: new Set(),
+    sortBy: "newest",
+    visibleCount: PAGE_SIZE,
+    favorites: new Set(safeStorage.get(STORAGE_KEYS.FAVORITES, [])),
+    shoppingList: Array.isArray(safeStorage.get(STORAGE_KEYS.SHOPPING, []))
+      ? safeStorage.get(STORAGE_KEYS.SHOPPING, [])
+      : [],
+    currentModalRecipeId: null,
+    currentServings: 2,
+    wakeLockEnabled: false,
+    wakeLockSentinel: null,
+    lastFocusedElement: null,
+  };
+
+  // DOM 参照
+  const els = {
+    desktopNavBtns: document.querySelectorAll(".desktop-nav .nav-btn"),
+    bottomNavBtns: document.querySelectorAll(".bottom-nav .bottom-nav-btn"),
+    desktopFavCount: document.getElementById("desktop-fav-count"),
+    desktopShopCount: document.getElementById("desktop-shop-count"),
+    mobileFavCount: document.getElementById("mobile-fav-count"),
+    mobileShopCount: document.getElementById("mobile-shop-count"),
+
+    viewRecipes: document.getElementById("view-recipes"),
+    viewShopping: document.getElementById("view-shopping"),
+    viewGacha: document.getElementById("view-gacha"),
+
+    searchInput: document.getElementById("search-input"),
+    clearFiltersBtn: document.getElementById("clear-filters-btn"),
+    categoryChips: document.querySelectorAll(".category-scroll .chip"),
+    utensilChips: document.querySelectorAll(".utensil-chips .chip-utensil"),
+    sortSelect: document.getElementById("sort-select"),
+    resultSummary: document.getElementById("result-summary"),
+    stateContainer: document.getElementById("state-container"),
+    recipeGrid: document.getElementById("recipe-grid"),
+    loadMoreWrap: document.getElementById("load-more-wrap"),
+    loadMoreBtn: document.getElementById("load-more-btn"),
+
+    shoppingContainer: document.getElementById("shopping-list-container"),
+    copyShoppingBtn: document.getElementById("copy-shopping-btn"),
+    clearCheckedBtn: document.getElementById("clear-checked-btn"),
+    clearAllShoppingBtn: document.getElementById("clear-all-shopping-btn"),
+    manualShoppingForm: document.getElementById("manual-shopping-form"),
+    manualItemName: document.getElementById("manual-item-name"),
+    manualItemAmount: document.getElementById("manual-item-amount"),
+
+    gachaCategory: document.getElementById("gacha-category"),
+    gachaTime: document.getElementById("gacha-time"),
+    gachaTag: document.getElementById("gacha-tag"),
+    gachaCount: document.getElementById("gacha-count"),
+    runGachaBtn: document.getElementById("run-gacha-btn"),
+    gachaResults: document.getElementById("gacha-results"),
+
+    modal: document.getElementById("recipe-modal"),
+    modalCategoryBadge: document.getElementById("modal-category-badge"),
+    modalSourceBadge: document.getElementById("modal-source-badge"),
+    modalWakeLockBtn: document.getElementById("modal-wakelock-btn"),
+    modalWakeLockLabel: document.getElementById("modal-wakelock-label"),
+    modalFavBtn: document.getElementById("modal-fav-btn"),
+    modalCloseBtn: document.getElementById("modal-close-btn"),
+    modalBody: document.getElementById("modal-body"),
+
+    toast: document.getElementById("toast"),
+  };
+
+  let toastTimer = null;
+  function showToast(message) {
+    if (!els.toast) return;
+    els.toast.textContent = message;
+    els.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      els.toast.hidden = true;
+    }, 2400);
+  }
+
+  function updateBadges() {
+    const favCount = state.favorites.size;
+    const uncheckedCount = state.shoppingList.filter((item) => !item.checked).length;
+
+    els.desktopFavCount.textContent = String(favCount);
+    els.desktopShopCount.textContent = String(uncheckedCount);
+
+    els.mobileFavCount.textContent = String(favCount);
+    els.mobileFavCount.hidden = favCount === 0;
+
+    els.mobileShopCount.textContent = String(uncheckedCount);
+    els.mobileShopCount.hidden = uncheckedCount === 0;
+  }
+
+  function saveFavorites() {
+    safeStorage.set(STORAGE_KEYS.FAVORITES, Array.from(state.favorites));
+    updateBadges();
+  }
+
+  function saveShoppingList() {
+    safeStorage.set(STORAGE_KEYS.SHOPPING, state.shoppingList);
+    updateBadges();
+  }
+
+  // Wake Lock 制御
+  const isWakeLockSupported = "wakeLock" in navigator;
+
+  function updateWakeLockUI() {
+    if (!isWakeLockSupported) {
+      els.modalWakeLockBtn.disabled = true;
+      els.modalWakeLockBtn.classList.remove("is-on");
+      els.modalWakeLockBtn.setAttribute("aria-pressed", "false");
+      els.modalWakeLockLabel.textContent = "スリープ防止 非対応";
+      return;
+    }
+    els.modalWakeLockBtn.disabled = false;
+    els.modalWakeLockBtn.classList.toggle("is-on", state.wakeLockEnabled);
+    els.modalWakeLockBtn.setAttribute("aria-pressed", String(state.wakeLockEnabled));
+    els.modalWakeLockLabel.textContent = state.wakeLockEnabled
+      ? "スリープ防止 ON"
+      : "スリープ防止 OFF";
+  }
+
+  async function acquireWakeLock() {
+    if (!isWakeLockSupported || !state.wakeLockEnabled) return;
+    try {
+      if (state.wakeLockSentinel) return;
+      state.wakeLockSentinel = await navigator.wakeLock.request("screen");
+      state.wakeLockSentinel.addEventListener("release", () => {
+        state.wakeLockSentinel = null;
+      });
+    } catch {
+      state.wakeLockEnabled = false;
+      state.wakeLockSentinel = null;
+      updateWakeLockUI();
+      showToast("画面スリープ防止を開始できませんでした");
+    }
+  }
+
+  async function releaseWakeLock() {
+    if (state.wakeLockSentinel) {
+      try {
+        await state.wakeLockSentinel.release();
+      } catch {
+        // ignore
+      }
+      state.wakeLockSentinel = null;
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && state.currentModalRecipeId && state.wakeLockEnabled) {
+      acquireWakeLock();
+    }
+  });
+
+  // データ読み込み
+  async function loadRecipes() {
+    state.loading = true;
+    state.loadError = null;
+    renderRecipesView();
+
+    try {
+      const response = await fetch("./recipes.json", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      if (!Array.isArray(data)) {
+        throw new Error("recipes.json の形式が配列ではありません");
+      }
+
+      const seenIds = new Set();
+      const seenUrls = new Set();
+      const normalized = [];
+
+      for (const raw of data) {
+        if (!raw || typeof raw !== "object") continue;
+        const id = String(raw.id ?? "").trim();
+        if (!id || seenIds.has(id)) continue;
+
+        const sourceUrl = isSafeHttpsUrl(raw.source_url) ? raw.source_url.trim() : "";
+        if (sourceUrl && seenUrls.has(sourceUrl)) continue;
+
+        seenIds.add(id);
+        if (sourceUrl) seenUrls.add(sourceUrl);
+
+        const ingredients = parseIngredients(raw.ingredients);
+        const steps = parseSteps(raw.steps);
+        const tags = parseTags(raw.tags);
+        const timeNum = Number(raw.time);
+        const time = Number.isFinite(timeNum) && timeNum >= 0 ? Math.round(timeNum) : 0;
+
+        const recipe = {
+          id,
+          date: String(raw.date ?? "").trim(),
+          source: String(raw.source ?? "AI生成").trim() || "AI生成",
+          title: String(raw.title ?? "無題のレシピ").trim(),
+          desc: String(raw.desc ?? "").trim(),
+          category: String(raw.category ?? "主菜").trim(),
+          time,
+          image_url: isSafeHttpsUrl(raw.image_url) ? raw.image_url.trim() : "",
+          video_url: isSafeHttpsUrl(raw.video_url) ? raw.video_url.trim() : "",
+          source_url: sourceUrl,
+          ingredients,
+          steps,
+          tips: String(raw.tips ?? "").trim(),
+          emoji: String(raw.emoji ?? "🍳").trim() || "🍳",
+          tags,
+        };
+
+        recipe._searchIndex = normalizeText(
+          [
+            recipe.title,
+            recipe.desc,
+            recipe.category,
+            recipe.tags.join(" "),
+            recipe.ingredients.map((i) => i.name).join(" "),
+          ].join(" ")
+        );
+
+        normalized.push(recipe);
+      }
+
+      state.allRecipes = normalized;
+      state.loading = false;
+      renderRecipesView();
+    } catch (err) {
+      state.loading = false;
+      state.loadError = err?.message || "レシピデータの読み込みに失敗しました";
+      renderRecipesView();
+    }
+  }
+
+  // 絞り込み & 並び替え
+  function getFilteredRecipes() {
+    const tokens = normalizeText(state.searchQuery)
+      .split(/[\s\u3000]+/)
+      .filter(Boolean);
+
+    const list = state.allRecipes.filter((recipe) => {
+      if (state.activeView === "favorites" && !state.favorites.has(recipe.id)) {
+        return false;
+      }
+      if (state.category !== "すべて" && recipe.category !== state.category) {
+        return false;
+      }
+      for (const tag of state.selectedTags) {
+        if (!recipe.tags.includes(tag)) return false;
+      }
+      for (const token of tokens) {
+        if (!recipe._searchIndex.includes(token)) return false;
+      }
+      return true;
+    });
+
+    const sorted = [...list];
+    if (state.sortBy === "time_asc") {
+      sorted.sort((a, b) => (a.time || 999) - (b.time || 999));
+    } else if (state.sortBy === "fav_first") {
+      sorted.sort((a, b) => {
+        const fa = state.favorites.has(a.id) ? 1 : 0;
+        const fb = state.favorites.has(b.id) ? 1 : 0;
+        if (fb !== fa) return fb - fa;
+        return b.date.localeCompare(a.date);
+      });
+    } else {
+      sorted.sort((a, b) => b.date.localeCompare(a.date));
+    }
+    return sorted;
+  }
+
+  function hasActiveFilters() {
+    return (
+      state.searchQuery.trim() !== "" ||
+      state.category !== "すべて" ||
+      state.selectedTags.size > 0
+    );
+  }
+
+  function createRecipeCard(recipe) {
+    const card = document.createElement("article");
+    card.className = "recipe-card";
+    card.tabIndex = 0;
+    card.dataset.recipeId = recipe.id;
+
+    const isFav = state.favorites.has(recipe.id);
+    const isNew = recipe.date === getTodayJst();
+
+    const mediaDiv = document.createElement("div");
+    mediaDiv.className = "card-media";
+
+    if (recipe.image_url) {
+      const img = document.createElement("img");
+      img.className = "card-img";
+      img.src = recipe.image_url;
+      img.alt = recipe.title;
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        img.remove();
+        const fallback = document.createElement("span");
+        fallback.className = "card-emoji-fallback";
+        fallback.textContent = recipe.emoji;
+        mediaDiv.prepend(fallback);
+      });
+      mediaDiv.appendChild(img);
+    } else {
+      const fallback = document.createElement("span");
+      fallback.className = "card-emoji-fallback";
+      fallback.textContent = recipe.emoji;
+      mediaDiv.appendChild(fallback);
+    }
+
+    if (isNew) {
+      const newBadge = document.createElement("span");
+      newBadge.className = "card-badge-new";
+      newBadge.textContent = "今日の新着";
+      mediaDiv.appendChild(newBadge);
+    }
+
+    const favBtn = document.createElement("button");
+    favBtn.type = "button";
+    favBtn.className = "card-fav-btn";
+    favBtn.setAttribute("aria-label", isFav ? "お気に入り解除" : "お気に入り登録");
+    favBtn.setAttribute("aria-pressed", String(isFav));
+    favBtn.textContent = isFav ? "❤️" : "🤍";
+    favBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFavorite(recipe.id);
+    });
+    mediaDiv.appendChild(favBtn);
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+    body.innerHTML = `
+      <div class="card-meta">
+        <span class="pill pill-cat">${escapeHtml(recipe.category)}</span>
+        <span class="pill pill-source">${escapeHtml(recipe.source)}</span>
+        ${recipe.time > 0 ? `<span class="card-time">⏱ ${escapeHtml(recipe.time)}分</span>` : ""}
+      </div>
+      <h3 class="card-title">${escapeHtml(recipe.title)}</h3>
+      <p class="card-desc">${escapeHtml(recipe.desc)}</p>
+      ${
+        recipe.tags.length > 0
+          ? `<div class="card-tags">${recipe.tags
+              .map((t) => `<span class="pill pill-tag">${escapeHtml(t)}</span>`)
+              .join("")}</div>`
+          : ""
+      }
+    `;
+
+    card.appendChild(mediaDiv);
+    card.appendChild(body);
+
+    card.addEventListener("click", () => openRecipeModal(recipe.id));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openRecipeModal(recipe.id);
+      }
+    });
+
+    return card;
+  }
+
+  function renderRecipesView() {
+    els.clearFiltersBtn.hidden = !hasActiveFilters();
+
+    if (state.loading) {
+      els.resultSummary.textContent = "レシピを読み込んでいます...";
+      els.recipeGrid.innerHTML = "";
+      els.loadMoreWrap.hidden = true;
+      els.stateContainer.hidden = false;
+      els.stateContainer.innerHTML = `
+        <div class="state-emoji">🍳</div>
+        <p class="state-title">レシピを読み込み中...</p>
+        <p class="state-message">少々お待ちください</p>
+      `;
+      return;
+    }
+
+    if (state.loadError) {
+      els.resultSummary.textContent = "読み込みエラー";
+      els.recipeGrid.innerHTML = "";
+      els.loadMoreWrap.hidden = true;
+      els.stateContainer.hidden = false;
+      els.stateContainer.innerHTML = `
+        <div class="state-emoji">⚠️</div>
+        <p class="state-title">レシピを読み込めませんでした</p>
+        <p class="state-message">${escapeHtml(state.loadError)}</p>
+        <button type="button" id="retry-load-btn" class="btn btn-primary">再試行する</button>
+      `;
+      document.getElementById("retry-load-btn")?.addEventListener("click", loadRecipes);
+      return;
+    }
+
+    const filtered = getFilteredRecipes();
+    const viewLabel = state.activeView === "favorites" ? "お気に入り" : "レシピ";
+    els.resultSummary.textContent = `${viewLabel}：${filtered.length}件`;
+
+    els.recipeGrid.innerHTML = "";
+
+    if (filtered.length === 0) {
+      els.loadMoreWrap.hidden = true;
+      els.stateContainer.hidden = false;
+      const emptyMsg =
+        state.activeView === "favorites"
+          ? "まだお気に入りがありません。気になるレシピの ❤️ を押して保存しましょう。"
+          : "条件に一致するレシピが見つかりませんでした。";
+      els.stateContainer.innerHTML = `
+        <div class="state-emoji">${state.activeView === "favorites" ? "❤️" : "🔍"}</div>
+        <p class="state-title">${state.activeView === "favorites" ? "お気に入りが空です" : "該当レシピなし"}</p>
+        <p class="state-message">${escapeHtml(emptyMsg)}</p>
+        ${
+          hasActiveFilters()
+            ? `<button type="button" id="empty-clear-btn" class="btn btn-secondary">条件をクリア</button>`
+            : ""
+        }
+      `;
+      document.getElementById("empty-clear-btn")?.addEventListener("click", clearFilters);
+      return;
+    }
+
+    els.stateContainer.hidden = true;
+    const slice = filtered.slice(0, state.visibleCount);
+    const fragment = document.createDocumentFragment();
+    for (const recipe of slice) {
+      fragment.appendChild(createRecipeCard(recipe));
+    }
+    els.recipeGrid.appendChild(fragment);
+
+    const remaining = filtered.length - slice.length;
+    if (remaining > 0) {
+      els.loadMoreWrap.hidden = false;
+      els.loadMoreBtn.textContent = `もっと見る（残り ${remaining}件）`;
+    } else {
+      els.loadMoreWrap.hidden = true;
+    }
+  }
+
+  function toggleFavorite(recipeId) {
+    if (state.favorites.has(recipeId)) {
+      state.favorites.delete(recipeId);
+      showToast("お気に入りから外しました");
+    } else {
+      state.favorites.add(recipeId);
+      showToast("お気に入りに保存しました ❤️");
+    }
+    saveFavorites();
+    if (state.activeView === "recipes" || state.activeView === "favorites") {
+      renderRecipesView();
+    }
+    if (state.currentModalRecipeId === recipeId) {
+      const isFav = state.favorites.has(recipeId);
+      els.modalFavBtn.textContent = isFav ? "❤️" : "🤍";
+      els.modalFavBtn.setAttribute("aria-pressed", String(isFav));
+    }
+  }
+
+  // 買い物リスト追加（重複まとめ）
+  function addToShoppingList(name, amount, recipeTitle = "") {
+    const cleanName = String(name ?? "").trim();
+    if (!cleanName) return;
+    const normKey = normalizeText(cleanName);
+    const cleanAmount = String(amount ?? "").trim();
+    const aisle = categorizeIngredient(cleanName);
+
+    const existing = state.shoppingList.find((item) => item.normKey === normKey);
+    if (existing) {
+      existing.amount = mergeAmounts(existing.amount, cleanAmount);
+      existing.checked = false;
+      if (recipeTitle && !existing.recipes.includes(recipeTitle)) {
+        existing.recipes.push(recipeTitle);
+      }
+    } else {
+      state.shoppingList.push({
+        id: `shop_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        normKey,
+        name: cleanName,
+        amount: cleanAmount,
+        aisle,
+        checked: false,
+        recipes: recipeTitle ? [recipeTitle] : [],
+      });
+    }
+    saveShoppingList();
+  }
+
+  function renderShoppingList() {
+    if (state.shoppingList.length === 0) {
+      els.shoppingContainer.innerHTML = `
+        <div class="state-container">
+          <div class="state-emoji">🛒</div>
+          <p class="state-title">買い物リストは空です</p>
+          <p class="state-message">レシピ詳細画面から材料を追加するか、上のフォームから追加できます。</p>
+        </div>
+      `;
+      return;
+    }
+
+    const aisleOrder = ["肉・魚", "野菜", "調味料", "その他"];
+    const groups = new Map(aisleOrder.map((a) => [a, []]));
+    for (const item of state.shoppingList) {
+      const aisle = aisleOrder.includes(item.aisle) ? item.aisle : "その他";
+      groups.get(aisle).push(item);
+    }
+
+    els.shoppingContainer.innerHTML = "";
+    for (const [aisle, items] of groups.entries()) {
+      if (items.length === 0) continue;
+      const groupEl = document.createElement("div");
+      groupEl.className = "shopping-group";
+
+      const titleEl = document.createElement("h3");
+      titleEl.className = "shopping-group-title";
+      titleEl.textContent = `${aisle}（${items.length}）`;
+      groupEl.appendChild(titleEl);
+
+      for (const item of items) {
+        const row = document.createElement("div");
+        row.className = `shopping-item${item.checked ? " is-checked" : ""}`;
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "shopping-check";
+        checkbox.checked = Boolean(item.checked);
+        checkbox.setAttribute("aria-label", `${item.name} を購入済みにする`);
+        checkbox.addEventListener("change", () => {
+          item.checked = checkbox.checked;
+          saveShoppingList();
+          renderShoppingList();
+        });
+
+        const main = document.createElement("div");
+        main.className = "shopping-item-main";
+        main.innerHTML = `
+          <div class="shopping-item-top">
+            <span class="shopping-item-name">${escapeHtml(item.name)}</span>
+            ${
+              item.amount
+                ? `<span class="shopping-item-amount">${escapeHtml(item.amount)}</span>`
+                : ""
+            }
+          </div>
+          ${
+            item.recipes?.length
+              ? `<div class="shopping-item-recipes">レシピ: ${escapeHtml(item.recipes.join(" / "))}</div>`
+              : ""
+          }
+        `;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "shopping-del-btn";
+        delBtn.setAttribute("aria-label", `${item.name} を削除`);
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", () => {
+          state.shoppingList = state.shoppingList.filter((x) => x.id !== item.id);
+          saveShoppingList();
+          renderShoppingList();
+        });
+
+        row.appendChild(checkbox);
+        row.appendChild(main);
+        row.appendChild(delBtn);
+        groupEl.appendChild(row);
+      }
+
+      els.shoppingContainer.appendChild(groupEl);
+    }
+  }
+
+  async function copyShoppingList() {
+    const unchecked = state.shoppingList.filter((item) => !item.checked);
+    if (unchecked.length === 0) {
+      showToast("コピーする未購入の食材がありません");
+      return;
+    }
+
+    const aisleOrder = ["肉・魚", "野菜", "調味料", "その他"];
+    const lines = ["【てりずキッチン 買い物リスト】"];
+    for (const aisle of aisleOrder) {
+      const items = unchecked.filter((i) => i.aisle === aisle);
+      if (items.length === 0) continue;
+      lines.push(`\n■ ${aisle}`);
+      for (const item of items) {
+        lines.push(`・${item.name}${item.amount ? `（${item.amount}）` : ""}`);
+      }
+    }
+    const text = lines.join("\n");
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        showToast("買い物リストをコピーしました 📋");
+        return;
+      }
+    } catch {
+      // フォールバックへ
+    }
+
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("買い物リストをコピーしました 📋");
+    } catch {
+      showToast("コピーに失敗しました");
+    } finally {
+      ta.remove();
+    }
+  }
+
+  // レシピ詳細モーダル
+  function renderModalContent(recipe) {
+    const factor = state.currentServings / 2;
+    const isFav = state.favorites.has(recipe.id);
+
+    els.modalCategoryBadge.textContent = recipe.category;
+    els.modalSourceBadge.textContent = recipe.source;
+    els.modalFavBtn.textContent = isFav ? "❤️" : "🤍";
+    els.modalFavBtn.setAttribute("aria-pressed", String(isFav));
+
+    const linksHtml = [
+      recipe.source_url
+        ? `<a href="${escapeHtml(recipe.source_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 元レシピを見る</a>`
+        : "",
+      recipe.video_url
+        ? `<a href="${escapeHtml(recipe.video_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">▶️ 動画を見る</a>`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("");
+
+    els.modalBody.innerHTML = `
+      <div class="modal-media" id="modal-media-box">
+        ${
+          recipe.image_url
+            ? `<img src="${escapeHtml(recipe.image_url)}" alt="${escapeHtml(recipe.title)}" id="modal-recipe-img" />`
+            : `<span class="modal-emoji">${escapeHtml(recipe.emoji)}</span>`
+        }
+      </div>
+
+      <div>
+        <h2 id="modal-title" class="modal-title">${escapeHtml(recipe.title)}</h2>
+        ${recipe.desc ? `<p class="modal-desc">${escapeHtml(recipe.desc)}</p>` : ""}
+        <div class="modal-meta-bar">
+          ${recipe.time > 0 ? `<span>⏱ 約${escapeHtml(recipe.time)}分</span>` : ""}
+          ${recipe.date ? `<span>📅 ${escapeHtml(recipe.date)}</span>` : ""}
+          ${recipe.tags.map((t) => `<span class="pill pill-tag">${escapeHtml(t)}</span>`).join("")}
+        </div>
+      </div>
+
+      ${linksHtml ? `<div class="modal-links">${linksHtml}</div>` : ""}
+
+      <div class="section-block">
+        <div class="section-head">
+          <h3>🧂 材料</h3>
+          <div class="servings-bar" role="group" aria-label="人数変更">
+            ${[1, 2, 3, 4]
+              .map(
+                (n) =>
+                  `<button type="button" class="serving-btn${
+                    state.currentServings === n ? " is-active" : ""
+                  }" data-servings="${n}">${n}人分</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <ul class="ingredient-list" id="modal-ingredient-list">
+          ${recipe.ingredients
+            .map((ing, idx) => {
+              const scaled = scaleAmount(ing.amount, factor);
+              return `
+                <li class="ingredient-row">
+                  <div class="ingredient-left">
+                    <button type="button" class="ingredient-add-btn" data-ing-index="${idx}">+ 買い物</button>
+                    <span>${escapeHtml(ing.name)}</span>
+                  </div>
+                  <span class="ingredient-amount">${escapeHtml(scaled)}</span>
+                </li>
+              `;
+            })
+            .join("")}
+        </ul>
+
+        <div style="margin-top: 10px;">
+          <button type="button" id="add-all-ingredients-btn" class="btn btn-secondary btn-sm">
+            🛒 材料をすべて買い物リストに追加
+          </button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <h3>👩‍🍳 作り方</h3>
+        </div>
+        <ol class="steps-list">
+          ${recipe.steps
+            .map(
+              (step, idx) => `
+              <li class="step-item">
+                <span class="step-num">${idx + 1}</span>
+                <span>${escapeHtml(step)}</span>
+              </li>
+            `
+            )
+            .join("")}
+        </ol>
+      </div>
+
+      ${
+        recipe.tips
+          ? `
+        <div class="section-block">
+          <div class="tips-box">
+            <strong>💡 コツ・ポイント：</strong>${escapeHtml(recipe.tips)}
+          </div>
+        </div>
+      `
+          : ""
+      }
+    `;
+
+    // モーダル画像エラー時の絵文字フォールバック
+    const modalImg = document.getElementById("modal-recipe-img");
+    if (modalImg) {
+      modalImg.addEventListener("error", () => {
+        const box = document.getElementById("modal-media-box");
+        if (box) {
+          box.innerHTML = `<span class="modal-emoji">${escapeHtml(recipe.emoji)}</span>`;
+        }
+      });
+    }
+
+    // 人数切替イベント
+    els.modalBody.querySelectorAll(".serving-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.currentServings = Number(btn.dataset.servings) || 2;
+        renderModalContent(recipe);
+      });
+    });
+
+    // 個別買い物追加
+    els.modalBody.querySelectorAll(".ingredient-add-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.ingIndex);
+        const ing = recipe.ingredients[idx];
+        if (!ing) return;
+        const scaled = scaleAmount(ing.amount, factor);
+        addToShoppingList(ing.name, scaled, recipe.title);
+        btn.classList.add("is-added");
+        btn.textContent = "✓ 追加済";
+        showToast(`「${ing.name}」を買い物リストに追加しました`);
+      });
+    });
+
+    // すべて追加
+    document.getElementById("add-all-ingredients-btn")?.addEventListener("click", () => {
+      for (const ing of recipe.ingredients) {
+        addToShoppingList(ing.name, scaleAmount(ing.amount, factor), recipe.title);
+      }
+      els.modalBody.querySelectorAll(".ingredient-add-btn").forEach((btn) => {
+        btn.classList.add("is-added");
+        btn.textContent = "✓ 追加済";
+      });
+      showToast(`${recipe.ingredients.length}品の材料を買い物リストに追加しました 🛒`);
+    });
+  }
+
+  function openRecipeModal(recipeId) {
+    const recipe = state.allRecipes.find((r) => r.id === recipeId);
+    if (!recipe) return;
+
+    state.lastFocusedElement = document.activeElement;
+    state.currentModalRecipeId = recipeId;
+    state.currentServings = 2;
+
+    updateWakeLockUI();
+    renderModalContent(recipe);
+
+    els.modal.hidden = false;
+    document.body.classList.add("modal-open");
+    els.modalCloseBtn.focus();
+  }
+
+  function closeRecipeModal() {
+    if (els.modal.hidden) return;
+    els.modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    state.currentModalRecipeId = null;
+
+    if (state.wakeLockEnabled) {
+      state.wakeLockEnabled = false;
+      updateWakeLockUI();
+      releaseWakeLock();
+    }
+
+    if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === "function") {
+      state.lastFocusedElement.focus();
+    }
+  }
+
+  // 今日のガチャ
+  function runGacha() {
+    const cat = els.gachaCategory.value;
+    const maxTime = Number(els.gachaTime.value) || 0;
+    const tag = els.gachaTag.value;
+    const count = Number(els.gachaCount.value) || 1;
+
+    const pool = state.allRecipes.filter((r) => {
+      if (cat !== "すべて" && r.category !== cat) return false;
+      if (maxTime > 0 && (r.time <= 0 || r.time > maxTime)) return false;
+      if (tag && !r.tags.includes(tag)) return false;
+      return true;
+    });
+
+    els.gachaResults.innerHTML = "";
+    if (pool.length === 0) {
+      els.gachaResults.innerHTML = `
+        <div class="state-container" style="grid-column: 1 / -1;">
+          <div class="state-emoji">😅</div>
+          <p class="state-title">条件に合うレシピがありませんでした</p>
+          <p class="state-message">条件をゆるめてもう一度お試しください。</p>
+        </div>
+      `;
+      return;
+    }
+
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const picked = shuffled.slice(0, Math.min(count, shuffled.length));
+    const fragment = document.createDocumentFragment();
+    for (const recipe of picked) {
+      fragment.appendChild(createRecipeCard(recipe));
+    }
+    els.gachaResults.appendChild(fragment);
+  }
+
+  // ビュー切替
+  function switchView(viewName) {
+    state.activeView = viewName;
+
+    [...els.desktopNavBtns, ...els.bottomNavBtns].forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.view === viewName);
+    });
+
+    const isRecipeList = viewName === "recipes" || viewName === "favorites";
+    els.viewRecipes.hidden = !isRecipeList;
+    els.viewShopping.hidden = viewName !== "shopping";
+    els.viewGacha.hidden = viewName !== "gacha";
+
+    if (isRecipeList) {
+      state.visibleCount = PAGE_SIZE;
+      renderRecipesView();
+    } else if (viewName === "shopping") {
+      renderShoppingList();
+    }
+  }
+
+  function clearFilters() {
+    state.searchQuery = "";
+    state.category = "すべて";
+    state.selectedTags.clear();
+    state.visibleCount = PAGE_SIZE;
+
+    els.searchInput.value = "";
+    els.categoryChips.forEach((c) => {
+      const active = c.dataset.category === "すべて";
+      c.classList.toggle("is-active", active);
+      c.setAttribute("aria-selected", String(active));
+    });
+    els.utensilChips.forEach((c) => c.classList.remove("is-active"));
+    renderRecipesView();
+  }
+
+  // イベント登録
+  function bindEvents() {
+    [...els.desktopNavBtns, ...els.bottomNavBtns].forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    els.searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      state.visibleCount = PAGE_SIZE;
+      renderRecipesView();
+    });
+
+    els.clearFiltersBtn.addEventListener("click", clearFilters);
+
+    els.categoryChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.category = chip.dataset.category;
+        state.visibleCount = PAGE_SIZE;
+        els.categoryChips.forEach((c) => {
+          const active = c === chip;
+          c.classList.toggle("is-active", active);
+          c.setAttribute("aria-selected", String(active));
+        });
+        renderRecipesView();
+      });
+    });
+
+    els.utensilChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const tag = chip.dataset.tag;
+        if (state.selectedTags.has(tag)) {
+          state.selectedTags.delete(tag);
+          chip.classList.remove("is-active");
+        } else {
+          state.selectedTags.add(tag);
+          chip.classList.add("is-active");
+        }
+        state.visibleCount = PAGE_SIZE;
+        renderRecipesView();
+      });
+    });
+
+    els.sortSelect.addEventListener("change", (e) => {
+      state.sortBy = e.target.value;
+      renderRecipesView();
+    });
+
+    els.loadMoreBtn.addEventListener("click", () => {
+      state.visibleCount += PAGE_SIZE;
+      renderRecipesView();
+    });
+
+    // 買い物リスト
+    els.copyShoppingBtn.addEventListener("click", copyShoppingList);
+    els.clearCheckedBtn.addEventListener("click", () => {
+      state.shoppingList = state.shoppingList.filter((i) => !i.checked);
+      saveShoppingList();
+      renderShoppingList();
+      showToast("購入済みの項目を削除しました");
+    });
+    els.clearAllShoppingBtn.addEventListener("click", () => {
+      if (state.shoppingList.length === 0) return;
+      state.shoppingList = [];
+      saveShoppingList();
+      renderShoppingList();
+      showToast("買い物リストをすべて削除しました");
+    });
+
+    els.manualShoppingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = els.manualItemName.value.trim();
+      const amount = els.manualItemAmount.value.trim();
+      if (!name) return;
+      addToShoppingList(name, amount);
+      els.manualItemName.value = "";
+      els.manualItemAmount.value = "";
+      renderShoppingList();
+      showToast(`「${name}」を追加しました`);
+    });
+
+    // ガチャ
+    els.runGachaBtn.addEventListener("click", runGacha);
+
+    // モーダル
+    els.modalCloseBtn.addEventListener("click", closeRecipeModal);
+    els.modal.addEventListener("click", (e) => {
+      if (e.target === els.modal) closeRecipeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !els.modal.hidden) {
+        closeRecipeModal();
+      }
+    });
+    els.modalFavBtn.addEventListener("click", () => {
+      if (state.currentModalRecipeId) {
+        toggleFavorite(state.currentModalRecipeId);
+      }
+    });
+    els.modalWakeLockBtn.addEventListener("click", async () => {
+      if (!isWakeLockSupported) return;
+      state.wakeLockEnabled = !state.wakeLockEnabled;
+      updateWakeLockUI();
+      if (state.wakeLockEnabled) {
+        await acquireWakeLock();
+        if (state.wakeLockEnabled) showToast("画面スリープ防止をONにしました 💡");
+      } else {
+        await releaseWakeLock();
+        showToast("画面スリープ防止をOFFにしました");
+      }
+    });
+  }
+
+  // 初期化
+  updateBadges();
+  updateWakeLockUI();
+  bindEvents();
+  loadRecipes();
+})();

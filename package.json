@@ -1,0 +1,13 @@
+{
+  "name": "teris-kitchen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "てりずキッチン - 毎日自動更新レシピアプリ",
+  "scripts": {
+    "update-recipes": "node update_recipe.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

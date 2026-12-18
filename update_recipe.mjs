@@ -1,0 +1,192 @@
+/**
+ * てりずキッチン 毎日自動取得・同期スクリプト
+ * - モジュール分離（楽天レシピ / YouTube / AI生成）で1つのAPIが落ちても他を継続
+ * - Googleスプレッドシート連携時は台帳から同期＆「実行ログ」タブへ記録
+ * - 重複（id / source_url）を排除して recipes.json を更新
+ */
+
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fetchRakutenRecipes } from "./scripts/fetch_rakuten.mjs";
+import { fetchYouTubeRecipes } from "./scripts/fetch_youtube.mjs";
+import {
+  normalizeExternalRecipeWithGemini,
+  generateDailyAiRecipe,
+} from "./scripts/normalize_gemini.mjs";
+import {
+  isSheetsConfigured,
+  readLedgerRecipes,
+  appendLedgerRecipes,
+  appendExecutionLogs,
+} from "./scripts/sheets_sync.mjs";
+
+const RECIPES_PATH = path.resolve("./recipes.json");
+
+function getTodayJst() {
+  const now = new Date();
+  const jst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  return jst.toISOString().slice(0, 10);
+}
+
+function deduplicateRecipes(recipes) {
+  const seenIds = new Set();
+  const seenUrls = new Set();
+  const result = [];
+
+  for (const r of recipes) {
+    if (!r || !r.id) continue;
+    if (seenIds.has(r.id)) continue;
+    if (r.source_url && seenUrls.has(r.source_url)) continue;
+
+    seenIds.add(r.id);
+    if (r.source_url) seenUrls.add(r.source_url);
+    result.push(r);
+  }
+  return result;
+}
+
+async function loadLocalRecipes() {
+  try {
+    const raw = await fs.readFile(RECIPES_PATH, "utf-8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function main() {
+  const today = getTodayJst();
+  const logs = [];
+  let sheetsToken = null;
+
+  // 1. 既存レシピの読み込み（Sheets優先、なければローカルrecipes.json）
+  let baseRecipes = await loadLocalRecipes();
+  if (isSheetsConfigured()) {
+    try {
+      const ledger = await readLedgerRecipes();
+      sheetsToken = ledger.token;
+      if (ledger.recipes.length > 0) {
+        baseRecipes = deduplicateRecipes([...ledger.recipes, ...baseRecipes]);
+      }
+      console.log(`Google Sheets 台帳読み込み: ${ledger.recipes.length}件`);
+    } catch (err) {
+      console.error("Sheets 読み込み失敗（ローカルのみで継続）:", err.message);
+      logs.push({
+        date: today,
+        source: "Sheets同期",
+        status: "FAILED",
+        added_count: 0,
+        message: err.message,
+      });
+    }
+  }
+
+  const existingIds = new Set(baseRecipes.map((r) => r.id));
+  const existingUrls = new Set(baseRecipes.map((r) => r.source_url).filter(Boolean));
+  const newlyAdded = [];
+
+  // 2. 各ソースから独立して取得
+  const externalResults = await Promise.all([
+    fetchRakutenRecipes({ limit: 2 }),
+    fetchYouTubeRecipes({ limit: 2 }),
+  ]);
+
+  for (const res of externalResults) {
+    if (res.status !== "SUCCESS") {
+      logs.push({
+        date: today,
+        source: res.source,
+        status: res.status,
+        added_count: 0,
+        message: res.message,
+      });
+      continue;
+    }
+
+    let addedForSource = 0;
+    const errors = [];
+
+    for (const rawItem of res.items) {
+      if (existingIds.has(rawItem.raw_id)) continue;
+      if (rawItem.source_url && existingUrls.has(rawItem.source_url)) continue;
+
+      try {
+        const normalized = await normalizeExternalRecipeWithGemini(rawItem, { date: today });
+        existingIds.add(normalized.id);
+        if (normalized.source_url) existingUrls.add(normalized.source_url);
+        newlyAdded.push(normalized);
+        addedForSource++;
+      } catch (err) {
+        errors.push(`${rawItem.raw_id}: ${err.message}`);
+      }
+    }
+
+    logs.push({
+      date: today,
+      source: res.source,
+      status: errors.length > 0 && addedForSource === 0 ? "FAILED" : "SUCCESS",
+      added_count: addedForSource,
+      message: errors.length > 0 ? errors.join(" / ") : res.message,
+    });
+  }
+
+  // 3. AI生成（キーがあれば毎日1品追加、または外部0件時のフォールバック）
+  const shouldGenerateAi =
+    process.env.ENABLE_AI_RECIPE !== "false" && Boolean(process.env.GEMINI_API_KEY);
+
+  if (shouldGenerateAi) {
+    const aiRes = await generateDailyAiRecipe({
+      existingTitles: baseRecipes.map((r) => r.title),
+      date: today,
+    });
+    let aiAdded = 0;
+    for (const item of aiRes.items) {
+      if (!existingIds.has(item.id)) {
+        existingIds.add(item.id);
+        newlyAdded.push(item);
+        aiAdded++;
+      }
+    }
+    logs.push({
+      date: today,
+      source: aiRes.source,
+      status: aiRes.status,
+      added_count: aiAdded,
+      message: aiRes.message,
+    });
+  } else {
+    logs.push({
+      date: today,
+      source: "AI生成",
+      status: "SKIPPED",
+      added_count: 0,
+      message: "GEMINI_API_KEY 未設定または無効",
+    });
+  }
+
+  // 4. recipes.json 書き出し（新着を先頭へ）
+  const merged = deduplicateRecipes([...newlyAdded, ...baseRecipes]);
+  await fs.writeFile(RECIPES_PATH, JSON.stringify(merged, null, 2) + "\n", "utf-8");
+  console.log(`recipes.json 更新完了: 合計 ${merged.length}件（今回追加 ${newlyAdded.length}件）`);
+
+  // 5. Google Sheets 台帳・実行ログ追記
+  if (isSheetsConfigured()) {
+    try {
+      if (newlyAdded.length > 0) {
+        await appendLedgerRecipes(newlyAdded, sheetsToken);
+      }
+      await appendExecutionLogs(logs, sheetsToken);
+      console.log("Google Sheets 台帳・実行ログを更新しました");
+    } catch (err) {
+      console.error("Google Sheets 書き込みエラー:", err.message);
+    }
+  }
+
+  console.table(logs);
+}
+
+main().catch((err) => {
+  console.error("致命的エラー:", err);
+  process.exitCode = 1;
+});
