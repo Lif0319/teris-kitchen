@@ -334,6 +334,7 @@
     manualFridgeForm: document.getElementById("manual-fridge-form"),
     fridgeItemName: document.getElementById("fridge-item-name"),
     fridgeItemAmount: document.getElementById("fridge-item-amount"),
+    fridgeItemPurchased: document.getElementById("fridge-item-purchased"),
     fridgeItemExpiry: document.getElementById("fridge-item-expiry"),
 
     gachaCategory: document.getElementById("gacha-category"),
@@ -1263,13 +1264,44 @@
     els.gachaResults.appendChild(fragment);
   }
 
+  // 冷蔵庫の食材ごとの賞味期限目安（日数）
+  const SHELF_LIFE_RULES = [
+    { days: 2, keywords: ["ひき肉", "挽肉", "刺身", "さしみ", "魚", "鮭", "さば", "ぶり", "たら", "あさり", "しらす", "もやし"] },
+    { days: 3, keywords: ["豚", "鶏", "牛", "肉", "豆腐", "とうふ", "油揚げ", "厚揚げ"] },
+    { days: 4, keywords: ["レタス", "ほうれん草", "小松菜", "にら", "ニラ", "大葉", "アボカド", "きゅうり", "トマト", "きのこ", "しめじ", "えのき", "しいたけ"] },
+    { days: 7, keywords: ["ハム", "ベーコン", "ソーセージ", "ウインナー", "ちくわ", "かまぼこ", "牛乳", "ヨーグルト", "白菜", "キャベツ", "大根", "ブロッコリー", "なす", "ピーマン"] },
+    { days: 14, keywords: ["卵", "玉子", "玉ねぎ", "じゃがいも", "にんじん", "人参", "さつまいも", "かぼちゃ", "ごぼう", "れんこん", "納豆"] },
+    { days: 21, keywords: ["チーズ", "バター"] },
+    { days: 180, keywords: ["しょうゆ", "醤油", "みそ", "味噌", "さとう", "砂糖", "塩", "こしょう", "酢", "みりん", "酒", "油", "ソース", "ケチャップ", "マヨネーズ", "片栗粉", "小麦粉"] },
+  ];
+
+  function estimateShelfLifeDays(name) {
+    const norm = normalizeText(name);
+    for (const rule of SHELF_LIFE_RULES) {
+      if (rule.keywords.some((kw) => norm.includes(normalizeText(kw)))) {
+        return rule.days;
+      }
+    }
+    return 5;
+  }
+
+  function addDaysToDate(dateStr, days) {
+    const base = dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? dateStr : getTodayJst();
+    const d = new Date(`${base}T00:00:00Z`);
+    if (Number.isNaN(d.getTime())) return "";
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+
   // 冷蔵庫管理
-  function addToFridge(name, amount = "", expiry = "") {
+  function addToFridge(name, amount = "", expiry = "", purchasedDate = "") {
     const cleanName = String(name ?? "").trim();
     if (!cleanName) return;
     const normKey = normalizeText(cleanName);
     const cleanAmount = String(amount ?? "").trim();
-    const cleanExpiry = String(expiry ?? "").trim();
+    const purchaseBase = purchasedDate || getTodayJst();
+    const cleanExpiry =
+      String(expiry ?? "").trim() || addDaysToDate(purchaseBase, estimateShelfLifeDays(cleanName));
     const aisle = categorizeIngredient(cleanName);
 
     const existing = state.fridgeItems.find((i) => i.normKey === normKey);
@@ -1498,17 +1530,36 @@
       showToast(`「${name}」を追加しました`);
     });
 
-    // 冷蔵庫管理
+    // 冷蔵庫管理（購入日＋食材名から賞味期限目安を自動計算）
+    let manualExpiryEdited = false;
+    function syncEstimatedExpiry() {
+      if (manualExpiryEdited) return;
+      const name = els.fridgeItemName.value.trim();
+      if (!name) return;
+      const purchased = els.fridgeItemPurchased.value || getTodayJst();
+      els.fridgeItemExpiry.value = addDaysToDate(purchased, estimateShelfLifeDays(name));
+    }
+
+    els.fridgeItemPurchased.value = getTodayJst();
+    els.fridgeItemName.addEventListener("input", syncEstimatedExpiry);
+    els.fridgeItemPurchased.addEventListener("change", syncEstimatedExpiry);
+    els.fridgeItemExpiry.addEventListener("input", () => {
+      manualExpiryEdited = els.fridgeItemExpiry.value !== "";
+    });
+
     els.manualFridgeForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = els.fridgeItemName.value.trim();
       const amount = els.fridgeItemAmount.value.trim();
+      const purchased = els.fridgeItemPurchased.value || getTodayJst();
       const expiry = els.fridgeItemExpiry.value;
       if (!name) return;
-      addToFridge(name, amount, expiry);
+      addToFridge(name, amount, expiry, purchased);
       els.fridgeItemName.value = "";
       els.fridgeItemAmount.value = "";
+      els.fridgeItemPurchased.value = getTodayJst();
       els.fridgeItemExpiry.value = "";
+      manualExpiryEdited = false;
       renderFridgeView();
       showToast(`「${name}」を冷蔵庫に入れました 🧊`);
     });

@@ -31,6 +31,7 @@ body {
   padding: 0;
   max-width: 100%;
   overflow-x: hidden;
+  touch-action: manipulation;
   background-color: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
@@ -194,7 +195,7 @@ body.modal-open {
   padding: 11px 14px 11px 38px;
   border: 1px solid #e5e5e5;
   border-radius: 999px;
-  font-size: 0.94rem;
+  font-size: 16px;
   background: #f3f3f3;
   color: var(--text);
   outline: none;
@@ -269,7 +270,7 @@ body.modal-open {
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.84rem;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -676,7 +677,7 @@ body.modal-open {
   padding: 9px 12px;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-sm);
-  font-size: 0.9rem;
+  font-size: 16px;
   background: var(--bg);
   color: var(--text);
 }
@@ -686,7 +687,21 @@ body.modal-open {
 }
 
 .text-input-date {
-  flex: 0 1 142px;
+  flex: 1 1 130px;
+  min-width: 130px;
+}
+
+.date-field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 130px;
+}
+
+.date-field-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 .expiry-badge {
