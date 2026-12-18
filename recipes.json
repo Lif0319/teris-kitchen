@@ -1,5 +1,116 @@
 [
   {
+    "id": "yt_yr0tTWxmxks",
+    "date": "2026-12-18",
+    "source": "YouTube",
+    "title": "甘辛焼き豆腐",
+    "desc": "外はこんがり中はふんわり香ばしい甘辛焼き豆腐",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/yr0tTWxmxks/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=yr0tTWxmxks",
+    "source_url": "https://www.youtube.com/watch?v=yr0tTWxmxks",
+    "ingredients": [
+      {
+        "name": "木綿豆腐",
+        "amount": "1丁"
+      },
+      {
+        "name": "青唐辛子",
+        "amount": "2本"
+      },
+      {
+        "name": "青ねぎ",
+        "amount": "適量"
+      },
+      {
+        "name": "ごま",
+        "amount": "適量"
+      },
+      {
+        "name": "醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "砂糖",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "木綿豆腐の水気を切り、食べやすい大きさに切る。",
+      "フライパンに油を熱し、豆腐の表面がこんがりするまで両面を焼き上げる。",
+      "青唐辛子と青ねぎを加え、サッと炒め合わせる。",
+      "特製甘辛ソースを回しかけ、全体にしっかりと絡める。",
+      "器に盛り付け、ごまを振って温かいうちに仕上げる。"
+    ],
+    "tips": "豆腐の表面を香ばしく焼き上げてから特製ソースをしっかり絡めると美味しく仕上がります。",
+    "emoji": "豆腐",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_TCrhhKm-HbU",
+    "date": "2026-12-18",
+    "source": "YouTube",
+    "title": "牛丼",
+    "desc": "牛肉と玉ねぎを甘辛いタレで煮込んだ定番の味",
+    "category": "ご飯・麺",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/TCrhhKm-HbU/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=TCrhhKm-HbU",
+    "source_url": "https://www.youtube.com/watch?v=TCrhhKm-HbU",
+    "ingredients": [
+      {
+        "name": "牛バラ肉",
+        "amount": "200g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "水",
+        "amount": "200ml"
+      },
+      {
+        "name": "醤油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "和風だし",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "ご飯",
+        "amount": "2膳分"
+      }
+    ],
+    "steps": [
+      "玉ねぎは薄切りにし、牛肉は食べやすい長さに切る",
+      "鍋に水、調味料を入れて火にかけ、煮立ったら玉ねぎを加える",
+      "玉ねぎがしんなりしたら牛肉を加え、アクを取りながら中火で煮込む",
+      "器にご飯を盛り、具材を汁ごとたっぷりとかける"
+    ],
+    "tips": "煮込む前に玉ねぎを少ししんなりさせることで味がよく染み込みます",
+    "emoji": "🍚",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "ai_20261218_aato",
     "date": "2026-12-18",
     "source": "AI生成",
