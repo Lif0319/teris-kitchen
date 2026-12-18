@@ -404,10 +404,10 @@ body.modal-open {
 }
 
 .card-emoji-fallback {
-  font-size: 3rem;
+  font-size: 2.6rem;
   line-height: 1;
   user-select: none;
-  margin-bottom: 18px;
+  margin-bottom: 34px;
 }
 
 /* 写真・カード下部グラデーション＋白文字タイトル */

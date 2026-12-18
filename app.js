@@ -77,12 +77,17 @@
     [/蕪/g, "かぶ"],
   ];
 
-  function normalizeText(value) {
+  function normalizeBase(value) {
     let text = String(value ?? "").normalize("NFKC").toLowerCase();
     // カタカナ -> ひらがな
     text = text.replace(/[\u30a1-\u30f6]/g, (ch) =>
       String.fromCharCode(ch.charCodeAt(0) - 0x60)
     );
+    return text.trim();
+  }
+
+  function normalizeText(value) {
+    let text = normalizeBase(value);
     for (const [pattern, replacement] of SYNONYM_MAP) {
       text = text.replace(pattern, replacement);
     }
@@ -475,15 +480,16 @@
           tags,
         };
 
-        recipe._searchIndex = normalizeText(
-          [
-            recipe.title,
-            recipe.desc,
-            recipe.category,
-            recipe.tags.join(" "),
-            recipe.ingredients.map((i) => i.name).join(" "),
-          ].join(" ")
-        );
+        const rawSearchSource = [
+          recipe.title,
+          recipe.desc,
+          recipe.category,
+          recipe.tags.join(" "),
+          recipe.ingredients.map((i) => i.name).join(" "),
+        ].join(" ");
+
+        // 変換前（漢字含む）と変換後（ひらがな統一）の両方を保持し、「豚」1文字でもヒットさせる
+        recipe._searchIndex = `${normalizeBase(rawSearchSource)} ${normalizeText(rawSearchSource)}`;
 
         normalized.push(recipe);
       }
@@ -708,14 +714,15 @@
     }
 
     els.stateContainer.hidden = true;
-    const slice = filtered.slice(0, state.visibleCount);
+    const startIdx = showFeatured ? 3 : 0;
+    const slice = filtered.slice(startIdx, state.visibleCount);
     const fragment = document.createDocumentFragment();
     for (const recipe of slice) {
       fragment.appendChild(createRecipeCard(recipe));
     }
     els.recipeGrid.appendChild(fragment);
 
-    const remaining = filtered.length - slice.length;
+    const remaining = filtered.length - (startIdx + slice.length);
     if (remaining > 0) {
       els.loadMoreWrap.hidden = false;
       els.loadMoreBtn.textContent = `もっと見る（残り ${remaining}件）`;
