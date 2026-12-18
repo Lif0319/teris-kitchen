@@ -5,6 +5,16 @@ on:
     # 日本時間 08:00 (UTC 23:00) に毎日実行
     - cron: "0 23 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "実行モード (daily: 通常更新 / seed_photos: 写真レシピ一括投入 / seed_rakuten: 楽天一括投入)"
+        required: false
+        default: "daily"
+        type: choice
+        options:
+          - daily
+          - seed_photos
+          - seed_rakuten
 
 permissions:
   contents: write
@@ -28,7 +38,14 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GOOGLE_SPREADSHEET_ID: ${{ secrets.GOOGLE_SPREADSHEET_ID }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-        run: node update_recipe.mjs
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "seed_photos" ]; then
+            node scripts/seed_photos.mjs
+          elif [ "${{ github.event.inputs.mode }}" = "seed_rakuten" ]; then
+            node scripts/seed_rakuten.mjs
+          else
+            node update_recipe.mjs
+          fi
 
       - name: Commit and push updated recipes.json
         run: |
