@@ -1,5 +1,341 @@
 [
   {
+    "id": "yt_lKBT18YC7q8",
+    "date": "2026-12-19",
+    "source": "YouTube",
+    "title": "里芋の煮っころがし",
+    "desc": "ほっくり味がしみた定番の和食おかず",
+    "category": "副菜",
+    "time": 25,
+    "image_url": "https://i.ytimg.com/vi/lKBT18YC7q8/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=lKBT18YC7q8",
+    "source_url": "https://www.youtube.com/watch?v=lKBT18YC7q8",
+    "ingredients": [
+      {
+        "name": "里芋",
+        "amount": "200g"
+      },
+      {
+        "name": "砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "水",
+        "amount": "70ml"
+      },
+      {
+        "name": "みりん",
+        "amount": "大さじ1と1/3"
+      },
+      {
+        "name": "醤油",
+        "amount": "大さじ1と1/3"
+      }
+    ],
+    "steps": [
+      "里芋を洗い、レンジで柔らかくなるまで加熱して皮を剥く",
+      "フライパンに油を敷き、里芋を温まるまで炒める",
+      "砂糖、酒、水を加えて沸かし、みりんとし醤油を加えて落とし蓋をする",
+      "里芋を裏返しながら煮汁を絡め、少なくなったら火を止める"
+    ],
+    "tips": "里芋が剥きにくい場合は無理せず包丁を使いましょう",
+    "emoji": "🥔",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_6oRsAgm2gNc",
+    "date": "2026-12-19",
+    "source": "YouTube",
+    "title": "牛丼",
+    "desc": "甘辛い牛肉と玉ねぎをご飯にのせた定番の美味しい牛丼",
+    "category": "ご飯・麺",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/6oRsAgm2gNc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=6oRsAgm2gNc",
+    "source_url": "https://www.youtube.com/watch?v=6oRsAgm2gNc",
+    "ingredients": [
+      {
+        "name": "薄切り牛肉",
+        "amount": "200g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1個"
+      },
+      {
+        "name": "温かいご飯",
+        "amount": "どんぶり2杯分"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "青ねぎ",
+        "amount": "適量"
+      },
+      {
+        "name": "醤油",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "料理酒",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "砂糖",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "だし汁",
+        "amount": "200ml"
+      }
+    ],
+    "steps": [
+      "玉ねぎを薄切りにし、牛肉は食べやすい大きさに切る",
+      "鍋にだし汁、調味料、玉ねぎを入れて火にかけ、煮立たせる",
+      "玉ねぎが柔らかくなったら牛肉を加え、アクを取りながら煮込む",
+      "器に温かいご飯を盛り、煮込んだ具材をたっぷりとかけて卵と青ねぎを添える"
+    ],
+    "tips": "牛肉は薄切りを使うと柔らかく仕上がり、玉ねぎをしっかり煮込んで自然な甘みを引き出すのがコツです",
+    "emoji": "🍚",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_k5cJyFrs5ZE",
+    "date": "2026-12-19",
+    "source": "YouTube",
+    "title": "カボチャのそぼろ煮",
+    "desc": "ホクホク甘いカボチャに旨みたっぷりのそぼろあんが絡む",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/k5cJyFrs5ZE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=k5cJyFrs5ZE",
+    "source_url": "https://www.youtube.com/watch?v=k5cJyFrs5ZE",
+    "ingredients": [
+      {
+        "name": "カボチャ",
+        "amount": "1/4個"
+      },
+      {
+        "name": "鶏ひき肉",
+        "amount": "100g"
+      },
+      {
+        "name": "水",
+        "amount": "200ml"
+      },
+      {
+        "name": "醤油",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "片栗粉",
+        "amount": "小さじ1/2"
+      }
+    ],
+    "steps": [
+      "カボチャは一口大に切り、面取りをしておく",
+      "鍋に水と調味料を入れて煮立たせ、ひき肉を加えてほぐす",
+      "カボチャを入れて落とし蓋をし、柔らかくなるまで煮る",
+      "水溶き片栗粉でとろみをつけて仕上げる"
+    ],
+    "tips": "カボチャの面取りをしておくと煮崩れしにくく見た目も綺麗に仕上がります",
+    "emoji": "🎃",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_1lF91OJADXI",
+    "date": "2026-12-19",
+    "source": "YouTube",
+    "title": "赤飯",
+    "desc": "もち米と小豆で作るお祝いの席に欠かせない伝統的な和食の赤飯",
+    "category": "ご飯・麺",
+    "time": 60,
+    "image_url": "https://i.ytimg.com/vi/1lF91OJADXI/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=1lF91OJADXI",
+    "source_url": "https://www.youtube.com/watch?v=1lF91OJADXI",
+    "ingredients": [
+      {
+        "name": "もち米",
+        "amount": "2合"
+      },
+      {
+        "name": "小豆",
+        "amount": "40g"
+      },
+      {
+        "name": "水",
+        "amount": "400ml"
+      },
+      {
+        "name": "ごま塩",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "小豆を軽く洗って鍋に入れ、たっぷりの水を加えて火にかけ、沸騰したら茹でこぼす",
+      "再び水を加えて柔らかくなるまで茹で、茹で汁と小豆に分ける",
+      "といだもち米に小豆の茹で汁を加えて浸水させておく",
+      "蒸し器にもち米と小豆を合わせ入れて蒸し上げる"
+    ],
+    "tips": "小豆を茹でるときに煮崩れしないよう固めに茹でるのが綺麗な赤飯に仕上げるコツです",
+    "emoji": "🍚",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53466",
+    "date": "2026-12-19",
+    "source": "TheMealDB",
+    "title": "ベルギー風チキン煮込み",
+    "desc": "鶏肉と野菜をクリームで煮込んだベルギーの伝統料理",
+    "category": "主菜",
+    "time": 40,
+    "image_url": "https://www.themealdb.com/images/media/meals/nmxec11782498644.jpg",
+    "video_url": "",
+    "source_url": "https://junedarville.com/waterzooi.html",
+    "ingredients": [
+      {
+        "name": "鶏もも肉",
+        "amount": "1枚"
+      },
+      {
+        "name": "鶏むね肉",
+        "amount": "1枚"
+      },
+      {
+        "name": "ニンジン",
+        "amount": "1/2本"
+      },
+      {
+        "name": "長ネギ",
+        "amount": "1本"
+      },
+      {
+        "name": "セロリ",
+        "amount": "1/2本"
+      },
+      {
+        "name": "ジャガイモ",
+        "amount": "100g"
+      },
+      {
+        "name": "ニンニク",
+        "amount": "2片"
+      },
+      {
+        "name": "バター",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "生クリーム",
+        "amount": "150ml"
+      },
+      {
+        "name": "卵黄",
+        "amount": "1個分"
+      },
+      {
+        "name": "塩コショウ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "鍋に鶏肉と水、ニンニクを入れて茹で、スープを取り出してから鶏肉を食べやすく切る",
+      "バターで千切りにした野菜を炒め、鶏肉を加える",
+      "スープと生クリーム、ジャガイモを加えて柔らかくなるまで煮込む",
+      "卵黄を少量のクリームで溶いてから鍋に加え、とろみをつける"
+    ],
+    "tips": "仕上げに卵黄を加えることでスープにとろみがつき、本場のまろやかな味わいに仕上がります",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53131",
+    "date": "2026-12-18",
+    "source": "TheMealDB",
+    "title": "ノルウェープリンスケーキ",
+    "desc": "香ばしいアーモンドフィリングをタルト生地で包んで焼き上げる北欧の伝統菓子",
+    "category": "スイーツ",
+    "time": 60,
+    "image_url": "https://www.themealdb.com/images/media/meals/9zqrod1763075574.jpg",
+    "video_url": "https://www.youtube.com/watch?v=MBh7sQcdzwo",
+    "source_url": "https://scandinaviancookbook.com/fyrstekake-norwegian-prince-cake/",
+    "ingredients": [
+      {
+        "name": "砂糖",
+        "amount": "大さじ6"
+      },
+      {
+        "name": "バニラエッセンス",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "バター",
+        "amount": "80g"
+      },
+      {
+        "name": "卵黄",
+        "amount": "2個"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "200g"
+      },
+      {
+        "name": "ベーキングパウダー",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "アーモンド",
+        "amount": "120g"
+      },
+      {
+        "name": "ブラウンシュガー",
+        "amount": "大さじ6"
+      },
+      {
+        "name": "溶かしバター",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      }
+    ],
+    "steps": [
+      "砂糖、バニラ、バターを混ぜ合わせ、卵黄、薄力粉、ベーキングパウダーを加えて滑らかになるまでこね、冷蔵庫で30分以上休ませる",
+      "フードプロセッサーでアーモンドと砂糖を細かく砕き、バター、卵、香料を混ぜ合わせてフィリングを作る",
+      "生地の3/2を型に敷き詰め、アーモンドフィリングを均等に広げる",
+      "残りの生地を棒状にして格子状に上に乗せ、溶き卵を塗って175度のオーブンで45分焼く"
+    ],
+    "tips": "生地を型に敷き込む際は、側面まで均等の厚さになるようにしっかりと押さえてください",
+    "emoji": "🥮",
+    "tags": []
+  },
+  {
     "id": "yt_2nwrpIU7YU8",
     "date": "2026-12-18",
     "source": "YouTube",
@@ -246,68 +582,5 @@
     "tags": [
       "火を使わない"
     ]
-  },
-  {
-    "id": "mealdb_53131",
-    "date": "2026-12-18",
-    "source": "TheMealDB",
-    "title": "ノルウェープリンスケーキ",
-    "desc": "香ばしいアーモンドフィリングをタルト生地で包んで焼き上げる北欧の伝統菓子",
-    "category": "スイーツ",
-    "time": 60,
-    "image_url": "https://www.themealdb.com/images/media/meals/9zqrod1763075574.jpg",
-    "video_url": "https://www.youtube.com/watch?v=MBh7sQcdzwo",
-    "source_url": "https://scandinaviancookbook.com/fyrstekake-norwegian-prince-cake/",
-    "ingredients": [
-      {
-        "name": "砂糖",
-        "amount": "大さじ6"
-      },
-      {
-        "name": "バニラエッセンス",
-        "amount": "小さじ1/2"
-      },
-      {
-        "name": "バター",
-        "amount": "80g"
-      },
-      {
-        "name": "卵黄",
-        "amount": "2個"
-      },
-      {
-        "name": "薄力粉",
-        "amount": "200g"
-      },
-      {
-        "name": "ベーキングパウダー",
-        "amount": "小さじ1/2"
-      },
-      {
-        "name": "アーモンド",
-        "amount": "120g"
-      },
-      {
-        "name": "ブラウンシュガー",
-        "amount": "大さじ6"
-      },
-      {
-        "name": "溶かしバター",
-        "amount": "大さじ1"
-      },
-      {
-        "name": "卵",
-        "amount": "1個"
-      }
-    ],
-    "steps": [
-      "砂糖、バニラ、バターを混ぜ合わせ、卵黄、薄力粉、ベーキングパウダーを加えて滑らかになるまでこね、冷蔵庫で30分以上休ませる",
-      "フードプロセッサーでアーモンドと砂糖を細かく砕き、バター、卵、香料を混ぜ合わせてフィリングを作る",
-      "生地の3/2を型に敷き詰め、アーモンドフィリングを均等に広げる",
-      "残りの生地を棒状にして格子状に上に乗せ、溶き卵を塗って175度のオーブンで45分焼く"
-    ],
-    "tips": "生地を型に敷き込む際は、側面まで均等の厚さになるようにしっかりと押さえてください",
-    "emoji": "🥮",
-    "tags": []
   }
 ]
