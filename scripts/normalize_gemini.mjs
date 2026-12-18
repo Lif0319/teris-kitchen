@@ -65,30 +65,49 @@ function sanitizeRecipeObject(obj, { date, fallbackId, fallbackSource, raw = {} 
 
 async function callGeminiJson(prompt, apiKey) {
   const url = `${GEMINI_ENDPOINT}?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.4,
-        responseMimeType: "application/json",
-      },
-    }),
-    signal: AbortSignal.timeout(30000),
-  });
+  let lastErr;
 
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    throw new Error(`Gemini API HTTP ${res.status}: ${body.slice(0, 200)}`);
-  }
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.4,
+            responseMimeType: "application/json",
+          },
+        }),
+        signal: AbortSignal.timeout(30000),
+      });
 
-  const data = await res.json();
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) {
-    throw new Error("Gemini API レスポンスが空です");
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        const err = new Error(`Gemini API HTTP ${res.status}: ${body.slice(0, 200)}`);
+        if ((res.status === 503 || res.status === 429) && attempt === 1) {
+          lastErr = err;
+          await new Promise((r) => setTimeout(r, 2500));
+          continue;
+        }
+        throw err;
+      }
+
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) {
+        throw new Error("Gemini API レスポンスが空です");
+      }
+      return JSON.parse(text);
+    } catch (err) {
+      lastErr = err;
+      if (attempt === 1) {
+        await new Promise((r) => setTimeout(r, 2000));
+        continue;
+      }
+    }
   }
-  return JSON.parse(text);
+  throw lastErr;
 }
 
 export async function normalizeExternalRecipeWithGemini(rawItem, { date, apiKey = process.env.GEMINI_API_KEY } = {}) {

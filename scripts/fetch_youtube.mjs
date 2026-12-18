@@ -5,12 +5,24 @@
 const YT_SEARCH_URL = "https://www.googleapis.com/youtube/v3/search";
 const YT_VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos";
 
+const DEFAULT_YT_QUERIES = [
+  "簡単 主菜 豚肉 鶏肉 レシピ",
+  "簡単 副菜 野菜 おかず レシピ",
+  "簡単 味噌汁 スープ 汁物 レシピ",
+  "簡単 丼 麺 パスタ ご飯 レシピ",
+  "フライパンだけ 時短 レシピ",
+  "レンジだけ 簡単 おかず レシピ",
+  "和食 家庭料理 定番 レシピ",
+];
+
 export async function fetchYouTubeRecipes({
   apiKey = process.env.YOUTUBE_API_KEY,
-  query = process.env.YOUTUBE_QUERY || "簡単 家庭料理 レシピ 作り方",
+  query = process.env.YOUTUBE_QUERY || "",
   channelId = process.env.YOUTUBE_CHANNEL_ID || "",
-  limit = 2,
+  limit = 3,
 } = {}) {
+  const effectiveQuery =
+    query || DEFAULT_YT_QUERIES[Math.floor(Math.random() * DEFAULT_YT_QUERIES.length)];
   if (!apiKey) {
     return { source: "YouTube", status: "SKIPPED", items: [], message: "YOUTUBE_API_KEY 未設定" };
   }
@@ -27,7 +39,7 @@ export async function fetchYouTubeRecipes({
     if (channelId) {
       searchUrl.searchParams.set("channelId", channelId);
     } else {
-      searchUrl.searchParams.set("q", query);
+      searchUrl.searchParams.set("q", effectiveQuery);
     }
 
     const searchRes = await fetch(searchUrl, { signal: AbortSignal.timeout(15000) });

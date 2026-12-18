@@ -93,8 +93,8 @@ async function main() {
   // 2. 各ソースから独立して取得
   const externalResults = await Promise.all([
     fetchRakutenRecipes({ limit: 2 }),
-    fetchYouTubeRecipes({ limit: 2 }),
-    fetchTheMealDBRecipes({ count: 2 }),
+    fetchYouTubeRecipes({ limit: 4 }),
+    fetchTheMealDBRecipes({ count: 1 }),
   ]);
 
   for (const res of externalResults) {
@@ -196,7 +196,10 @@ async function main() {
   // GitHub Actions Step Summary への出力（失敗時の早期検知用）
   if (process.env.GITHUB_STEP_SUMMARY) {
     const rows = logs
-      .map((l) => `| ${l.date} | ${l.source} | ${l.status} | ${l.added_count} | ${l.message} |`)
+      .map((l) => {
+        const cleanMsg = String(l.message ?? "").replace(/[\r\n|]+/g, " ").slice(0, 140);
+        return `| ${l.date} | ${l.source} | ${l.status} | ${l.added_count} | ${cleanMsg} |`;
+      })
       .join("\n");
     const summary = `### てりずキッチン 自動更新ログ\n\n合計レシピ数: **${merged.length}件**（今回追加: **${newlyAdded.length}件** / Sheets同期: ${sheetsReadOk ? "ON" : "OFF"}）\n\n| 日付 | ソース | ステータス | 追加数 | メッセージ |\n| --- | --- | --- | --- | --- |\n${rows}\n`;
     await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary, "utf-8").catch(() => {});

@@ -22,8 +22,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const YT_QUERIES = [
   "簡単 主菜 豚肉 鶏肉 レシピ",
   "簡単 副菜 野菜 おかず レシピ",
-  "簡単 スープ 味噌汁 汁物 レシピ",
+  "簡単 味噌汁 スープ 汁物 レシピ",
   "簡単 丼 麺 パスタ ご飯 レシピ",
+  "フライパンだけ 時短 レシピ",
+  "レンジだけ 簡単 おかず レシピ",
+  "和食 家庭料理 定番 レシピ",
   "簡単 スイーツ お菓子 レシピ",
 ];
 
@@ -69,7 +72,7 @@ async function main() {
   }
 
   // 2. TheMealDB（キー不要・写真付き）
-  const mealRes = await fetchTheMealDBRecipes({ count: 6 });
+  const mealRes = await fetchTheMealDBRecipes({ count: 2 });
   if (mealRes.status === "SUCCESS") rawPool.push(...mealRes.items);
 
   // 3. 楽天レシピ（キーがある場合のみ）
