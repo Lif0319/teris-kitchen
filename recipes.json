@@ -1,5 +1,253 @@
 [
   {
+    "id": "yt_2nwrpIU7YU8",
+    "date": "2026-12-18",
+    "source": "YouTube",
+    "title": "豚こま味噌漬け",
+    "desc": "下味冷凍しておけば当日はレンジだけで簡単に作れる",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/2nwrpIU7YU8/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=2nwrpIU7YU8",
+    "source_url": "https://www.youtube.com/watch?v=2nwrpIU7YU8",
+    "ingredients": [
+      {
+        "name": "豚こま肉",
+        "amount": "400g"
+      },
+      {
+        "name": "味噌",
+        "amount": "60g"
+      },
+      {
+        "name": "酒",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "みりん",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "醤油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "はちみつ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1片"
+      },
+      {
+        "name": "生姜",
+        "amount": "12g"
+      }
+    ],
+    "steps": [
+      "袋に豚こま肉と調味料を入れてよく揉み込み、平たくして冷凍する",
+      "食べる前夜に冷蔵庫へ移して解凍しておく",
+      "当日は袋ごと耐熱容器に入れ、レンジ600Wで加熱して中心まで火を通す",
+      "袋を外し、ハサミで食べやすくカットする"
+    ],
+    "tips": "前夜に冷蔵庫に移してしっかり解凍しておくと、加熱ムラなく均一に火が通りやすくなります。",
+    "emoji": "🐷",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_FounD0m-z50",
+    "date": "2026-12-18",
+    "source": "YouTube",
+    "title": "豚こまオイスター漬けの下味冷凍",
+    "desc": "下味冷凍しておけば当日はレンジだけで簡単に作れる",
+    "category": "時短",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/FounD0m-z50/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=FounD0m-z50",
+    "source_url": "https://www.youtube.com/watch?v=FounD0m-z50",
+    "ingredients": [
+      {
+        "name": "豚こま肉",
+        "amount": "400g"
+      },
+      {
+        "name": "オイスターソース",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "醤油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1片"
+      }
+    ],
+    "steps": [
+      "豚こまを袋に入れ調味料とにんにくを加えてよく揉み込み平たくして冷凍する",
+      "食べる前夜に冷蔵庫へ移して解凍しておく",
+      "当日は袋ごと耐熱容器に入れ結び目を切ってレンジ600Wで4分加熱する",
+      "裏返して中心まで火を通し袋を外しハサミで食べやすくカットする"
+    ],
+    "tips": "前夜から冷蔵庫でしっかり解凍しておくことでムラなく加熱できます",
+    "emoji": "🐷",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_VV060cUkJpo",
+    "date": "2026-12-18",
+    "source": "YouTube",
+    "title": "やみつき手羽元",
+    "desc": "フライパンひとつで簡単に作れるやみつき手羽元おかず",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/VV060cUkJpo/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=VV060cUkJpo",
+    "source_url": "https://www.youtube.com/watch?v=VV060cUkJpo",
+    "ingredients": [
+      {
+        "name": "手羽元",
+        "amount": "6本"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "おろしにんにく",
+        "amount": "小さじ1/2"
+      }
+    ],
+    "steps": [
+      "手羽元にフォークで穴を刺し、塩と薄力粉をまぶす",
+      "フライパンに油を熱し、手羽元を並べて両面を焼く",
+      "蓋をして蒸し焼きにし、火を通す",
+      "調味料とニンニクを加えてタレを絡めながら炒り上げる"
+    ],
+    "tips": "小さなお子様に取り分けたあとでブラックペッパーを加えると大人も美味しく楽しめます",
+    "emoji": "🍗",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_6qqNQw9RcDw",
+    "date": "2026-12-18",
+    "source": "YouTube",
+    "title": "骨取りサバの塩焼き",
+    "desc": "骨なしサバをフライパンで焼くだけの手軽なおかず",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/6qqNQw9RcDw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=6qqNQw9RcDw",
+    "source_url": "https://www.youtube.com/watch?v=6qqNQw9RcDw",
+    "ingredients": [
+      {
+        "name": "骨取りサバ",
+        "amount": "2切"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      }
+    ],
+    "steps": [
+      "サバの水分をキッチンペーパーで拭き取る",
+      "フライパンに油を熱し、サバの皮目を下にして中火で焼く",
+      "焼き色がついたら裏返し、中まで火を通す"
+    ],
+    "tips": "無塩のサバを使う場合は、焼く前に軽く塩を振ると美味しく仕上がります",
+    "emoji": "🐟",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "mealdb_53492",
+    "date": "2026-12-18",
+    "source": "TheMealDB",
+    "title": "ブルガリアン グリーンサラダ",
+    "desc": "シャキシャキ野菜をビネガーとオリーブオイルでさっぱり味わう",
+    "category": "副菜",
+    "time": 10,
+    "image_url": "https://www.themealdb.com/images/media/meals/6awyvm1782685205.jpg",
+    "video_url": "",
+    "source_url": "https://cookinglsl.com/bulgarian-green-salad-recipe/#wprm-recipe-container-24454",
+    "ingredients": [
+      {
+        "name": "レタス",
+        "amount": "1/4玉"
+      },
+      {
+        "name": "ラディッシュ",
+        "amount": "3〜4個"
+      },
+      {
+        "name": "きゅうり",
+        "amount": "1/2本"
+      },
+      {
+        "name": "青ネギ",
+        "amount": "2本"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      },
+      {
+        "name": "りんご酢",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "ボウルに食べやすく切ったレタスを入れる。",
+      "薄切りにしたラディッシュ、きゅうり、小口切りの青ネギを加える。",
+      "酢とオリーブオイルを回しかけ、塩を振って優しく和える。",
+      "お好みでゆで卵やハーブをトッピングして仕上げる。"
+    ],
+    "tips": "野菜の水気をしっかり切ることでドレッシングがよく馴染み美味しく仕上がります。",
+    "emoji": "🥗",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
     "id": "mealdb_53131",
     "date": "2026-12-18",
     "source": "TheMealDB",
@@ -61,292 +309,5 @@
     "tips": "生地を型に敷き込む際は、側面まで均等の厚さになるようにしっかりと押さえてください",
     "emoji": "🥮",
     "tags": []
-  },
-  {
-    "id": "yt_1gEarMsltZk",
-    "date": "2026-12-18",
-    "source": "YouTube",
-    "title": "焼き鳥",
-    "desc": "甘辛タレが絶品の香ばしくてジューシーな本格焼き鳥",
-    "category": "主菜",
-    "time": 20,
-    "image_url": "https://i.ytimg.com/vi/1gEarMsltZk/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=1gEarMsltZk",
-    "source_url": "https://www.youtube.com/watch?v=1gEarMsltZk",
-    "ingredients": [
-      {
-        "name": "鶏もも肉",
-        "amount": "1枚"
-      },
-      {
-        "name": "長ねぎ",
-        "amount": "1本"
-      },
-      {
-        "name": "竹串",
-        "amount": "4本"
-      },
-      {
-        "name": "醤油",
-        "amount": "大さじ2"
-      },
-      {
-        "name": "みりん",
-        "amount": "大さじ2"
-      },
-      {
-        "name": "砂糖",
-        "amount": "大さじ1"
-      },
-      {
-        "name": "酒",
-        "amount": "大さじ2"
-      }
-    ],
-    "steps": [
-      "鶏肉と長ねぎをひと口大の均等な大きさに切る",
-      "鶏肉と長ねぎを交互に竹串に刺していく",
-      "醤油、みりん、砂糖、酒を合わせたタレを用意する",
-      "フライパンで焼きながらタレを何度も塗って仕上げる"
-    ],
-    "tips": "鶏肉を均等な大きさに切ることで火通りが均一になり美味しく仕上がります",
-    "emoji": "🍢",
-    "tags": []
-  },
-  {
-    "id": "mealdb_53444",
-    "date": "2026-12-18",
-    "source": "TheMealDB",
-    "title": "チロル風ダンプリング",
-    "desc": "旨味たっぷりのハムとパンで作る本場オーストリアの伝統料理",
-    "category": "主菜",
-    "time": 45,
-    "image_url": "https://www.themealdb.com/images/media/meals/jbw8m11780155348.jpg",
-    "video_url": "",
-    "source_url": "https://www.austria.info/en-gb/recipes/tirolean-dumplings/",
-    "ingredients": [
-      {
-        "name": "食パン",
-        "amount": "200g"
-      },
-      {
-        "name": "牛乳",
-        "amount": "200ml"
-      },
-      {
-        "name": "スモークハム",
-        "amount": "100g"
-      },
-      {
-        "name": "卵",
-        "amount": "3個"
-      },
-      {
-        "name": "エシャロット",
-        "amount": "2個"
-      },
-      {
-        "name": "バター",
-        "amount": "適量"
-      },
-      {
-        "name": "パセリ",
-        "amount": "大さじ2"
-      },
-      {
-        "name": "薄力粉",
-        "amount": "大さじ2"
-      },
-      {
-        "name": "塩",
-        "amount": "少々"
-      },
-      {
-        "name": "こしょう",
-        "amount": "少々"
-      },
-      {
-        "name": "ナツメグ",
-        "amount": "少々"
-      }
-    ],
-    "steps": [
-      "エシャロットをみじん切りにし、ハムをサイコロ状に切ってバターで炒め、パセリと合わせて火から下ろす",
-      "ボウルに入れたパンに、牛乳、卵、調味料を混ぜ合わせたものを注ぎ、炒めた具材と小麦粉を加えて混ぜて30分おく",
-      "水で手を湿らせながら生地を丸めてダンプリングの形を作る",
-      "沸騰したお湯に入れ、弱火で8〜20分ほど優しく煮る",
-      "お湯から取り出して水気を切り、パセリと溶かしバターをかけて仕上げる"
-    ],
-    "tips": "生地を丸める際は水で手を湿らせると形がきれいに整います",
-    "emoji": "🥟",
-    "tags": [
-      "フライパンだけ"
-    ]
-  },
-  {
-    "id": "mealdb_52961",
-    "date": "2026-12-18",
-    "source": "TheMealDB",
-    "title": "リコッタプディング",
-    "desc": "イタリアの伝統的なリコッタチーズを使った焼き菓子",
-    "category": "スイーツ",
-    "time": 45,
-    "image_url": "https://www.themealdb.com/images/media/meals/1549542877.jpg",
-    "video_url": "https://www.youtube.com/watch?v=6dzd6Ra6sb4",
-    "source_url": "https://thehappyfoodie.co.uk/recipes/ricotta-cake-budino-di-ricotta",
-    "ingredients": [
-      {
-        "name": "リコッタチーズ",
-        "amount": "500g"
-      },
-      {
-        "name": "卵",
-        "amount": "4個"
-      },
-      {
-        "name": "薄力粉",
-        "amount": "大さじ3"
-      },
-      {
-        "name": "砂糖",
-        "amount": "250g"
-      },
-      {
-        "name": "シナモン",
-        "amount": "小さじ1"
-      },
-      {
-        "name": "レモンの皮(すりおろし)",
-        "amount": "2個分"
-      },
-      {
-        "name": "ダークラム",
-        "amount": "大さじ5"
-      },
-      {
-        "name": "粉砂糖",
-        "amount": "適量"
-      }
-    ],
-    "steps": [
-      "リコッタチーズを滑らかにし、卵黄、薄力粉、砂糖、シナモン、レモンの皮、ラム酒を混ぜ合わせます",
-      "卵白を泡立ててメレンゲを作り、生地に優しく混ぜ合わせます",
-      "型に流し入れ、180℃のオーブンで約40分、しっかり固まるまで焼き上げます",
-      "お好みで粉砂糖を振りかけてお召し上がりください"
-    ],
-    "tips": "卵白を泡立てる際はしっかりと角が立つまで混ぜるとふわっとした仕上がりになります",
-    "emoji": "🍮",
-    "tags": []
-  },
-  {
-    "id": "yt_yr0tTWxmxks",
-    "date": "2026-12-18",
-    "source": "YouTube",
-    "title": "甘辛焼き豆腐",
-    "desc": "外はこんがり中はふんわり香ばしい甘辛焼き豆腐",
-    "category": "主菜",
-    "time": 15,
-    "image_url": "https://i.ytimg.com/vi/yr0tTWxmxks/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=yr0tTWxmxks",
-    "source_url": "https://www.youtube.com/watch?v=yr0tTWxmxks",
-    "ingredients": [
-      {
-        "name": "木綿豆腐",
-        "amount": "1丁"
-      },
-      {
-        "name": "青唐辛子",
-        "amount": "2本"
-      },
-      {
-        "name": "青ねぎ",
-        "amount": "適量"
-      },
-      {
-        "name": "ごま",
-        "amount": "適量"
-      },
-      {
-        "name": "醤油",
-        "amount": "大さじ1"
-      },
-      {
-        "name": "みりん",
-        "amount": "大さじ1"
-      },
-      {
-        "name": "砂糖",
-        "amount": "小さじ1"
-      }
-    ],
-    "steps": [
-      "木綿豆腐の水気を切り、食べやすい大きさに切る。",
-      "フライパンに油を熱し、豆腐の表面がこんがりするまで両面を焼き上げる。",
-      "青唐辛子と青ねぎを加え、サッと炒め合わせる。",
-      "特製甘辛ソースを回しかけ、全体にしっかりと絡める。",
-      "器に盛り付け、ごまを振って温かいうちに仕上げる。"
-    ],
-    "tips": "豆腐の表面を香ばしく焼き上げてから特製ソースをしっかり絡めると美味しく仕上がります。",
-    "emoji": "豆腐",
-    "tags": [
-      "フライパンだけ"
-    ]
-  },
-  {
-    "id": "yt_TCrhhKm-HbU",
-    "date": "2026-12-18",
-    "source": "YouTube",
-    "title": "牛丼",
-    "desc": "牛肉と玉ねぎを甘辛いタレで煮込んだ定番の味",
-    "category": "ご飯・麺",
-    "time": 15,
-    "image_url": "https://i.ytimg.com/vi/TCrhhKm-HbU/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=TCrhhKm-HbU",
-    "source_url": "https://www.youtube.com/watch?v=TCrhhKm-HbU",
-    "ingredients": [
-      {
-        "name": "牛バラ肉",
-        "amount": "200g"
-      },
-      {
-        "name": "玉ねぎ",
-        "amount": "1/2個"
-      },
-      {
-        "name": "水",
-        "amount": "200ml"
-      },
-      {
-        "name": "醤油",
-        "amount": "大さじ2"
-      },
-      {
-        "name": "みりん",
-        "amount": "大さじ2"
-      },
-      {
-        "name": "砂糖",
-        "amount": "大さじ1"
-      },
-      {
-        "name": "和風だし",
-        "amount": "小さじ1/2"
-      },
-      {
-        "name": "ご飯",
-        "amount": "2膳分"
-      }
-    ],
-    "steps": [
-      "玉ねぎは薄切りにし、牛肉は食べやすい長さに切る",
-      "鍋に水、調味料を入れて火にかけ、煮立ったら玉ねぎを加える",
-      "玉ねぎがしんなりしたら牛肉を加え、アクを取りながら中火で煮込む",
-      "器にご飯を盛り、具材を汁ごとたっぷりとかける"
-    ],
-    "tips": "煮込む前に玉ねぎを少ししんなりさせることで味がよく染み込みます",
-    "emoji": "🍚",
-    "tags": [
-      "フライパンだけ"
-    ]
   }
 ]
