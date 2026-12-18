@@ -298,6 +298,9 @@
     utensilChips: document.querySelectorAll(".utensil-chips .chip-utensil"),
     sortSelect: document.getElementById("sort-select"),
     resultSummary: document.getElementById("result-summary"),
+    featuredSection: document.getElementById("featured-section"),
+    featuredDate: document.getElementById("featured-date"),
+    featuredGrid: document.getElementById("featured-grid"),
     stateContainer: document.getElementById("state-container"),
     recipeGrid: document.getElementById("recipe-grid"),
     loadMoreWrap: document.getElementById("load-more-wrap"),
@@ -574,6 +577,17 @@
       mediaDiv.appendChild(fallback);
     }
 
+    const overlay = document.createElement("div");
+    overlay.className = "card-overlay";
+    overlay.innerHTML = `
+      <h3 class="card-overlay-title">${escapeHtml(recipe.title)}</h3>
+      <div class="card-overlay-sub">
+        <span>${escapeHtml(recipe.category)}</span>
+        ${recipe.time > 0 ? `<span>⏱ ${escapeHtml(recipe.time)}分</span>` : ""}
+      </div>
+    `;
+    mediaDiv.appendChild(overlay);
+
     if (isNew) {
       const newBadge = document.createElement("span");
       newBadge.className = "card-badge-new";
@@ -597,19 +611,12 @@
     body.className = "card-body";
     body.innerHTML = `
       <div class="card-meta">
-        <span class="pill pill-cat">${escapeHtml(recipe.category)}</span>
         <span class="pill pill-source">${escapeHtml(recipe.source)}</span>
-        ${recipe.time > 0 ? `<span class="card-time">⏱ ${escapeHtml(recipe.time)}分</span>` : ""}
+        ${recipe.tags
+          .map((t) => `<span class="pill pill-tag">${escapeHtml(t)}</span>`)
+          .join("")}
       </div>
-      <h3 class="card-title">${escapeHtml(recipe.title)}</h3>
       <p class="card-desc">${escapeHtml(recipe.desc)}</p>
-      ${
-        recipe.tags.length > 0
-          ? `<div class="card-tags">${recipe.tags
-              .map((t) => `<span class="pill pill-tag">${escapeHtml(t)}</span>`)
-              .join("")}</div>`
-          : ""
-      }
     `;
 
     card.appendChild(mediaDiv);
@@ -660,6 +667,22 @@
     const filtered = getFilteredRecipes();
     const viewLabel = state.activeView === "favorites" ? "お気に入り" : "レシピ";
     els.resultSummary.textContent = `${viewLabel}：${filtered.length}件`;
+
+    // 今日のおすすめ（検索・絞り込みなし＆レシピ一覧タブのときだけ最大3件表示）
+    const showFeatured =
+      state.activeView === "recipes" && !hasActiveFilters() && filtered.length >= 3;
+    if (els.featuredSection) {
+      els.featuredSection.hidden = !showFeatured;
+      if (showFeatured) {
+        els.featuredDate.textContent = getTodayJst().slice(5).replace("-", "/") + " 更新";
+        els.featuredGrid.innerHTML = "";
+        const featFrag = document.createDocumentFragment();
+        for (const r of filtered.slice(0, 3)) {
+          featFrag.appendChild(createRecipeCard(r));
+        }
+        els.featuredGrid.appendChild(featFrag);
+      }
+    }
 
     els.recipeGrid.innerHTML = "";
 
