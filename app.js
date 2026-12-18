@@ -1276,9 +1276,16 @@
   ];
 
   function estimateShelfLifeDays(name) {
+    const base = normalizeBase(name);
     const norm = normalizeText(name);
     for (const rule of SHELF_LIFE_RULES) {
-      if (rule.keywords.some((kw) => norm.includes(normalizeText(kw)))) {
+      if (
+        rule.keywords.some((kw) => {
+          const kwBase = normalizeBase(kw);
+          const kwNorm = normalizeText(kw);
+          return base.includes(kwBase) || norm.includes(kwNorm);
+        })
+      ) {
         return rule.days;
       }
     }
