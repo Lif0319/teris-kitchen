@@ -1,5 +1,68 @@
 [
   {
+    "id": "mealdb_53131",
+    "date": "2026-12-18",
+    "source": "TheMealDB",
+    "title": "ノルウェープリンスケーキ",
+    "desc": "香ばしいアーモンドフィリングをタルト生地で包んで焼き上げる北欧の伝統菓子",
+    "category": "スイーツ",
+    "time": 60,
+    "image_url": "https://www.themealdb.com/images/media/meals/9zqrod1763075574.jpg",
+    "video_url": "https://www.youtube.com/watch?v=MBh7sQcdzwo",
+    "source_url": "https://scandinaviancookbook.com/fyrstekake-norwegian-prince-cake/",
+    "ingredients": [
+      {
+        "name": "砂糖",
+        "amount": "大さじ6"
+      },
+      {
+        "name": "バニラエッセンス",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "バター",
+        "amount": "80g"
+      },
+      {
+        "name": "卵黄",
+        "amount": "2個"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "200g"
+      },
+      {
+        "name": "ベーキングパウダー",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "アーモンド",
+        "amount": "120g"
+      },
+      {
+        "name": "ブラウンシュガー",
+        "amount": "大さじ6"
+      },
+      {
+        "name": "溶かしバター",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      }
+    ],
+    "steps": [
+      "砂糖、バニラ、バターを混ぜ合わせ、卵黄、薄力粉、ベーキングパウダーを加えて滑らかになるまでこね、冷蔵庫で30分以上休ませる",
+      "フードプロセッサーでアーモンドと砂糖を細かく砕き、バター、卵、香料を混ぜ合わせてフィリングを作る",
+      "生地の3/2を型に敷き詰め、アーモンドフィリングを均等に広げる",
+      "残りの生地を棒状にして格子状に上に乗せ、溶き卵を塗って175度のオーブンで45分焼く"
+    ],
+    "tips": "生地を型に敷き込む際は、側面まで均等の厚さになるようにしっかりと押さえてください",
+    "emoji": "🥮",
+    "tags": []
+  },
+  {
     "id": "yt_1gEarMsltZk",
     "date": "2026-12-18",
     "source": "YouTube",
