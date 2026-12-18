@@ -1207,6 +1207,7 @@
 
     els.modal.hidden = false;
     document.body.classList.add("modal-open");
+    els.modalBody.scrollTop = 0;
     els.modalCloseBtn.focus();
   }
 

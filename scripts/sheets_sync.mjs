@@ -66,8 +66,14 @@ async function getAccessToken(serviceAccountJson) {
   return data.access_token;
 }
 
+function getSpreadsheetId() {
+  const raw = String(process.env.GOOGLE_SPREADSHEET_ID || "").trim();
+  const match = raw.match(/\/d\/([a-zA-Z0-9-_]+)/);
+  return match ? match[1] : raw;
+}
+
 export function isSheetsConfigured() {
-  return Boolean(process.env.GOOGLE_SPREADSHEET_ID && process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+  return Boolean(getSpreadsheetId() && process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
 }
 
 function rowToRecipe(row) {
@@ -113,7 +119,7 @@ function rowToRecipe(row) {
 
   return {
     id: String(id).trim(),
-    date: String(date).slice(0, 10),
+    date: String(date).trim().replace(/\//g, "-").slice(0, 10),
     source: String(source).trim() || "AI生成",
     title: String(title).trim(),
     desc: String(desc).trim(),
@@ -157,7 +163,7 @@ function recipeToRow(recipe) {
 }
 
 export async function readLedgerRecipes() {
-  const spreadsheetId = process.env.GOOGLE_SPREADSHEET_ID;
+  const spreadsheetId = getSpreadsheetId();
   const token = await getAccessToken(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
   const range = encodeURIComponent("シート1!A2:O");
   const url = `${SHEETS_BASE}/${spreadsheetId}/values/${range}`;
@@ -179,7 +185,7 @@ export async function readLedgerRecipes() {
 
 export async function appendLedgerRecipes(recipes, token) {
   if (!recipes.length) return;
-  const spreadsheetId = process.env.GOOGLE_SPREADSHEET_ID;
+  const spreadsheetId = getSpreadsheetId();
   const accessToken = token || (await getAccessToken(process.env.GOOGLE_SERVICE_ACCOUNT_JSON));
   const range = encodeURIComponent("シート1!A:O");
   const url = `${SHEETS_BASE}/${spreadsheetId}/values/${range}:append?valueInputOption=USER_ENTERED`;
@@ -204,7 +210,7 @@ export async function appendLedgerRecipes(recipes, token) {
 
 export async function appendExecutionLogs(logEntries, token) {
   if (!logEntries.length) return;
-  const spreadsheetId = process.env.GOOGLE_SPREADSHEET_ID;
+  const spreadsheetId = getSpreadsheetId();
   const accessToken = token || (await getAccessToken(process.env.GOOGLE_SERVICE_ACCOUNT_JSON));
   const range = encodeURIComponent("実行ログ!A:E");
   const url = `${SHEETS_BASE}/${spreadsheetId}/values/${range}:append?valueInputOption=USER_ENTERED`;

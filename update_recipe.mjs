@@ -9,6 +9,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fetchRakutenRecipes } from "./scripts/fetch_rakuten.mjs";
 import { fetchYouTubeRecipes } from "./scripts/fetch_youtube.mjs";
+import { fetchTheMealDBRecipes } from "./scripts/fetch_themealdb.mjs";
 import {
   normalizeExternalRecipeWithGemini,
   generateDailyAiRecipe,
@@ -93,6 +94,7 @@ async function main() {
   const externalResults = await Promise.all([
     fetchRakutenRecipes({ limit: 2 }),
     fetchYouTubeRecipes({ limit: 2 }),
+    fetchTheMealDBRecipes({ count: 2 }),
   ]);
 
   for (const res of externalResults) {

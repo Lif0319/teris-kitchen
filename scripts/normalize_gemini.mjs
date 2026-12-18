@@ -4,8 +4,8 @@
  * - 既存レシピと重複しない新着AIレシピ生成にも対応
  */
 
-const GEMINI_ENDPOINT =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 const ALLOWED_CATEGORIES = ["主菜", "副菜", "汁物", "ご飯・麺", "スイーツ", "時短"];
 const ALLOWED_TAGS = ["フライパンだけ", "レンジだけ", "火を使わない"];
