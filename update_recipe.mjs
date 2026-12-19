@@ -93,7 +93,7 @@ async function main() {
   // 2. 各ソースから独立して取得
   const externalResults = await Promise.all([
     fetchRakutenRecipes({ limit: 2 }),
-    fetchYouTubeRecipes({ limit: 4 }),
+    fetchYouTubeRecipes({ limit: 4, excludeIds: existingIds }),
     fetchTheMealDBRecipes({ count: 1 }),
   ]);
 
