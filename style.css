@@ -942,6 +942,60 @@ body.modal-open {
   margin-bottom: 18px;
 }
 
+.gacha-fridge-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #fff8eb;
+  border: 1px solid #f7d9a8;
+  color: #7c4700;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.gacha-fridge-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.backup-panel {
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.backup-summary {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.backup-desc {
+  margin: 8px 0 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.backup-file-label {
+  cursor: pointer;
+}
+
 .gacha-results {
   display: grid;
   grid-template-columns: 1fr;

@@ -141,6 +141,7 @@ async function main() {
     }
 
     let addedForSource = 0;
+    let similarSkipped = 0;
     const errors = [];
 
     for (const rawItem of res.items) {
@@ -152,6 +153,7 @@ async function main() {
         if (!normalized.image_url) continue;
         if (existingTitles.some((t) => isSimilarTitle(t, normalized.title))) {
           console.log(`類似タイトルをスキップ: ${normalized.title}`);
+          similarSkipped++;
           continue;
         }
         existingIds.add(normalized.id);
@@ -164,12 +166,15 @@ async function main() {
       }
     }
 
+    const baseMsg = errors.length > 0 ? errors.join(" / ") : res.message;
+    const finalMsg = similarSkipped > 0 ? `${baseMsg} / 類似重複:${similarSkipped}` : baseMsg;
+
     logs.push({
       date: today,
       source: res.source,
       status: errors.length > 0 && addedForSource === 0 ? "FAILED" : "SUCCESS",
       added_count: addedForSource,
-      message: errors.length > 0 ? errors.join(" / ") : res.message,
+      message: finalMsg,
     });
   }
 

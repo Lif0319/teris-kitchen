@@ -230,6 +230,19 @@
         </form>
 
         <div id="fridge-list-container" class="shopping-groups"></div>
+
+        <details class="backup-panel">
+          <summary class="backup-summary">⚙️ お気に入り・買い物・冷蔵庫のバックアップ／復元</summary>
+          <p class="backup-desc">機種変更やブラウザ履歴クリアに備えて、現在のデータをJSONで保存・復元できます。</p>
+          <div class="backup-actions">
+            <button type="button" id="backup-copy-btn" class="btn btn-outline btn-sm">📋 データをコピー</button>
+            <button type="button" id="backup-download-btn" class="btn btn-outline btn-sm">💾 ファイル保存</button>
+            <label class="btn btn-secondary btn-sm backup-file-label">
+              📥 ファイルから復元
+              <input type="file" id="backup-file-input" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -282,6 +295,11 @@
             </select>
           </div>
         </div>
+
+        <label class="gacha-fridge-toggle">
+          <input type="checkbox" id="gacha-urgent-fridge" />
+          <span>⏰ 冷蔵庫の「期限が近い食材」を優先して引く</span>
+        </label>
 
         <div class="gacha-btn-wrap">
           <button type="button" id="run-gacha-btn" class="btn btn-primary btn-lg">

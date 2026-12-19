@@ -341,8 +341,13 @@
     gachaTime: document.getElementById("gacha-time"),
     gachaTag: document.getElementById("gacha-tag"),
     gachaCount: document.getElementById("gacha-count"),
+    gachaUrgentFridge: document.getElementById("gacha-urgent-fridge"),
     runGachaBtn: document.getElementById("run-gacha-btn"),
     gachaResults: document.getElementById("gacha-results"),
+
+    backupCopyBtn: document.getElementById("backup-copy-btn"),
+    backupDownloadBtn: document.getElementById("backup-download-btn"),
+    backupFileInput: document.getElementById("backup-file-input"),
 
     modal: document.getElementById("recipe-modal"),
     modalWakeLockBtn: document.getElementById("modal-wakelock-btn"),
@@ -1239,13 +1244,50 @@
     const maxTime = Number(els.gachaTime.value) || 0;
     const tag = els.gachaTag.value;
     const count = Number(els.gachaCount.value) || 1;
+    const urgentOnly = Boolean(els.gachaUrgentFridge?.checked);
 
-    const pool = state.allRecipes.filter((r) => {
+    let pool = state.allRecipes.filter((r) => {
       if (cat !== "すべて" && r.category !== cat) return false;
       if (maxTime > 0 && (r.time <= 0 || r.time > maxTime)) return false;
       if (tag && !r.tags.includes(tag)) return false;
       return true;
     });
+
+    if (urgentOnly) {
+      if (state.fridgeItems.length === 0) {
+        showToast("冷蔵庫に食材が登録されていないため通常ガチャを実行します");
+      } else {
+        const urgentList = state.fridgeItems.filter((item) => {
+          const d = getExpiryDiffDays(item.expiry);
+          return d !== null && d <= 2;
+        });
+        const targetFridge = urgentList.length > 0 ? urgentList : state.fridgeItems;
+        const scored = pool
+          .map((r) => {
+            const hits = targetFridge.filter((f) =>
+              r.ingredients.some((ing) => {
+                const ingNorm = normalizeText(ing.name);
+                return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
+              })
+            ).length;
+            return { recipe: r, hits };
+          })
+          .filter((x) => x.hits > 0)
+          .sort((a, b) => b.hits - a.hits || Math.random() - 0.5);
+
+        if (scored.length === 0) {
+          els.gachaResults.innerHTML = `
+            <div class="state-container" style="grid-column: 1 / -1;">
+              <div class="state-emoji">🧊</div>
+              <p class="state-title">期限が近い食材に合うレシピが見つかりませんでした</p>
+              <p class="state-message">チェックを外すか、条件をゆるめてお試しください。</p>
+            </div>
+          `;
+          return;
+        }
+        pool = scored.map((x) => x.recipe);
+      }
+    }
 
     els.gachaResults.innerHTML = "";
     if (pool.length === 0) {
@@ -1259,8 +1301,9 @@
       return;
     }
 
-    const shuffled = [...pool].sort(() => Math.random() - 0.5);
-    const picked = shuffled.slice(0, Math.min(count, shuffled.length));
+    const picked = urgentOnly && state.fridgeItems.length > 0
+      ? pool.slice(0, Math.min(count, pool.length))
+      : [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
     const fragment = document.createDocumentFragment();
     for (const recipe of picked) {
       fragment.appendChild(createRecipeCard(recipe));
@@ -1463,6 +1506,54 @@
     }
   }
 
+  // バックアップ・復元
+  function buildBackupJson() {
+    return JSON.stringify(
+      {
+        app: "teris-kitchen",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        favorites: Array.from(state.favorites),
+        shoppingList: state.shoppingList,
+        fridgeItems: state.fridgeItems,
+      },
+      null,
+      2
+    );
+  }
+
+  function restoreFromBackupJson(rawText) {
+    let parsed;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      showToast("JSONの形式が正しくありません");
+      return;
+    }
+    if (!parsed || typeof parsed !== "object") {
+      showToast("復元データの形式が正しくありません");
+      return;
+    }
+
+    if (Array.isArray(parsed.favorites)) {
+      state.favorites = new Set(parsed.favorites.map((id) => String(id)));
+      saveFavorites();
+    }
+    if (Array.isArray(parsed.shoppingList)) {
+      state.shoppingList = parsed.shoppingList.filter((i) => i && typeof i.name === "string");
+      saveShoppingList();
+    }
+    if (Array.isArray(parsed.fridgeItems)) {
+      state.fridgeItems = parsed.fridgeItems.filter((i) => i && typeof i.name === "string");
+      saveFridgeItems();
+    }
+
+    renderFridgeView();
+    if (state.activeView === "shopping") renderShoppingList();
+    if (state.activeView === "recipes" || state.activeView === "favorites") renderRecipesView();
+    showToast("データを復元しました ✨");
+  }
+
   // ビュー切替
   function switchView(viewName) {
     state.activeView = viewName;
@@ -1648,6 +1739,44 @@
       state.fridgeFilterMode = true;
       switchView("recipes");
       showToast("冷蔵庫の食材で作れるレシピを表示中 🍳");
+    });
+
+    // バックアップ・復元
+    els.backupCopyBtn?.addEventListener("click", async () => {
+      const json = buildBackupJson();
+      try {
+        await navigator.clipboard.writeText(json);
+        showToast("バックアップデータをコピーしました 📋");
+      } catch {
+        showToast("コピーに失敗しました（ファイル保存をお試しください）");
+      }
+    });
+
+    els.backupDownloadBtn?.addEventListener("click", () => {
+      const json = buildBackupJson();
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `teris-kitchen-backup-${getTodayJst()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("バックアップファイルを保存しました 💾");
+    });
+
+    els.backupFileInput?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        restoreFromBackupJson(text);
+      } catch {
+        showToast("ファイルの読み込みに失敗しました");
+      } finally {
+        e.target.value = "";
+      }
     });
 
     // ガチャ

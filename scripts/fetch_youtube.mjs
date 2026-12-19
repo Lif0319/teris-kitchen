@@ -38,11 +38,12 @@ function getRotatedPublishedAfter() {
   return "";
 }
 
-function isExcludedVideo(snippet) {
+function classifySkipReason(snippet) {
   const title = String(snippet?.title || "");
-  if (!JAPANESE_REGEX.test(title)) return true;
+  if (!JAPANESE_REGEX.test(title)) return "nonJapanese";
   const text = `${title} ${snippet?.description || ""}`;
-  return EXCLUDE_REGEX.test(text);
+  if (EXCLUDE_REGEX.test(text)) return "excludedKeyword";
+  return null;
 }
 
 async function searchTopVideoForQuery({
@@ -51,6 +52,7 @@ async function searchTopVideoForQuery({
   channelId,
   excludeIds,
   publishedAfter,
+  skipStats,
 }) {
   const searchUrl = new URL(YT_SEARCH_URL);
   searchUrl.searchParams.set("key", apiKey);
@@ -75,10 +77,21 @@ async function searchTopVideoForQuery({
     throw new Error(`YouTube search HTTP ${searchRes.status}`);
   }
   const searchData = await searchRes.json();
-  const videoIds = (searchData?.items || [])
-    .filter((i) => !isExcludedVideo(i?.snippet))
-    .map((i) => i?.id?.videoId)
-    .filter((id) => id && !excludeIds.has(`yt_${id}`));
+  const videoIds = [];
+  for (const i of searchData?.items || []) {
+    const vid = i?.id?.videoId;
+    if (!vid) continue;
+    const reason = classifySkipReason(i?.snippet);
+    if (reason) {
+      skipStats[reason]++;
+      continue;
+    }
+    if (excludeIds.has(`yt_${vid}`)) {
+      skipStats.alreadyInLedger++;
+      continue;
+    }
+    videoIds.push(vid);
+  }
 
   if (videoIds.length === 0) return null;
 
@@ -93,7 +106,14 @@ async function searchTopVideoForQuery({
   }
   const videosData = await videosRes.json();
   const candidates = (videosData?.items || [])
-    .filter((v) => !isExcludedVideo(v?.snippet))
+    .filter((v) => {
+      const reason = classifySkipReason(v?.snippet);
+      if (reason) {
+        skipStats[reason]++;
+        return false;
+      }
+      return true;
+    })
     .sort((a, b) => Number(b.statistics?.viewCount || 0) - Number(a.statistics?.viewCount || 0));
 
   const top = candidates[0];
@@ -141,6 +161,7 @@ export async function fetchYouTubeRecipes({
 
     const items = [];
     const localSeen = new Set(excludeIds);
+    const skipStats = { nonJapanese: 0, excludedKeyword: 0, alreadyInLedger: 0 };
 
     for (const q of queries) {
       let item = await searchTopVideoForQuery({
@@ -149,6 +170,7 @@ export async function fetchYouTubeRecipes({
         channelId,
         excludeIds: localSeen,
         publishedAfter,
+        skipStats,
       });
       // 期間絞り込みで0件だった場合は全期間へフォールバック
       if (!item && publishedAfter) {
@@ -158,6 +180,7 @@ export async function fetchYouTubeRecipes({
           channelId,
           excludeIds: localSeen,
           publishedAfter: "",
+          skipStats,
         });
       }
       if (item) {
@@ -166,11 +189,13 @@ export async function fetchYouTubeRecipes({
       }
     }
 
+    const skipSummary = `非日本語:${skipStats.nonJapanese}/除外ワード:${skipStats.excludedKeyword}/登録済:${skipStats.alreadyInLedger}`;
     return {
       source: "YouTube",
       status: "SUCCESS",
       items,
-      message: `異ジャンル上位20件から人気 ${items.length}件取得`,
+      skipStats,
+      message: `異ジャンル上位20件から人気 ${items.length}件取得 (スキップ ${skipSummary})`,
     };
   } catch (err) {
     return {
