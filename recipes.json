@@ -1,5 +1,253 @@
 [
   {
+    "id": "yt_MIgjHdrIBvs",
+    "date": "2026-12-19",
+    "source": "YouTube",
+    "title": "具沢山味噌汁",
+    "desc": "具だくさんで心も体も温まる手軽な定番味噌汁",
+    "category": "汁物",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/MIgjHdrIBvs/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=MIgjHdrIBvs",
+    "source_url": "https://www.youtube.com/watch?v=MIgjHdrIBvs",
+    "ingredients": [
+      {
+        "name": "季節の野菜",
+        "amount": "適量"
+      },
+      {
+        "name": "だし汁",
+        "amount": "400ml"
+      },
+      {
+        "name": "味噌",
+        "amount": "大さじ2"
+      }
+    ],
+    "steps": [
+      "鍋にだし汁と食べやすく切った好みの具材を入れて火を通す",
+      "具材が柔らかくなったら火を止め、味噌を溶かし入れる",
+      "再び弱火で温めて、沸騰する直前に火を止める"
+    ],
+    "tips": "レシピにこだわらず、その時にある旬の食材をたっぷりと使って自由に作るのが美味しく作るコツです",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "yt_x--tXIkoM34",
+    "date": "2026-12-19",
+    "source": "YouTube",
+    "title": "基本の味噌汁",
+    "desc": "出汁を取らずに手軽に作れる本当においしい基本の味噌汁",
+    "category": "汁物",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/x--tXIkoM34/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=x--tXIkoM34",
+    "source_url": "https://www.youtube.com/watch?v=x--tXIkoM34",
+    "ingredients": [
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "もめん豆腐",
+        "amount": "1/2丁"
+      },
+      {
+        "name": "油揚げ",
+        "amount": "1枚"
+      },
+      {
+        "name": "にんじん",
+        "amount": "1/2本"
+      },
+      {
+        "name": "えのき",
+        "amount": "1袋"
+      },
+      {
+        "name": "水",
+        "amount": "1L"
+      },
+      {
+        "name": "味の素",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "味噌",
+        "amount": "100g"
+      },
+      {
+        "name": "ネギ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "お好みの野菜をカットする",
+      "油揚げは食べやすい大きさに切る",
+      "鍋に水と具材を入れて火を通す",
+      "顆粒だしで味を調え、火を止めてから味噌を溶き入れる"
+    ],
+    "tips": "味噌は必ず火を止めてから溶き入れることで、風味豊かでボヤけない美味しい味噌汁に仕上がります。",
+    "emoji": "椀",
+    "tags": []
+  },
+  {
+    "id": "yt_CVPJtrzRWrY",
+    "date": "2026-12-19",
+    "source": "YouTube",
+    "title": "基本のお味噌汁",
+    "desc": "ダシ取り不要で誰でも簡単に作れる美味しいお味噌汁",
+    "category": "汁物",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/CVPJtrzRWrY/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=CVPJtrzRWrY",
+    "source_url": "https://www.youtube.com/watch?v=CVPJtrzRWrY",
+    "ingredients": [
+      {
+        "name": "水",
+        "amount": "400ml"
+      },
+      {
+        "name": "和風だしの素",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "お好みの具材",
+        "amount": "適量"
+      },
+      {
+        "name": "味噌",
+        "amount": "大さじ1.5"
+      }
+    ],
+    "steps": [
+      "鍋に水と和風だしの素を入れて火にかける",
+      "お好みの具材を入れて火が通るまで煮る",
+      "火を弱めて味噌を溶き入れる",
+      "沸騰直前で火を止めてお椀に盛り付ける"
+    ],
+    "tips": "味噌を入れてからは沸騰させないようにすると風味良く仕上がります",
+    "emoji": "🥣",
+    "tags": []
+  },
+  {
+    "id": "yt_IOghVI_mQk0",
+    "date": "2026-12-19",
+    "source": "YouTube",
+    "title": "虚無味噌汁",
+    "desc": "お湯を注ぐだけで1分で作れる究極の即席味噌汁",
+    "category": "汁物",
+    "time": 1,
+    "image_url": "https://i.ytimg.com/vi/IOghVI_mQk0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=IOghVI_mQk0",
+    "source_url": "https://www.youtube.com/watch?v=IOghVI_mQk0",
+    "ingredients": [
+      {
+        "name": "味噌",
+        "amount": "小さじ3"
+      },
+      {
+        "name": "鰹節",
+        "amount": "6g"
+      },
+      {
+        "name": "味の素",
+        "amount": "4振り"
+      },
+      {
+        "name": "お湯",
+        "amount": "300ml"
+      },
+      {
+        "name": "小ネギ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "お椀に味噌、鰹節、味の素を入れる",
+      "お湯を注ぎよく混ぜ合わせる",
+      "小ネギを散らす"
+    ],
+    "tips": "沖縄の郷土料理かちゅーゆーをベースにした手軽で旨味たっぷりの味噌汁です",
+    "emoji": "🥣",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "mealdb_53057",
+    "date": "2026-12-19",
+    "source": "TheMealDB",
+    "title": "クロアチア風ビーフシチュー",
+    "desc": "牛肉と野菜をじっくり煮込んだ伝統的なクロアチアのグーラッシュ",
+    "category": "主菜",
+    "time": 120,
+    "image_url": "https://www.themealdb.com/images/media/meals/n1hcou1628770088.jpg",
+    "video_url": "https://www.youtube.com/watch?v=ipEz5u2T7KM",
+    "source_url": "https://www.chasingthedonkey.com/croatian-recipes-traditional-croatian-goulash/",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "amount": "300g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1個"
+      },
+      {
+        "name": "にんじん",
+        "amount": "1本"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1片"
+      },
+      {
+        "name": "赤ワイン",
+        "amount": "100ml"
+      },
+      {
+        "name": "水",
+        "amount": "1000ml"
+      },
+      {
+        "name": "マスタード",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "パプリカパウダー",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "ローリエ",
+        "amount": "1枚"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "牛肉を一口大に切り、マスタードとスパイスで下味をつけて1時間ほど冷蔵庫で寝かせる",
+      "鍋に油を熱し、牛肉の表面をこんがりと焼いて一度取り出す",
+      "みじん切りにした玉ねぎとすりおろしたにんじんを弱火で15分ほど炒める",
+      "野菜が柔らかくなったら肉と調味料、ワインを加え、アルコールを飛ばしながら煮込む",
+      "水を加え、蓋をして弱火で柔らかくなるまでじっくり煮込む"
+    ],
+    "tips": "肉をあらかじめマスタードとスパイスに漬け込むことで、お肉が柔らかく風味豊かに仕上がります。",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
     "id": "yt_lKBT18YC7q8",
     "date": "2026-12-19",
     "source": "YouTube",
