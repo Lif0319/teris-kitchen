@@ -1,5 +1,492 @@
 [
   {
+    "id": "yt_QZmWBtwhJPE",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "ふわふわ卵サンド",
+    "desc": "レンジ加熱でゆで卵不要で作る喫茶店風の絶品たまごサンド",
+    "category": "主菜",
+    "time": 3,
+    "image_url": "https://i.ytimg.com/vi/QZmWBtwhJPE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=QZmWBtwhJPE",
+    "source_url": "https://www.youtube.com/watch?v=QZmWBtwhJPE",
+    "ingredients": [
+      {
+        "name": "食パン",
+        "amount": "2枚"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "マヨネーズ",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "バター",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "耐熱容器に卵を割り入れ、黄身と白身を軽くほぐす",
+      "ラップをして電子レンジで様子を見ながら加熱する",
+      "加熱した卵をフォークなどで細かく潰し、マヨネーズと塩を混ぜ合わせる",
+      "バターを塗った食パンに挟み、食べやすい大きさに切る"
+    ],
+    "tips": "レンジで加熱しすぎると卵がボソボソになるため、とろっとした状態で止めるのがきれいに仕上げるコツです",
+    "emoji": "🥪",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_yDi74mdKuRU",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "野菜の無駄にしないスープ",
+    "desc": "フランスの星付きシェフに教わった絶品野菜スープ",
+    "category": "汁物",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/yDi74mdKuRU/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=yDi74mdKuRU",
+    "source_url": "https://www.youtube.com/watch?v=yDi74mdKuRU",
+    "ingredients": [
+      {
+        "name": "野菜の端っこや皮",
+        "amount": "適量"
+      },
+      {
+        "name": "水",
+        "amount": "400ml"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1/2"
+      }
+    ],
+    "steps": [
+      "鍋に野菜の端っこや皮と水を入れて火にかける",
+      "弱火でじっくり煮込んで旨味を引き出す",
+      "濾してから塩で味を調える"
+    ],
+    "tips": "野菜のクズを無駄なく使うことで深い味わいに仕上がります",
+    "emoji": "🥣",
+    "tags": []
+  },
+  {
+    "id": "yt_caUuwpEnEis",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "きのこのクリームパスタ",
+    "desc": "きのこの香りと旨みを極限まで引き出す絶品パスタ",
+    "category": "ご飯・麺",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/caUuwpEnEis/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=caUuwpEnEis",
+    "source_url": "https://www.youtube.com/watch?v=caUuwpEnEis",
+    "ingredients": [
+      {
+        "name": "パスタ",
+        "amount": "160g"
+      },
+      {
+        "name": "きのこ",
+        "amount": "200g"
+      },
+      {
+        "name": "生クリーム",
+        "amount": "200ml"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1片"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      },
+      {
+        "name": "パルメザンチーズ",
+        "amount": "大さじ2"
+      }
+    ],
+    "steps": [
+      "鍋にお湯を沸かし、塩を入れてパスタを茹でる",
+      "フライパンにオリーブオイルとにんにくを入れて熱し、香りを出す",
+      "食べやすく切ったきのこを加えてしっかりと炒め合わせる",
+      "生クリームと茹で汁を加え、軽く煮詰めてソースを作る",
+      "茹で上がったパスタとチーズを加えて和える"
+    ],
+    "tips": "きのこは動かさずに焼き色をつけることで香りと旨みが最大限に引き出されます",
+    "emoji": "🍝",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_hB2RFdveSks",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "ピーマンとちくわの炒め物",
+    "desc": "あと一品にぴったりな簡単で香ばしい炒め物",
+    "category": "副菜",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/hB2RFdveSks/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=hB2RFdveSks",
+    "source_url": "https://www.youtube.com/watch?v=hB2RFdveSks",
+    "ingredients": [
+      {
+        "name": "ピーマン",
+        "amount": "2個"
+      },
+      {
+        "name": "ちくわ",
+        "amount": "2本"
+      },
+      {
+        "name": "ごま油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "醤油",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "ピーマンは細切りにし、ちくわは輪切りにする",
+      "フライパンにごま油を熱し、ピーマンとちくわを炒める",
+      "火が通ったら醤油を回し入れてさっと炒め合わせる"
+    ],
+    "tips": "強火で手早く炒めることでピーマンの食感が良くなります。",
+    "emoji": "🫑",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "mealdb_52764",
+    "date": "2026-12-20",
+    "source": "TheMealDB",
+    "title": "エビのサガナキ風",
+    "desc": "旨みたっぷりのトマトソースにフェタチーズが絡むギリシャの伝統料理",
+    "category": "主菜",
+    "time": 45,
+    "image_url": "https://www.themealdb.com/images/media/meals/wuvryu1468232995.jpg",
+    "video_url": "https://www.youtube.com/watch?v=uO0ejc85zSE",
+    "source_url": "https://www.themealdb.com/meal/52764",
+    "ingredients": [
+      {
+        "name": "エビ",
+        "amount": "500g"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1個"
+      },
+      {
+        "name": "パセリ",
+        "amount": "適量"
+      },
+      {
+        "name": "白ワイン",
+        "amount": "250ml"
+      },
+      {
+        "name": "カットトマト缶",
+        "amount": "1缶(400g)"
+      },
+      {
+        "name": "にんにく",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "フェタチーズ",
+        "amount": "200g"
+      }
+    ],
+    "steps": [
+      "エビを茹でて殻をむき、頭と尾を残して下処理をする",
+      "鍋に油を熱し、玉ねぎをしんなりするまで炒めてからパセリ、白ワイン、トマト、にんにく、オリーブオイルを加え、とろみがつくまで煮込む",
+      "ソースにとろみがついたらエビを加え、さらに約5分煮込む",
+      "フェタチーズを加え、火から下ろしてチーズが溶け始めるまで待つ"
+    ],
+    "tips": "ソースを煮詰める際は焦げ付かないよう時々かき混ぜ、パンと一緒に温かいうちにお召し上がりください",
+    "emoji": "🦐",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_jLiNGXdUBWw",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "シン・ハンバーグ",
+    "desc": "白だしがほんのり香る和風ふわふわハンバーグ",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/jLiNGXdUBWw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=jLiNGXdUBWw",
+    "source_url": "https://www.youtube.com/watch?v=jLiNGXdUBWw",
+    "ingredients": [
+      {
+        "name": "合びき肉",
+        "amount": "200g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      },
+      {
+        "name": "パン粉",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "白だし",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "玉ねぎをみじん切りにする",
+      "ボウルに材料をすべて入れ、粘りが出るまでよく混ぜ合わせる",
+      "空気を抜きながら小判型に成形する",
+      "フライパンで両面をこんがりと焼き、中に火を通す"
+    ],
+    "tips": "白だしを使うことで旨味がアップし、和風の上品な味わいに仕上がります",
+    "emoji": "🍔",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_yd5L_6RyJag",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "とろとろ親子丼",
+    "desc": "調味料たった一つでとろとろ卵の絶品親子丼がすぐ作れる",
+    "category": "ご飯・麺",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/yd5L_6RyJag/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=yd5L_6RyJag",
+    "source_url": "https://www.youtube.com/watch?v=yd5L_6RyJag",
+    "ingredients": [
+      {
+        "name": "鶏もも肉",
+        "amount": "1枚"
+      },
+      {
+        "name": "卵",
+        "amount": "3個"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "めんつゆ",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "水",
+        "amount": "100ml"
+      },
+      {
+        "name": "ご飯",
+        "amount": "どんぶり2杯分"
+      }
+    ],
+    "steps": [
+      "鶏もも肉は一口大に切り、玉ねぎは薄切りにする",
+      "鍋に水とめんつゆ、玉ねぎ、鶏肉を入れて火にかける",
+      "火が通ったら溶き卵の2/3回し入れ、蓋をして蒸らす",
+      "残りの卵を加え、お好みのとろとろ加減になったらご飯にのせる"
+    ],
+    "tips": "卵を2回に分けて加えることで、お店のようなとろとろの仕上がりになります。",
+    "emoji": "丼",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_mo8tf8n-gss",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "筑前煮",
+    "desc": "フライパンで簡単に作れる味がしっかり染み込んだ絶品筑前煮",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/mo8tf8n-gss/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=mo8tf8n-gss",
+    "source_url": "https://www.youtube.com/watch?v=mo8tf8n-gss",
+    "ingredients": [
+      {
+        "name": "鶏もも肉",
+        "amount": "1枚"
+      },
+      {
+        "name": "れんこん",
+        "amount": "100g"
+      },
+      {
+        "name": "ごぼう",
+        "amount": "100g"
+      },
+      {
+        "name": "にんじん",
+        "amount": "1/2本"
+      },
+      {
+        "name": "しいたけ",
+        "amount": "4個"
+      },
+      {
+        "name": "こんにゃく",
+        "amount": "1枚"
+      },
+      {
+        "name": "絹さや",
+        "amount": "4枚"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "めんつゆ",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "水",
+        "amount": "200ml"
+      }
+    ],
+    "steps": [
+      "鶏肉は一口大に切り、野菜やこんにゃくも食べやすい大きさに切る。",
+      "フライパンにサラダ油を熱し、鶏肉と野菜を炒める。",
+      "水とめんつゆを加え、落とし蓋をして中火で15分ほど煮込む。",
+      "器に盛り付け、ゆでた絹さやを添える。"
+    ],
+    "tips": "フライパンを使うことで短時間でも味がしっかり染み込み、失敗なく美味しく仕上がります。",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_v9F7AJ6TGxM",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "豚バラ大根の煮物",
+    "desc": "湯通しで旨味を引き出したプロの味の豚バラ大根",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/v9F7AJ6TGxM/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=v9F7AJ6TGxM",
+    "source_url": "https://www.youtube.com/watch?v=v9F7AJ6TGxM",
+    "ingredients": [
+      {
+        "name": "豚バラ肉",
+        "amount": "200g"
+      },
+      {
+        "name": "大根",
+        "amount": "1/2本"
+      },
+      {
+        "name": "生姜",
+        "amount": "1片"
+      },
+      {
+        "name": "ごま油",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "大根を一口大に切り、豚バラ肉は食べやすい長さに切る",
+      "豚肉を湯通しして余分な脂を抜く",
+      "鍋にごま油を熱し、大根と豚肉を炒め合わせる",
+      "調味料を加えて煮込み、仕上げに生姜を加える"
+    ],
+    "tips": "豚肉を事前に湯通しすることで余分な脂が抜け、大根に美味しい旨味がしっかりと染み込みます",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53340",
+    "date": "2026-12-20",
+    "source": "TheMealDB",
+    "title": "ホッジポッジ",
+    "desc": "新じゃがいผูや人参などの野菜をミルクとバターで煮込んだ優しい味わいのスープ煮",
+    "category": "汁物",
+    "time": 30,
+    "image_url": "https://www.themealdb.com/images/media/meals/xihv0c1764447887.jpg",
+    "video_url": "",
+    "source_url": "https://canadianfoodfocus.org/recipes/classic-canadian-dish-hodge-podge/",
+    "ingredients": [
+      {
+        "name": "新じゃがいも",
+        "amount": "200g"
+      },
+      {
+        "name": "人参",
+        "amount": "200g"
+      },
+      {
+        "name": "インゲン",
+        "amount": "50g"
+      },
+      {
+        "name": "グリンピース",
+        "amount": "25g"
+      },
+      {
+        "name": "牛乳",
+        "amount": "300ml"
+      },
+      {
+        "name": "生クリーム",
+        "amount": "50ml"
+      },
+      {
+        "name": "バター",
+        "amount": "40g"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "黒こしょう",
+        "amount": "少々"
+      }
+    ],
+    "steps": [
+      "一口大に切った人参とじゃがいもを茹で、インゲンとグリンピースもさっと茹でて水気を切る",
+      "鍋でバターを溶かし、下茹でた野菜を入れて温める",
+      "牛乳と生クリームを加えて沸騰させ、弱火にして塩こしょうで味を調える",
+      "ハーブを加えて弱火で10分ほど煮込んで仕上げる"
+    ],
+    "tips": "野菜は柔らかくなるまでしっかり茹でておくことで、ミルクと合わせたときに味がよく馴染みます。",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
     "id": "yt_w758Kg18QMk",
     "date": "2026-12-20",
     "source": "YouTube",
@@ -302,263 +789,6 @@
       "耐熱皿に流し込み、180度のオーブンで1時間焼く"
     ],
     "tips": "焼き上がった後はオーブンの中で10分ほど冷ますと味が落ち着きます",
-    "emoji": "🍲",
-    "tags": []
-  },
-  {
-    "id": "yt_jLiNGXdUBWw",
-    "date": "2026-12-20",
-    "source": "YouTube",
-    "title": "シン・ハンバーグ",
-    "desc": "白だしがほんのり香る和風ふわふわハンバーグ",
-    "category": "主菜",
-    "time": 20,
-    "image_url": "https://i.ytimg.com/vi/jLiNGXdUBWw/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=jLiNGXdUBWw",
-    "source_url": "https://www.youtube.com/watch?v=jLiNGXdUBWw",
-    "ingredients": [
-      {
-        "name": "合びき肉",
-        "amount": "200g"
-      },
-      {
-        "name": "玉ねぎ",
-        "amount": "1/2個"
-      },
-      {
-        "name": "卵",
-        "amount": "1個"
-      },
-      {
-        "name": "パン粉",
-        "amount": "大さじ2"
-      },
-      {
-        "name": "白だし",
-        "amount": "大さじ1"
-      }
-    ],
-    "steps": [
-      "玉ねぎをみじん切りにする",
-      "ボウルに材料をすべて入れ、粘りが出るまでよく混ぜ合わせる",
-      "空気を抜きながら小判型に成形する",
-      "フライパンで両面をこんがりと焼き、中に火を通す"
-    ],
-    "tips": "白だしを使うことで旨味がアップし、和風の上品な味わいに仕上がります",
-    "emoji": "🍔",
-    "tags": [
-      "フライパンだけ"
-    ]
-  },
-  {
-    "id": "yt_yd5L_6RyJag",
-    "date": "2026-12-20",
-    "source": "YouTube",
-    "title": "とろとろ親子丼",
-    "desc": "調味料たった一つでとろとろ卵の絶品親子丼がすぐ作れる",
-    "category": "ご飯・麺",
-    "time": 10,
-    "image_url": "https://i.ytimg.com/vi/yd5L_6RyJag/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=yd5L_6RyJag",
-    "source_url": "https://www.youtube.com/watch?v=yd5L_6RyJag",
-    "ingredients": [
-      {
-        "name": "鶏もも肉",
-        "amount": "1枚"
-      },
-      {
-        "name": "卵",
-        "amount": "3個"
-      },
-      {
-        "name": "玉ねぎ",
-        "amount": "1/2個"
-      },
-      {
-        "name": "めんつゆ",
-        "amount": "大さじ3"
-      },
-      {
-        "name": "水",
-        "amount": "100ml"
-      },
-      {
-        "name": "ご飯",
-        "amount": "どんぶり2杯分"
-      }
-    ],
-    "steps": [
-      "鶏もも肉は一口大に切り、玉ねぎは薄切りにする",
-      "鍋に水とめんつゆ、玉ねぎ、鶏肉を入れて火にかける",
-      "火が通ったら溶き卵の2/3回し入れ、蓋をして蒸らす",
-      "残りの卵を加え、お好みのとろとろ加減になったらご飯にのせる"
-    ],
-    "tips": "卵を2回に分けて加えることで、お店のようなとろとろの仕上がりになります。",
-    "emoji": "丼",
-    "tags": [
-      "フライパンだけ"
-    ]
-  },
-  {
-    "id": "yt_mo8tf8n-gss",
-    "date": "2026-12-20",
-    "source": "YouTube",
-    "title": "筑前煮",
-    "desc": "フライパンで簡単に作れる味がしっかり染み込んだ絶品筑前煮",
-    "category": "主菜",
-    "time": 30,
-    "image_url": "https://i.ytimg.com/vi/mo8tf8n-gss/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=mo8tf8n-gss",
-    "source_url": "https://www.youtube.com/watch?v=mo8tf8n-gss",
-    "ingredients": [
-      {
-        "name": "鶏もも肉",
-        "amount": "1枚"
-      },
-      {
-        "name": "れんこん",
-        "amount": "100g"
-      },
-      {
-        "name": "ごぼう",
-        "amount": "100g"
-      },
-      {
-        "name": "にんじん",
-        "amount": "1/2本"
-      },
-      {
-        "name": "しいたけ",
-        "amount": "4個"
-      },
-      {
-        "name": "こんにゃく",
-        "amount": "1枚"
-      },
-      {
-        "name": "絹さや",
-        "amount": "4枚"
-      },
-      {
-        "name": "サラダ油",
-        "amount": "大さじ1"
-      },
-      {
-        "name": "めんつゆ",
-        "amount": "大さじ3"
-      },
-      {
-        "name": "水",
-        "amount": "200ml"
-      }
-    ],
-    "steps": [
-      "鶏肉は一口大に切り、野菜やこんにゃくも食べやすい大きさに切る。",
-      "フライパンにサラダ油を熱し、鶏肉と野菜を炒める。",
-      "水とめんつゆを加え、落とし蓋をして中火で15分ほど煮込む。",
-      "器に盛り付け、ゆでた絹さやを添える。"
-    ],
-    "tips": "フライパンを使うことで短時間でも味がしっかり染み込み、失敗なく美味しく仕上がります。",
-    "emoji": "🍲",
-    "tags": [
-      "フライパンだけ"
-    ]
-  },
-  {
-    "id": "yt_v9F7AJ6TGxM",
-    "date": "2026-12-20",
-    "source": "YouTube",
-    "title": "豚バラ大根の煮物",
-    "desc": "湯通しで旨味を引き出したプロの味の豚バラ大根",
-    "category": "主菜",
-    "time": 30,
-    "image_url": "https://i.ytimg.com/vi/v9F7AJ6TGxM/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=v9F7AJ6TGxM",
-    "source_url": "https://www.youtube.com/watch?v=v9F7AJ6TGxM",
-    "ingredients": [
-      {
-        "name": "豚バラ肉",
-        "amount": "200g"
-      },
-      {
-        "name": "大根",
-        "amount": "1/2本"
-      },
-      {
-        "name": "生姜",
-        "amount": "1片"
-      },
-      {
-        "name": "ごま油",
-        "amount": "適量"
-      }
-    ],
-    "steps": [
-      "大根を一口大に切り、豚バラ肉は食べやすい長さに切る",
-      "豚肉を湯通しして余分な脂を抜く",
-      "鍋にごま油を熱し、大根と豚肉を炒め合わせる",
-      "調味料を加えて煮込み、仕上げに生姜を加える"
-    ],
-    "tips": "豚肉を事前に湯通しすることで余分な脂が抜け、大根に美味しい旨味がしっかりと染み込みます",
-    "emoji": "🍲",
-    "tags": []
-  },
-  {
-    "id": "mealdb_53340",
-    "date": "2026-12-20",
-    "source": "TheMealDB",
-    "title": "ホッジポッジ",
-    "desc": "新じゃがいผูや人参などの野菜をミルクとバターで煮込んだ優しい味わいのスープ煮",
-    "category": "汁物",
-    "time": 30,
-    "image_url": "https://www.themealdb.com/images/media/meals/xihv0c1764447887.jpg",
-    "video_url": "",
-    "source_url": "https://canadianfoodfocus.org/recipes/classic-canadian-dish-hodge-podge/",
-    "ingredients": [
-      {
-        "name": "新じゃがいも",
-        "amount": "200g"
-      },
-      {
-        "name": "人参",
-        "amount": "200g"
-      },
-      {
-        "name": "インゲン",
-        "amount": "50g"
-      },
-      {
-        "name": "グリンピース",
-        "amount": "25g"
-      },
-      {
-        "name": "牛乳",
-        "amount": "300ml"
-      },
-      {
-        "name": "生クリーム",
-        "amount": "50ml"
-      },
-      {
-        "name": "バター",
-        "amount": "40g"
-      },
-      {
-        "name": "塩",
-        "amount": "小さじ1/4"
-      },
-      {
-        "name": "黒こしょう",
-        "amount": "少々"
-      }
-    ],
-    "steps": [
-      "一口大に切った人参とじゃがいもを茹で、インゲンとグリンピースもさっと茹でて水気を切る",
-      "鍋でバターを溶かし、下茹でた野菜を入れて温める",
-      "牛乳と生クリームを加えて沸騰させ、弱火にして塩こしょうで味を調える",
-      "ハーブを加えて弱火で10分ほど煮込んで仕上げる"
-    ],
-    "tips": "野菜は柔らかくなるまでしっかり茹でておくことで、ミルクと合わせたときに味がよく馴染みます。",
     "emoji": "🍲",
     "tags": []
   },
