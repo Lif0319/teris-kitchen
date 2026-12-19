@@ -273,6 +273,7 @@
     category: "すべて",
     selectedTags: new Set(),
     fridgeFilterMode: false,
+    exactFridgeMode: false,
     sortBy: "newest",
     visibleCount: PAGE_SIZE,
     favorites: new Set(safeStorage.get(STORAGE_KEYS.FAVORITES, [])),
@@ -309,6 +310,7 @@
     clearFiltersBtn: document.getElementById("clear-filters-btn"),
     categoryChips: document.querySelectorAll(".category-scroll .chip"),
     utensilChips: document.querySelectorAll(".utensil-chips .chip-utensil"),
+    exactFridgeChip: document.getElementById("exact-fridge-chip"),
     sortSelect: document.getElementById("sort-select"),
     resultSummary: document.getElementById("result-summary"),
     featuredSection: document.getElementById("featured-section"),
@@ -329,6 +331,7 @@
     manualItemAmount: document.getElementById("manual-item-amount"),
 
     fridgeContainer: document.getElementById("fridge-list-container"),
+    fridgeExactRecipesBtn: document.getElementById("fridge-exact-recipes-btn"),
     fridgeSearchRecipesBtn: document.getElementById("fridge-search-recipes-btn"),
     clearAllFridgeBtn: document.getElementById("clear-all-fridge-btn"),
     manualFridgeForm: document.getElementById("manual-fridge-form"),
@@ -550,6 +553,20 @@
     }
   }
 
+  function canMakeNowWithFridge(recipe) {
+    if (state.fridgeItems.length === 0) return false;
+    const nonSeasonings = recipe.ingredients.filter(
+      (ing) => categorizeIngredient(ing.name) !== "調味料"
+    );
+    if (nonSeasonings.length === 0) return false;
+    return nonSeasonings.every((ing) => {
+      const ingNorm = normalizeText(ing.name);
+      return state.fridgeItems.some(
+        (f) => ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm)
+      );
+    });
+  }
+
   // 絞り込み & 並び替え
   function getFilteredRecipes() {
     const tokens = normalizeText(state.searchQuery)
@@ -569,7 +586,9 @@
       for (const token of tokens) {
         if (!recipe._searchIndex.includes(token)) return false;
       }
-      if (state.fridgeFilterMode) {
+      if (state.exactFridgeMode) {
+        if (!canMakeNowWithFridge(recipe)) return false;
+      } else if (state.fridgeFilterMode) {
         const hasMatch = state.fridgeItems.some((f) =>
           recipe.ingredients.some((ing) => {
             const ingNorm = normalizeText(ing.name);
@@ -613,7 +632,8 @@
       state.searchQuery.trim() !== "" ||
       state.category !== "すべて" ||
       state.selectedTags.size > 0 ||
-      state.fridgeFilterMode
+      state.fridgeFilterMode ||
+      state.exactFridgeMode
     );
   }
 
@@ -726,7 +746,15 @@
 
     const filtered = getFilteredRecipes();
     const viewLabel = state.activeView === "favorites" ? "お気に入り" : "レシピ";
-    els.resultSummary.textContent = `${viewLabel}：${filtered.length}件`;
+    const modeSuffix = state.exactFridgeMode
+      ? "（✨ 冷蔵庫だけで作れる）"
+      : state.fridgeFilterMode
+      ? "（🧊 冷蔵庫の食材を含む）"
+      : "";
+    els.resultSummary.textContent = `${viewLabel}：${filtered.length}件${modeSuffix}`;
+    if (els.exactFridgeChip) {
+      els.exactFridgeChip.classList.toggle("is-active", state.exactFridgeMode);
+    }
 
     // 今日のおすすめ（検索・絞り込みなし＆レシピ一覧タブのときだけ最大3件表示）
     const showFeatured =
@@ -1583,6 +1611,7 @@
     state.category = "すべて";
     state.selectedTags.clear();
     state.fridgeFilterMode = false;
+    state.exactFridgeMode = false;
     state.visibleCount = PAGE_SIZE;
 
     els.searchInput.value = "";
@@ -1592,6 +1621,7 @@
       c.setAttribute("aria-selected", String(active));
     });
     els.utensilChips.forEach((c) => c.classList.remove("is-active"));
+    els.exactFridgeChip?.classList.remove("is-active");
     renderRecipesView();
   }
 
@@ -1635,6 +1665,17 @@
         state.visibleCount = PAGE_SIZE;
         renderRecipesView();
       });
+    });
+
+    els.exactFridgeChip?.addEventListener("click", () => {
+      if (!state.exactFridgeMode && state.fridgeItems.length === 0) {
+        showToast("まず「冷蔵庫」タブに食材を登録してください 🧊");
+        return;
+      }
+      state.exactFridgeMode = !state.exactFridgeMode;
+      if (state.exactFridgeMode) state.fridgeFilterMode = false;
+      state.visibleCount = PAGE_SIZE;
+      renderRecipesView();
     });
 
     els.sortSelect.addEventListener("change", (e) => {
@@ -1731,11 +1772,23 @@
       showToast("冷蔵庫の食材をすべて削除しました");
     });
 
+    els.fridgeExactRecipesBtn?.addEventListener("click", () => {
+      if (state.fridgeItems.length === 0) {
+        showToast("まず冷蔵庫に食材を追加してください");
+        return;
+      }
+      state.exactFridgeMode = true;
+      state.fridgeFilterMode = false;
+      switchView("recipes");
+      showToast("冷蔵庫の食材だけで作れるレシピを表示中 ✨");
+    });
+
     els.fridgeSearchRecipesBtn.addEventListener("click", () => {
       if (state.fridgeItems.length === 0) {
         showToast("まず冷蔵庫に食材を追加してください");
         return;
       }
+      state.exactFridgeMode = false;
       state.fridgeFilterMode = true;
       switchView("recipes");
       showToast("冷蔵庫の食材で作れるレシピを表示中 🍳");

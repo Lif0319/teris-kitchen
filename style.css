@@ -249,6 +249,12 @@ body.modal-open {
   color: #fff;
 }
 
+.chip-exact.is-active {
+  background: #16659c;
+  border-color: #16659c;
+  color: #fff;
+}
+
 .subfilter-row {
   display: flex;
   flex-wrap: wrap;
