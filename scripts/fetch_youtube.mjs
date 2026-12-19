@@ -6,13 +6,15 @@ const YT_SEARCH_URL = "https://www.googleapis.com/youtube/v3/search";
 const YT_VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos";
 
 const DEFAULT_YT_QUERIES = [
-  "簡単 主菜 豚肉 鶏肉 レシピ",
-  "簡単 副菜 野菜 おかず レシピ",
-  "簡単 味噌汁 スープ 汁物 レシピ",
-  "簡単 丼 麺 パスタ ご飯 レシピ",
-  "フライパンだけ 時短 レシピ",
-  "レンジだけ 簡単 おかず レシピ",
-  "和食 家庭料理 定番 レシピ",
+  "クラシル 簡単 定番 レシピ",
+  "DELISH KITCHEN 簡単 おかず レシピ",
+  "リュウジ 簡単 レシピ",
+  "コウケンテツ 定番 レシピ",
+  "簡単 主菜 豚肉 鶏肉 作り方",
+  "簡単 副菜 野菜 おかず 作り方",
+  "簡単 味噌汁 スープ 作り方",
+  "フライパンだけ 時短 レシピ 作り方",
+  "レンジだけ 簡単 レシピ 作り方",
 ];
 
 export async function fetchYouTubeRecipes({
@@ -32,7 +34,8 @@ export async function fetchYouTubeRecipes({
     searchUrl.searchParams.set("key", apiKey);
     searchUrl.searchParams.set("part", "snippet");
     searchUrl.searchParams.set("type", "video");
-    searchUrl.searchParams.set("order", "date");
+    searchUrl.searchParams.set("order", "relevance");
+    searchUrl.searchParams.set("videoDuration", "medium");
     searchUrl.searchParams.set("maxResults", String(limit));
     searchUrl.searchParams.set("regionCode", "JP");
     searchUrl.searchParams.set("relevanceLanguage", "ja");
@@ -76,6 +79,7 @@ export async function fetchYouTubeRecipes({
       return {
         raw_id: `yt_${v.id}`,
         source: "YouTube",
+        channel: String(sn.channelTitle ?? "").trim(),
         title: String(sn.title ?? "").trim(),
         desc: String(sn.description ?? "").slice(0, 800),
         time_hint: "",
