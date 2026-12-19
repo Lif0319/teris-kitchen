@@ -729,6 +729,61 @@ body.modal-open {
   color: #b91c1c;
 }
 
+.fridge-urgent-box {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: #fff8eb;
+  border: 1px solid #f7d9a8;
+}
+
+.fridge-urgent-title {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #8a5300;
+}
+
+.fridge-urgent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fridge-urgent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #f0b865;
+  background: #fff;
+  color: #7c4700;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fridge-urgent-chip:hover {
+  background: #fff1d6;
+}
+
+.fridge-search-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.fridge-search-btn:hover {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
 .cook-consume-box {
   margin-top: 12px;
   padding: 12px;

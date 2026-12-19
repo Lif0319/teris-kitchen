@@ -29,6 +29,36 @@ function getTodayJst() {
   return jst.toISOString().slice(0, 10);
 }
 
+function normalizeTitleCore(title) {
+  return String(title || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+    .replace(/(基本の|簡単|絶品|究極|至高|シン・|やみつき|とろとろ|おうちで|本格|時短|の作り方|レシピ)/g, "")
+    .replace(/[\s\u3000・!！?？【】「」()（）]/g, "")
+    .replace(/^お(?=[あ-ん一-龯])/, "");
+}
+
+function isSimilarTitle(titleA, titleB) {
+  const a = normalizeTitleCore(titleA);
+  const b = normalizeTitleCore(titleB);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if (a.length >= 3 && b.length >= 3 && (a.includes(b) || b.includes(a))) return true;
+  const bigrams = (s) => {
+    const set = new Set();
+    for (let i = 0; i < s.length - 1; i++) set.add(s.slice(i, i + 2));
+    return set;
+  };
+  const ba = bigrams(a);
+  const bb = bigrams(b);
+  if (ba.size === 0 || bb.size === 0) return false;
+  let inter = 0;
+  for (const g of ba) if (bb.has(g)) inter++;
+  const jaccard = inter / (ba.size + bb.size - inter);
+  return jaccard >= 0.7;
+}
+
 function deduplicateRecipes(recipes) {
   const seenIds = new Set();
   const seenUrls = new Set();
@@ -88,6 +118,7 @@ async function main() {
 
   const existingIds = new Set(baseRecipes.map((r) => r.id));
   const existingUrls = new Set(baseRecipes.map((r) => r.source_url).filter(Boolean));
+  const existingTitles = baseRecipes.map((r) => r.title).filter(Boolean);
   const newlyAdded = [];
 
   // 2. 各ソースから独立して取得
@@ -119,8 +150,13 @@ async function main() {
       try {
         const normalized = await normalizeExternalRecipeWithGemini(rawItem, { date: today });
         if (!normalized.image_url) continue;
+        if (existingTitles.some((t) => isSimilarTitle(t, normalized.title))) {
+          console.log(`類似タイトルをスキップ: ${normalized.title}`);
+          continue;
+        }
         existingIds.add(normalized.id);
         if (normalized.source_url) existingUrls.add(normalized.source_url);
+        existingTitles.push(normalized.title);
         newlyAdded.push(normalized);
         addedForSource++;
       } catch (err) {

@@ -1328,10 +1328,33 @@
     saveFridgeItems();
   }
 
-  function getExpiryBadgeHtml(expiry) {
-    if (!expiry) return "";
+  function searchRecipesByIngredient(ingredientName) {
+    const clean = String(ingredientName ?? "").trim();
+    if (!clean) return;
+    state.fridgeFilterMode = false;
+    state.category = "すべて";
+    state.selectedTags.clear();
+    state.searchQuery = clean;
+    els.searchInput.value = clean;
+    els.categoryChips.forEach((c) => {
+      const active = c.dataset.category === "すべて";
+      c.classList.toggle("is-active", active);
+      c.setAttribute("aria-selected", String(active));
+    });
+    els.utensilChips.forEach((c) => c.classList.remove("is-active"));
+    switchView("recipes");
+    showToast(`「${clean}」を使うレシピを表示中 🔍`);
+  }
+
+  function getExpiryDiffDays(expiry) {
+    if (!expiry) return null;
     const today = getTodayJst();
-    const diffDays = Math.round((new Date(expiry) - new Date(today)) / 86400000);
+    return Math.round((new Date(expiry) - new Date(today)) / 86400000);
+  }
+
+  function getExpiryBadgeHtml(expiry) {
+    const diffDays = getExpiryDiffDays(expiry);
+    if (diffDays === null) return "";
     if (diffDays < 0) return `<span class="expiry-badge is-expired">期限切れ</span>`;
     if (diffDays <= 2) return `<span class="expiry-badge is-soon">あと${diffDays}日</span>`;
     return `<span class="expiry-badge">${escapeHtml(expiry.slice(5).replace("-", "/"))}まで</span>`;
@@ -1349,6 +1372,33 @@
       return;
     }
 
+    els.fridgeContainer.innerHTML = "";
+
+    // 期限が近い食材（2日以内・期限切れ）の逆引きショートカット
+    const urgentItems = state.fridgeItems
+      .map((item) => ({ item, diff: getExpiryDiffDays(item.expiry) }))
+      .filter((x) => x.diff !== null && x.diff <= 2)
+      .sort((a, b) => a.diff - b.diff);
+
+    if (urgentItems.length > 0) {
+      const urgentBox = document.createElement("div");
+      urgentBox.className = "fridge-urgent-box";
+      urgentBox.innerHTML = `<p class="fridge-urgent-title">⏰ 期限が近い食材（タップでレシピ検索）</p>`;
+      const chipsWrap = document.createElement("div");
+      chipsWrap.className = "fridge-urgent-chips";
+      for (const { item, diff } of urgentItems) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "fridge-urgent-chip";
+        const label = diff < 0 ? "期限切れ" : diff === 0 ? "今日まで" : `あと${diff}日`;
+        chip.textContent = `🔍 ${item.name}（${label}）`;
+        chip.addEventListener("click", () => searchRecipesByIngredient(item.name));
+        chipsWrap.appendChild(chip);
+      }
+      urgentBox.appendChild(chipsWrap);
+      els.fridgeContainer.appendChild(urgentBox);
+    }
+
     const aisleOrder = ["肉・魚", "野菜", "調味料", "その他"];
     const groups = new Map(aisleOrder.map((a) => [a, []]));
     for (const item of state.fridgeItems) {
@@ -1356,7 +1406,6 @@
       groups.get(aisle).push(item);
     }
 
-    els.fridgeContainer.innerHTML = "";
     for (const [aisle, items] of groups.entries()) {
       if (items.length === 0) continue;
       const groupEl = document.createElement("div");
@@ -1383,6 +1432,13 @@
           </div>
         `;
 
+        const searchBtn = document.createElement("button");
+        searchBtn.type = "button";
+        searchBtn.className = "fridge-search-btn";
+        searchBtn.setAttribute("aria-label", `${item.name} を使うレシピを検索`);
+        searchBtn.textContent = "🔍 レシピ";
+        searchBtn.addEventListener("click", () => searchRecipesByIngredient(item.name));
+
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "shopping-del-btn";
@@ -1395,6 +1451,7 @@
         });
 
         row.appendChild(main);
+        row.appendChild(searchBtn);
         row.appendChild(delBtn);
         groupEl.appendChild(row);
       }
