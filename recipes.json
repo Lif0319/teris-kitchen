@@ -1,5 +1,311 @@
 [
   {
+    "id": "yt_w758Kg18QMk",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "蒸しキャベツナムル",
+    "desc": "レンジだけで簡単に作れるクセになる味わいの副菜",
+    "category": "副菜",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/w758Kg18QMk/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=w758Kg18QMk",
+    "source_url": "https://www.youtube.com/watch?v=w758Kg18QMk",
+    "ingredients": [
+      {
+        "name": "キャベツ",
+        "amount": "1/4個（約250g）"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1/3"
+      },
+      {
+        "name": "にんにくのすりおろし",
+        "amount": "少々"
+      },
+      {
+        "name": "ごま油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "白いりごま",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "キャベツを一口大にちぎるか食べやすい大きさに切る",
+      "耐熱容器に入れて塩をふり、電子レンジで加熱する",
+      "水気を軽く切ってから、にんにく、ごま油、白いりごまを加えてよく和える"
+    ],
+    "tips": "加熱後のキャベツの水気をしっかり切ることで、調味料が薄まらずにおいしく仕上がります。",
+    "emoji": "🥬",
+    "tags": [
+      "レンジだけ",
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_7hbXA4hubcQ",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "ローストビーフ",
+    "desc": "フライパンでお店のような仕上がりにできる本格ローストビーフ",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/7hbXA4hubcQ/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=7hbXA4hubcQ",
+    "source_url": "https://www.youtube.com/watch?v=7hbXA4hubcQ",
+    "ingredients": [
+      {
+        "name": "牛ももかたまり肉",
+        "amount": "250g"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "酒",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "しょうゆ",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "酢",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "砂糖",
+        "amount": "小さじ1/2"
+      }
+    ],
+    "steps": [
+      "牛肉に塩をすり込み、常温に戻す",
+      "フライパンにオリーブオイルを熱し、牛肉の全体をこんがりと焼き色がつくまで焼く",
+      "酒を回し入れて蓋をし、弱火で蒸し焼きにしてからアルミホイルに包んで休ませる",
+      "肉を焼いたフライパンで薄切りにした玉ねぎと調味料を炒め煮にしてソースを作る"
+    ],
+    "tips": "お肉の種類や形状によって加熱時間が異なるため、様子を見ながら調節してください",
+    "emoji": "🥩",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_iNA9wnuQ4Wg",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "和風ツナパスタ",
+    "desc": "ツナ缶があればささっと出来ちゃうお手軽おいしい和風ツナパスタ",
+    "category": "ご飯・麺",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/iNA9wnuQ4Wg/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=iNA9wnuQ4Wg",
+    "source_url": "https://www.youtube.com/watch?v=iNA9wnuQ4Wg",
+    "ingredients": [
+      {
+        "name": "水",
+        "amount": "1.5L"
+      },
+      {
+        "name": "塩",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "スパゲティ",
+        "amount": "160g"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1かけ"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "大さじ2～3"
+      },
+      {
+        "name": "ツナ缶詰（小）",
+        "amount": "2缶"
+      },
+      {
+        "name": "しょうゆ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "青じそ",
+        "amount": "3～4枚"
+      },
+      {
+        "name": "こしょう",
+        "amount": "適宜"
+      },
+      {
+        "name": "仕上げ用オリーブオイル",
+        "amount": "適宜"
+      }
+    ],
+    "steps": [
+      "鍋に水を沸かして塩を加え、スパゲティを表示時間通りにゆでる",
+      "フライパンにオリーブオイルとにんにくを入れて熱し、香りを立たせる",
+      "缶汁をきったツナを加えて軽く炒め、しょうゆを回し入れる",
+      "ゆで上がったパスタをフライパンに加えてよく和え、器に盛る",
+      "お好みで刻んだ青じそやこしょう、オリーブオイルを散らす"
+    ],
+    "tips": "ツナ缶の缶汁をしっかりきっておくことで、すっきりとした味わいに仕上がります",
+    "emoji": "🍝",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_jaMwp2UvrPQ",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "野菜のスープ",
+    "desc": "野菜の旨みがたっぷりのホッとする味わいのスープ",
+    "category": "汁物",
+    "time": 40,
+    "image_url": "https://i.ytimg.com/vi/jaMwp2UvrPQ/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=jaMwp2UvrPQ",
+    "source_url": "https://www.youtube.com/watch?v=jaMwp2UvrPQ",
+    "ingredients": [
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "人参",
+        "amount": "1/2本"
+      },
+      {
+        "name": "セロリ",
+        "amount": "1/2本"
+      },
+      {
+        "name": "大根",
+        "amount": "1/8本"
+      },
+      {
+        "name": "キャベツ",
+        "amount": "1/8個"
+      },
+      {
+        "name": "ジャガイモ",
+        "amount": "1個"
+      },
+      {
+        "name": "ベーコン",
+        "amount": "25g"
+      },
+      {
+        "name": "コンソメ",
+        "amount": "1個"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      },
+      {
+        "name": "オリーブ油",
+        "amount": "大さじ1/2"
+      }
+    ],
+    "steps": [
+      "野菜とベーコンをすべて同じくらいの大きさに細かく切る",
+      "鍋に油を熱し、ベーコンと野菜をじっくりと炒め合わせる",
+      "水とコンソメを加え、野菜が柔らかくなるまで弱火でじっくり煮込む",
+      "塩で味を調えて仕上げる"
+    ],
+    "tips": "野菜は好きなものを使い、時間をかけてじっくり炒めることで旨みが引き出されます",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53405",
+    "date": "2026-12-20",
+    "source": "TheMealDB",
+    "title": "長ねぎと米のオーブン焼き",
+    "desc": "長ねぎの甘みとスパイスが香る香ばしいベジタリアンオーブン焼き",
+    "category": "主菜",
+    "time": 75,
+    "image_url": "https://www.themealdb.com/images/media/meals/p5m3w21779644533.jpg",
+    "video_url": "https://www.youtube.com/watch?v=uRAmHFjVMEA",
+    "source_url": "https://www.myalbanianfood.com/recipe/albanian-tave-presh-meatless-leek-bake/",
+    "ingredients": [
+      {
+        "name": "長ねぎ",
+        "amount": "500g"
+      },
+      {
+        "name": "赤ピーマン",
+        "amount": "3個"
+      },
+      {
+        "name": "米",
+        "amount": "200g"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1片"
+      },
+      {
+        "name": "野菜スープ",
+        "amount": "1L"
+      },
+      {
+        "name": "パプリカパウダー",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "オレガノ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "パセリ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "バジル",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "オリーブオイルで長ねぎをきつね色になるまで炒める",
+      "赤ピーマン、にんにく、スープ、スパイス、米を加えて混ぜる",
+      "沸騰させてから2分ほど煮込む",
+      "耐熱皿に流し込み、180度のオーブンで1時間焼く"
+    ],
+    "tips": "焼き上がった後はオーブンの中で10分ほど冷ますと味が落ち着きます",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
     "id": "yt_jLiNGXdUBWw",
     "date": "2026-12-20",
     "source": "YouTube",
