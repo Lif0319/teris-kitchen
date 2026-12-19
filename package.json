@@ -5,7 +5,8 @@
   "type": "module",
   "description": "てりずキッチン - 毎日自動更新レシピアプリ",
   "scripts": {
-    "update-recipes": "node update_recipe.mjs"
+    "update-recipes": "node update_recipe.mjs",
+    "bump-cache": "node scripts/bump_cache.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

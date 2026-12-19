@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#e86a33" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=20261220a" />
+  <link rel="stylesheet" href="./style.css?v=202612200115" />
 </head>
 <body>
   <!-- ヘッダー -->
@@ -83,6 +83,7 @@
             <button type="button" class="chip chip-utensil" data-tag="レンジだけ">⚡ レンジだけ</button>
             <button type="button" class="chip chip-utensil" data-tag="火を使わない">❄️ 火を使わない</button>
             <button type="button" id="exact-fridge-chip" class="chip chip-exact">✨ 今すぐ作れる</button>
+            <button type="button" id="one-more-fridge-chip" class="chip chip-one-more">🛒 あと1品で作れる</button>
           </div>
           <div class="sort-wrap">
             <label for="sort-select" class="sr-only">並び替え</label>
@@ -93,6 +94,12 @@
             </select>
           </div>
         </div>
+      </div>
+
+      <!-- 最近見たレシピ（クイック履歴） -->
+      <div id="recent-section" class="recent-section" hidden>
+        <span class="recent-label">🕘 最近見た</span>
+        <div id="recent-chips" class="recent-chips"></div>
       </div>
 
       <!-- 件数バー -->
@@ -370,6 +377,6 @@
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=20261220a"></script>
+  <script src="./app.js?v=202612200115"></script>
 </body>
 </html>

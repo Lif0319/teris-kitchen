@@ -255,6 +255,94 @@ body.modal-open {
   color: #fff;
 }
 
+.chip-one-more.is-active {
+  background: #9a3412;
+  border-color: #9a3412;
+  color: #fff;
+}
+
+/* 最近見たレシピ クイック履歴 */
+.recent-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 2px 0;
+}
+
+.recent-label {
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.recent-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.recent-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.recent-chip {
+  flex-shrink: 0;
+  max-width: 170px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.recent-chip:hover {
+  background: var(--primary-soft);
+}
+
+/* カード上の不足1品クイック追加ボタン */
+.card-missing-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  max-width: calc(100% - 54px);
+  padding: 4px 9px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(154, 52, 18, 0.92);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.missing-ing-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fde8e8;
+  color: #9b1c1c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .subfilter-row {
   display: flex;
   flex-wrap: wrap;

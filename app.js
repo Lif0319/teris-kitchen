@@ -6,6 +6,7 @@
     FAVORITES: "teris_kitchen_favorites_v1",
     SHOPPING: "teris_kitchen_shopping_v1",
     FRIDGE: "teris_kitchen_fridge_v1",
+    RECENT: "teris_kitchen_recent_v1",
   };
 
   // メモリフォールバック付き localStorage ラッパー
@@ -274,9 +275,13 @@
     selectedTags: new Set(),
     fridgeFilterMode: false,
     exactFridgeMode: false,
+    oneMoreFridgeMode: false,
     sortBy: "newest",
     visibleCount: PAGE_SIZE,
     favorites: new Set(safeStorage.get(STORAGE_KEYS.FAVORITES, [])),
+    recentIds: Array.isArray(safeStorage.get(STORAGE_KEYS.RECENT, []))
+      ? safeStorage.get(STORAGE_KEYS.RECENT, [])
+      : [],
     shoppingList: Array.isArray(safeStorage.get(STORAGE_KEYS.SHOPPING, []))
       ? safeStorage.get(STORAGE_KEYS.SHOPPING, [])
       : [],
@@ -311,6 +316,9 @@
     categoryChips: document.querySelectorAll(".category-scroll .chip"),
     utensilChips: document.querySelectorAll(".utensil-chips .chip-utensil"),
     exactFridgeChip: document.getElementById("exact-fridge-chip"),
+    oneMoreFridgeChip: document.getElementById("one-more-fridge-chip"),
+    recentSection: document.getElementById("recent-section"),
+    recentChips: document.getElementById("recent-chips"),
     sortSelect: document.getElementById("sort-select"),
     resultSummary: document.getElementById("result-summary"),
     featuredSection: document.getElementById("featured-section"),
@@ -466,7 +474,7 @@
     renderRecipesView();
 
     try {
-      const response = await fetch("./recipes.json", { cache: "no-store" });
+      const response = await fetch(`./recipes.json?t=${Date.now()}`, { cache: "no-store" });
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
@@ -544,6 +552,12 @@
       }
       if (pruned) saveFavorites();
 
+      const validRecent = state.recentIds.filter((id) => validIds.has(id)).slice(0, 8);
+      if (validRecent.length !== state.recentIds.length) {
+        state.recentIds = validRecent;
+        safeStorage.set(STORAGE_KEYS.RECENT, state.recentIds);
+      }
+
       state.loading = false;
       renderRecipesView();
     } catch (err) {
@@ -553,18 +567,23 @@
     }
   }
 
-  function canMakeNowWithFridge(recipe) {
-    if (state.fridgeItems.length === 0) return false;
+  function getMissingNonSeasonings(recipe) {
     const nonSeasonings = recipe.ingredients.filter(
       (ing) => categorizeIngredient(ing.name) !== "調味料"
     );
-    if (nonSeasonings.length === 0) return false;
-    return nonSeasonings.every((ing) => {
+    if (nonSeasonings.length === 0) return null;
+    if (state.fridgeItems.length === 0) return nonSeasonings;
+    return nonSeasonings.filter((ing) => {
       const ingNorm = normalizeText(ing.name);
-      return state.fridgeItems.some(
+      return !state.fridgeItems.some(
         (f) => ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm)
       );
     });
+  }
+
+  function canMakeNowWithFridge(recipe) {
+    const missing = getMissingNonSeasonings(recipe);
+    return Array.isArray(missing) && missing.length === 0;
   }
 
   // 絞り込み & 並び替え
@@ -588,6 +607,9 @@
       }
       if (state.exactFridgeMode) {
         if (!canMakeNowWithFridge(recipe)) return false;
+      } else if (state.oneMoreFridgeMode) {
+        const missing = getMissingNonSeasonings(recipe);
+        if (!Array.isArray(missing) || missing.length !== 1) return false;
       } else if (state.fridgeFilterMode) {
         const hasMatch = state.fridgeItems.some((f) =>
           recipe.ingredients.some((ing) => {
@@ -633,7 +655,8 @@
       state.category !== "すべて" ||
       state.selectedTags.size > 0 ||
       state.fridgeFilterMode ||
-      state.exactFridgeMode
+      state.exactFridgeMode ||
+      state.oneMoreFridgeMode
     );
   }
 
@@ -681,7 +704,22 @@
     `;
     mediaDiv.appendChild(overlay);
 
-    if (isNew) {
+    const missingOne =
+      state.oneMoreFridgeMode ? getMissingNonSeasonings(recipe)?.[0] || null : null;
+
+    if (missingOne) {
+      const missingBtn = document.createElement("button");
+      missingBtn.type = "button";
+      missingBtn.className = "card-missing-btn";
+      missingBtn.textContent = `+ ${missingOne.name}を買い物へ`;
+      missingBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        addToShoppingList(missingOne.name, missingOne.amount, recipe.title);
+        missingBtn.textContent = `✓ ${missingOne.name}追加済`;
+        showToast(`足りない「${missingOne.name}」を買い物リストに追加しました 🛒`);
+      });
+      mediaDiv.appendChild(missingBtn);
+    } else if (isNew) {
       const newBadge = document.createElement("span");
       newBadge.className = "card-badge-new";
       newBadge.textContent = "今日の新着";
@@ -748,6 +786,8 @@
     const viewLabel = state.activeView === "favorites" ? "お気に入り" : "レシピ";
     const modeSuffix = state.exactFridgeMode
       ? "（✨ 冷蔵庫だけで作れる）"
+      : state.oneMoreFridgeMode
+      ? "（🛒 あと1品で作れる）"
       : state.fridgeFilterMode
       ? "（🧊 冷蔵庫の食材を含む）"
       : "";
@@ -755,6 +795,11 @@
     if (els.exactFridgeChip) {
       els.exactFridgeChip.classList.toggle("is-active", state.exactFridgeMode);
     }
+    if (els.oneMoreFridgeChip) {
+      els.oneMoreFridgeChip.classList.toggle("is-active", state.oneMoreFridgeMode);
+    }
+
+    renderRecentSection();
 
     // 今日のおすすめ（検索・絞り込みなし＆レシピ一覧タブのときだけ最大3件表示）
     const showFeatured =
@@ -785,12 +830,24 @@
         <div class="state-emoji">${state.activeView === "favorites" ? "❤️" : "🔍"}</div>
         <p class="state-title">${state.activeView === "favorites" ? "お気に入りが空です" : "該当レシピなし"}</p>
         <p class="state-message">${escapeHtml(emptyMsg)}</p>
-        ${
-          hasActiveFilters()
-            ? `<button type="button" id="empty-clear-btn" class="btn btn-secondary">条件をクリア</button>`
-            : ""
-        }
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+          ${
+            state.exactFridgeMode
+              ? `<button type="button" id="empty-onemore-btn" class="btn btn-primary">🛒 あと1品で作れるレシピを見る</button>`
+              : ""
+          }
+          ${
+            hasActiveFilters()
+              ? `<button type="button" id="empty-clear-btn" class="btn btn-secondary">条件をクリア</button>`
+              : ""
+          }
+        </div>
       `;
+      document.getElementById("empty-onemore-btn")?.addEventListener("click", () => {
+        state.exactFridgeMode = false;
+        state.oneMoreFridgeMode = true;
+        renderRecipesView();
+      });
       document.getElementById("empty-clear-btn")?.addEventListener("click", clearFilters);
       return;
     }
@@ -1232,9 +1289,40 @@
     });
   }
 
+  function recordRecentRecipe(recipeId) {
+    state.recentIds = [recipeId, ...state.recentIds.filter((id) => id !== recipeId)].slice(0, 8);
+    safeStorage.set(STORAGE_KEYS.RECENT, state.recentIds);
+  }
+
+  function renderRecentSection() {
+    if (!els.recentSection || !els.recentChips) return;
+    const showRecent =
+      state.activeView === "recipes" &&
+      !hasActiveFilters() &&
+      state.recentIds.length > 0 &&
+      !state.loading;
+    els.recentSection.hidden = !showRecent;
+    if (!showRecent) return;
+
+    els.recentChips.innerHTML = "";
+    for (const id of state.recentIds) {
+      const rec = state.allRecipes.find((r) => r.id === id);
+      if (!rec) continue;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "recent-chip";
+      btn.textContent = rec.title;
+      btn.addEventListener("click", () => openRecipeModal(rec.id));
+      els.recentChips.appendChild(btn);
+    }
+  }
+
   function openRecipeModal(recipeId) {
     const recipe = state.allRecipes.find((r) => r.id === recipeId);
     if (!recipe) return;
+
+    recordRecentRecipe(recipeId);
+    if (state.activeView === "recipes") renderRecentSection();
 
     state.lastFocusedElement = document.activeElement;
     state.currentModalRecipeId = recipeId;
@@ -1407,6 +1495,8 @@
     const clean = String(ingredientName ?? "").trim();
     if (!clean) return;
     state.fridgeFilterMode = false;
+    state.exactFridgeMode = false;
+    state.oneMoreFridgeMode = false;
     state.category = "すべて";
     state.selectedTags.clear();
     state.searchQuery = clean;
@@ -1612,6 +1702,7 @@
     state.selectedTags.clear();
     state.fridgeFilterMode = false;
     state.exactFridgeMode = false;
+    state.oneMoreFridgeMode = false;
     state.visibleCount = PAGE_SIZE;
 
     els.searchInput.value = "";
@@ -1622,6 +1713,7 @@
     });
     els.utensilChips.forEach((c) => c.classList.remove("is-active"));
     els.exactFridgeChip?.classList.remove("is-active");
+    els.oneMoreFridgeChip?.classList.remove("is-active");
     renderRecipesView();
   }
 
@@ -1673,7 +1765,24 @@
         return;
       }
       state.exactFridgeMode = !state.exactFridgeMode;
-      if (state.exactFridgeMode) state.fridgeFilterMode = false;
+      if (state.exactFridgeMode) {
+        state.oneMoreFridgeMode = false;
+        state.fridgeFilterMode = false;
+      }
+      state.visibleCount = PAGE_SIZE;
+      renderRecipesView();
+    });
+
+    els.oneMoreFridgeChip?.addEventListener("click", () => {
+      if (!state.oneMoreFridgeMode && state.fridgeItems.length === 0) {
+        showToast("まず「冷蔵庫」タブに食材を登録してください 🧊");
+        return;
+      }
+      state.oneMoreFridgeMode = !state.oneMoreFridgeMode;
+      if (state.oneMoreFridgeMode) {
+        state.exactFridgeMode = false;
+        state.fridgeFilterMode = false;
+      }
       state.visibleCount = PAGE_SIZE;
       renderRecipesView();
     });
@@ -1778,6 +1887,7 @@
         return;
       }
       state.exactFridgeMode = true;
+      state.oneMoreFridgeMode = false;
       state.fridgeFilterMode = false;
       switchView("recipes");
       showToast("冷蔵庫の食材だけで作れるレシピを表示中 ✨");
@@ -1789,6 +1899,7 @@
         return;
       }
       state.exactFridgeMode = false;
+      state.oneMoreFridgeMode = false;
       state.fridgeFilterMode = true;
       switchView("recipes");
       showToast("冷蔵庫の食材で作れるレシピを表示中 🍳");
