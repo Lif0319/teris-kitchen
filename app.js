@@ -1031,11 +1031,15 @@
               const alreadyAdded = state.shoppingList.some(
                 (item) => !item.checked && item.normKey === normKey
               );
+              const inFridge = state.fridgeItems.some(
+                (f) => normKey.includes(f.normKey) || f.normKey.includes(normKey)
+              );
               return `
                 <li class="ingredient-row">
                   <div class="ingredient-left">
                     <button type="button" class="ingredient-add-btn${alreadyAdded ? " is-added" : ""}" data-ing-index="${idx}">${alreadyAdded ? "✓ 追加済" : "+ 買い物"}</button>
                     <span>${escapeHtml(ing.name)}</span>
+                    ${inFridge ? `<span class="in-fridge-pill">🧊 冷蔵庫にあり</span>` : ""}
                   </div>
                   <span class="ingredient-amount">${escapeHtml(scaled)}</span>
                 </li>

@@ -1284,6 +1284,19 @@ body.modal-open {
   color: var(--accent-green);
 }
 
+.in-fridge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e8f4fd;
+  color: #16659c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .ingredient-amount {
   font-weight: 700;
   color: var(--primary-hover);
