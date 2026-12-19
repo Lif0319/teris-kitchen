@@ -1,249 +1,258 @@
 [
   {
-    "id": "yt_MIgjHdrIBvs",
-    "date": "2026-12-19",
+    "id": "yt_jLiNGXdUBWw",
+    "date": "2026-12-20",
     "source": "YouTube",
-    "title": "具沢山味噌汁",
-    "desc": "具だくさんで心も体も温まる手軽な定番味噌汁",
-    "category": "汁物",
-    "time": 10,
-    "image_url": "https://i.ytimg.com/vi/MIgjHdrIBvs/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=MIgjHdrIBvs",
-    "source_url": "https://www.youtube.com/watch?v=MIgjHdrIBvs",
-    "ingredients": [
-      {
-        "name": "季節の野菜",
-        "amount": "適量"
-      },
-      {
-        "name": "だし汁",
-        "amount": "400ml"
-      },
-      {
-        "name": "味噌",
-        "amount": "大さじ2"
-      }
-    ],
-    "steps": [
-      "鍋にだし汁と食べやすく切った好みの具材を入れて火を通す",
-      "具材が柔らかくなったら火を止め、味噌を溶かし入れる",
-      "再び弱火で温めて、沸騰する直前に火を止める"
-    ],
-    "tips": "レシピにこだわらず、その時にある旬の食材をたっぷりと使って自由に作るのが美味しく作るコツです",
-    "emoji": "🍲",
-    "tags": []
-  },
-  {
-    "id": "yt_x--tXIkoM34",
-    "date": "2026-12-19",
-    "source": "YouTube",
-    "title": "基本の味噌汁",
-    "desc": "出汁を取らずに手軽に作れる本当においしい基本の味噌汁",
-    "category": "汁物",
+    "title": "シン・ハンバーグ",
+    "desc": "白だしがほんのり香る和風ふわふわハンバーグ",
+    "category": "主菜",
     "time": 20,
-    "image_url": "https://i.ytimg.com/vi/x--tXIkoM34/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=x--tXIkoM34",
-    "source_url": "https://www.youtube.com/watch?v=x--tXIkoM34",
+    "image_url": "https://i.ytimg.com/vi/jLiNGXdUBWw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=jLiNGXdUBWw",
+    "source_url": "https://www.youtube.com/watch?v=jLiNGXdUBWw",
     "ingredients": [
+      {
+        "name": "合びき肉",
+        "amount": "200g"
+      },
       {
         "name": "玉ねぎ",
         "amount": "1/2個"
       },
       {
-        "name": "もめん豆腐",
-        "amount": "1/2丁"
+        "name": "卵",
+        "amount": "1個"
       },
       {
-        "name": "油揚げ",
+        "name": "パン粉",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "白だし",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "玉ねぎをみじん切りにする",
+      "ボウルに材料をすべて入れ、粘りが出るまでよく混ぜ合わせる",
+      "空気を抜きながら小判型に成形する",
+      "フライパンで両面をこんがりと焼き、中に火を通す"
+    ],
+    "tips": "白だしを使うことで旨味がアップし、和風の上品な味わいに仕上がります",
+    "emoji": "🍔",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_yd5L_6RyJag",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "とろとろ親子丼",
+    "desc": "調味料たった一つでとろとろ卵の絶品親子丼がすぐ作れる",
+    "category": "ご飯・麺",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/yd5L_6RyJag/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=yd5L_6RyJag",
+    "source_url": "https://www.youtube.com/watch?v=yd5L_6RyJag",
+    "ingredients": [
+      {
+        "name": "鶏もも肉",
         "amount": "1枚"
+      },
+      {
+        "name": "卵",
+        "amount": "3個"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "めんつゆ",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "水",
+        "amount": "100ml"
+      },
+      {
+        "name": "ご飯",
+        "amount": "どんぶり2杯分"
+      }
+    ],
+    "steps": [
+      "鶏もも肉は一口大に切り、玉ねぎは薄切りにする",
+      "鍋に水とめんつゆ、玉ねぎ、鶏肉を入れて火にかける",
+      "火が通ったら溶き卵の2/3回し入れ、蓋をして蒸らす",
+      "残りの卵を加え、お好みのとろとろ加減になったらご飯にのせる"
+    ],
+    "tips": "卵を2回に分けて加えることで、お店のようなとろとろの仕上がりになります。",
+    "emoji": "丼",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_mo8tf8n-gss",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "筑前煮",
+    "desc": "フライパンで簡単に作れる味がしっかり染み込んだ絶品筑前煮",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/mo8tf8n-gss/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=mo8tf8n-gss",
+    "source_url": "https://www.youtube.com/watch?v=mo8tf8n-gss",
+    "ingredients": [
+      {
+        "name": "鶏もも肉",
+        "amount": "1枚"
+      },
+      {
+        "name": "れんこん",
+        "amount": "100g"
+      },
+      {
+        "name": "ごぼう",
+        "amount": "100g"
       },
       {
         "name": "にんじん",
         "amount": "1/2本"
       },
       {
-        "name": "えのき",
-        "amount": "1袋"
+        "name": "しいたけ",
+        "amount": "4個"
       },
       {
-        "name": "水",
-        "amount": "1L"
-      },
-      {
-        "name": "味の素",
-        "amount": "小さじ1"
-      },
-      {
-        "name": "味噌",
-        "amount": "100g"
-      },
-      {
-        "name": "ネギ",
-        "amount": "適量"
-      }
-    ],
-    "steps": [
-      "お好みの野菜をカットする",
-      "油揚げは食べやすい大きさに切る",
-      "鍋に水と具材を入れて火を通す",
-      "顆粒だしで味を調え、火を止めてから味噌を溶き入れる"
-    ],
-    "tips": "味噌は必ず火を止めてから溶き入れることで、風味豊かでボヤけない美味しい味噌汁に仕上がります。",
-    "emoji": "椀",
-    "tags": []
-  },
-  {
-    "id": "yt_CVPJtrzRWrY",
-    "date": "2026-12-19",
-    "source": "YouTube",
-    "title": "基本のお味噌汁",
-    "desc": "ダシ取り不要で誰でも簡単に作れる美味しいお味噌汁",
-    "category": "汁物",
-    "time": 10,
-    "image_url": "https://i.ytimg.com/vi/CVPJtrzRWrY/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=CVPJtrzRWrY",
-    "source_url": "https://www.youtube.com/watch?v=CVPJtrzRWrY",
-    "ingredients": [
-      {
-        "name": "水",
-        "amount": "400ml"
-      },
-      {
-        "name": "和風だしの素",
-        "amount": "小さじ1/2"
-      },
-      {
-        "name": "お好みの具材",
-        "amount": "適量"
-      },
-      {
-        "name": "味噌",
-        "amount": "大さじ1.5"
-      }
-    ],
-    "steps": [
-      "鍋に水と和風だしの素を入れて火にかける",
-      "お好みの具材を入れて火が通るまで煮る",
-      "火を弱めて味噌を溶き入れる",
-      "沸騰直前で火を止めてお椀に盛り付ける"
-    ],
-    "tips": "味噌を入れてからは沸騰させないようにすると風味良く仕上がります",
-    "emoji": "🥣",
-    "tags": []
-  },
-  {
-    "id": "yt_IOghVI_mQk0",
-    "date": "2026-12-19",
-    "source": "YouTube",
-    "title": "虚無味噌汁",
-    "desc": "お湯を注ぐだけで1分で作れる究極の即席味噌汁",
-    "category": "汁物",
-    "time": 1,
-    "image_url": "https://i.ytimg.com/vi/IOghVI_mQk0/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=IOghVI_mQk0",
-    "source_url": "https://www.youtube.com/watch?v=IOghVI_mQk0",
-    "ingredients": [
-      {
-        "name": "味噌",
-        "amount": "小さじ3"
-      },
-      {
-        "name": "鰹節",
-        "amount": "6g"
-      },
-      {
-        "name": "味の素",
-        "amount": "4振り"
-      },
-      {
-        "name": "お湯",
-        "amount": "300ml"
-      },
-      {
-        "name": "小ネギ",
-        "amount": "適量"
-      }
-    ],
-    "steps": [
-      "お椀に味噌、鰹節、味の素を入れる",
-      "お湯を注ぎよく混ぜ合わせる",
-      "小ネギを散らす"
-    ],
-    "tips": "沖縄の郷土料理かちゅーゆーをベースにした手軽で旨味たっぷりの味噌汁です",
-    "emoji": "🥣",
-    "tags": [
-      "火を使わない"
-    ]
-  },
-  {
-    "id": "mealdb_53057",
-    "date": "2026-12-19",
-    "source": "TheMealDB",
-    "title": "クロアチア風ビーフシチュー",
-    "desc": "牛肉と野菜をじっくり煮込んだ伝統的なクロアチアのグーラッシュ",
-    "category": "主菜",
-    "time": 120,
-    "image_url": "https://www.themealdb.com/images/media/meals/n1hcou1628770088.jpg",
-    "video_url": "https://www.youtube.com/watch?v=ipEz5u2T7KM",
-    "source_url": "https://www.chasingthedonkey.com/croatian-recipes-traditional-croatian-goulash/",
-    "ingredients": [
-      {
-        "name": "牛肉",
-        "amount": "300g"
-      },
-      {
-        "name": "玉ねぎ",
-        "amount": "1個"
-      },
-      {
-        "name": "にんじん",
-        "amount": "1本"
-      },
-      {
-        "name": "にんにく",
-        "amount": "1片"
-      },
-      {
-        "name": "赤ワイン",
-        "amount": "100ml"
-      },
-      {
-        "name": "水",
-        "amount": "1000ml"
-      },
-      {
-        "name": "マスタード",
-        "amount": "大さじ1.5"
-      },
-      {
-        "name": "塩",
-        "amount": "小さじ1"
-      },
-      {
-        "name": "こしょう",
-        "amount": "少々"
-      },
-      {
-        "name": "パプリカパウダー",
-        "amount": "小さじ1/4"
-      },
-      {
-        "name": "ローリエ",
+        "name": "こんにゃく",
         "amount": "1枚"
+      },
+      {
+        "name": "絹さや",
+        "amount": "4枚"
       },
       {
         "name": "サラダ油",
         "amount": "大さじ1"
+      },
+      {
+        "name": "めんつゆ",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "水",
+        "amount": "200ml"
       }
     ],
     "steps": [
-      "牛肉を一口大に切り、マスタードとスパイスで下味をつけて1時間ほど冷蔵庫で寝かせる",
-      "鍋に油を熱し、牛肉の表面をこんがりと焼いて一度取り出す",
-      "みじん切りにした玉ねぎとすりおろしたにんじんを弱火で15分ほど炒める",
-      "野菜が柔らかくなったら肉と調味料、ワインを加え、アルコールを飛ばしながら煮込む",
-      "水を加え、蓋をして弱火で柔らかくなるまでじっくり煮込む"
+      "鶏肉は一口大に切り、野菜やこんにゃくも食べやすい大きさに切る。",
+      "フライパンにサラダ油を熱し、鶏肉と野菜を炒める。",
+      "水とめんつゆを加え、落とし蓋をして中火で15分ほど煮込む。",
+      "器に盛り付け、ゆでた絹さやを添える。"
     ],
-    "tips": "肉をあらかじめマスタードとスパイスに漬け込むことで、お肉が柔らかく風味豊かに仕上がります。",
+    "tips": "フライパンを使うことで短時間でも味がしっかり染み込み、失敗なく美味しく仕上がります。",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_v9F7AJ6TGxM",
+    "date": "2026-12-20",
+    "source": "YouTube",
+    "title": "豚バラ大根の煮物",
+    "desc": "湯通しで旨味を引き出したプロの味の豚バラ大根",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/v9F7AJ6TGxM/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=v9F7AJ6TGxM",
+    "source_url": "https://www.youtube.com/watch?v=v9F7AJ6TGxM",
+    "ingredients": [
+      {
+        "name": "豚バラ肉",
+        "amount": "200g"
+      },
+      {
+        "name": "大根",
+        "amount": "1/2本"
+      },
+      {
+        "name": "生姜",
+        "amount": "1片"
+      },
+      {
+        "name": "ごま油",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "大根を一口大に切り、豚バラ肉は食べやすい長さに切る",
+      "豚肉を湯通しして余分な脂を抜く",
+      "鍋にごま油を熱し、大根と豚肉を炒め合わせる",
+      "調味料を加えて煮込み、仕上げに生姜を加える"
+    ],
+    "tips": "豚肉を事前に湯通しすることで余分な脂が抜け、大根に美味しい旨味がしっかりと染み込みます",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53340",
+    "date": "2026-12-20",
+    "source": "TheMealDB",
+    "title": "ホッジポッジ",
+    "desc": "新じゃがいผูや人参などの野菜をミルクとバターで煮込んだ優しい味わいのスープ煮",
+    "category": "汁物",
+    "time": 30,
+    "image_url": "https://www.themealdb.com/images/media/meals/xihv0c1764447887.jpg",
+    "video_url": "",
+    "source_url": "https://canadianfoodfocus.org/recipes/classic-canadian-dish-hodge-podge/",
+    "ingredients": [
+      {
+        "name": "新じゃがいも",
+        "amount": "200g"
+      },
+      {
+        "name": "人参",
+        "amount": "200g"
+      },
+      {
+        "name": "インゲン",
+        "amount": "50g"
+      },
+      {
+        "name": "グリンピース",
+        "amount": "25g"
+      },
+      {
+        "name": "牛乳",
+        "amount": "300ml"
+      },
+      {
+        "name": "生クリーム",
+        "amount": "50ml"
+      },
+      {
+        "name": "バター",
+        "amount": "40g"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "黒こしょう",
+        "amount": "少々"
+      }
+    ],
+    "steps": [
+      "一口大に切った人参とじゃがいもを茹で、インゲンとグリンピースもさっと茹でて水気を切る",
+      "鍋でバターを溶かし、下茹でた野菜を入れて温める",
+      "牛乳と生クリームを加えて沸騰させ、弱火にして塩こしょうで味を調える",
+      "ハーブを加えて弱火で10分ほど煮込んで仕上げる"
+    ],
+    "tips": "野菜は柔らかくなるまでしっかり茹でておくことで、ミルクと合わせたときに味がよく馴染みます。",
     "emoji": "🍲",
     "tags": []
   },
@@ -292,71 +301,6 @@
     ],
     "tips": "里芋が剥きにくい場合は無理せず包丁を使いましょう",
     "emoji": "🥔",
-    "tags": [
-      "フライパンだけ"
-    ]
-  },
-  {
-    "id": "yt_6oRsAgm2gNc",
-    "date": "2026-12-19",
-    "source": "YouTube",
-    "title": "牛丼",
-    "desc": "甘辛い牛肉と玉ねぎをご飯にのせた定番の美味しい牛丼",
-    "category": "ご飯・麺",
-    "time": 20,
-    "image_url": "https://i.ytimg.com/vi/6oRsAgm2gNc/hqdefault.jpg",
-    "video_url": "https://www.youtube.com/watch?v=6oRsAgm2gNc",
-    "source_url": "https://www.youtube.com/watch?v=6oRsAgm2gNc",
-    "ingredients": [
-      {
-        "name": "薄切り牛肉",
-        "amount": "200g"
-      },
-      {
-        "name": "玉ねぎ",
-        "amount": "1個"
-      },
-      {
-        "name": "温かいご飯",
-        "amount": "どんぶり2杯分"
-      },
-      {
-        "name": "卵",
-        "amount": "2個"
-      },
-      {
-        "name": "青ねぎ",
-        "amount": "適量"
-      },
-      {
-        "name": "醤油",
-        "amount": "大さじ3"
-      },
-      {
-        "name": "みりん",
-        "amount": "大さじ2"
-      },
-      {
-        "name": "料理酒",
-        "amount": "大さじ2"
-      },
-      {
-        "name": "砂糖",
-        "amount": "大さじ1.5"
-      },
-      {
-        "name": "だし汁",
-        "amount": "200ml"
-      }
-    ],
-    "steps": [
-      "玉ねぎを薄切りにし、牛肉は食べやすい大きさに切る",
-      "鍋にだし汁、調味料、玉ねぎを入れて火にかけ、煮立たせる",
-      "玉ねぎが柔らかくなったら牛肉を加え、アクを取りながら煮込む",
-      "器に温かいご飯を盛り、煮込んだ具材をたっぷりとかけて卵と青ねぎを添える"
-    ],
-    "tips": "牛肉は薄切りを使うと柔らかく仕上がり、玉ねぎをしっかり煮込んで自然な甘みを引き出すのがコツです",
-    "emoji": "🍚",
     "tags": [
       "フライパンだけ"
     ]
@@ -517,6 +461,112 @@
       "卵黄を少量のクリームで溶いてから鍋に加え、とろみをつける"
     ],
     "tips": "仕上げに卵黄を加えることでスープにとろみがつき、本場のまろやかな味わいに仕上がります",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "yt_MIgjHdrIBvs",
+    "date": "2026-12-19",
+    "source": "YouTube",
+    "title": "具沢山味噌汁",
+    "desc": "具だくさんで心も体も温まる手軽な定番味噌汁",
+    "category": "汁物",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/MIgjHdrIBvs/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=MIgjHdrIBvs",
+    "source_url": "https://www.youtube.com/watch?v=MIgjHdrIBvs",
+    "ingredients": [
+      {
+        "name": "季節の野菜",
+        "amount": "適量"
+      },
+      {
+        "name": "だし汁",
+        "amount": "400ml"
+      },
+      {
+        "name": "味噌",
+        "amount": "大さじ2"
+      }
+    ],
+    "steps": [
+      "鍋にだし汁と食べやすく切った好みの具材を入れて火を通す",
+      "具材が柔らかくなったら火を止め、味噌を溶かし入れる",
+      "再び弱火で温めて、沸騰する直前に火を止める"
+    ],
+    "tips": "レシピにこだわらず、その時にある旬の食材をたっぷりと使って自由に作るのが美味しく作るコツです",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53057",
+    "date": "2026-12-19",
+    "source": "TheMealDB",
+    "title": "クロアチア風ビーフシチュー",
+    "desc": "牛肉と野菜をじっくり煮込んだ伝統的なクロアチアのグーラッシュ",
+    "category": "主菜",
+    "time": 120,
+    "image_url": "https://www.themealdb.com/images/media/meals/n1hcou1628770088.jpg",
+    "video_url": "https://www.youtube.com/watch?v=ipEz5u2T7KM",
+    "source_url": "https://www.chasingthedonkey.com/croatian-recipes-traditional-croatian-goulash/",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "amount": "300g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1個"
+      },
+      {
+        "name": "にんじん",
+        "amount": "1本"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1片"
+      },
+      {
+        "name": "赤ワイン",
+        "amount": "100ml"
+      },
+      {
+        "name": "水",
+        "amount": "1000ml"
+      },
+      {
+        "name": "マスタード",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "パプリカパウダー",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "ローリエ",
+        "amount": "1枚"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "牛肉を一口大に切り、マスタードとスパイスで下味をつけて1時間ほど冷蔵庫で寝かせる",
+      "鍋に油を熱し、牛肉の表面をこんがりと焼いて一度取り出す",
+      "みじん切りにした玉ねぎとすりおろしたにんじんを弱火で15分ほど炒める",
+      "野菜が柔らかくなったら肉と調味料、ワインを加え、アルコールを飛ばしながら煮込む",
+      "水を加え、蓋をして弱火で柔らかくなるまでじっくり煮込む"
+    ],
+    "tips": "肉をあらかじめマスタードとスパイスに漬け込むことで、お肉が柔らかく風味豊かに仕上がります。",
     "emoji": "🍲",
     "tags": []
   },
