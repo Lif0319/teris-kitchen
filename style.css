@@ -261,6 +261,12 @@ body.modal-open {
   color: #fff;
 }
 
+.chip-time.is-active {
+  background: #4b5563;
+  border-color: #4b5563;
+  color: #fff;
+}
+
 /* 最近見たレシピ クイック履歴 */
 .recent-section {
   display: flex;

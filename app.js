@@ -276,7 +276,9 @@
     fridgeFilterMode: false,
     exactFridgeMode: false,
     oneMoreFridgeMode: false,
+    maxTime: 0,
     sortBy: "newest",
+    randomOrderMap: new Map(),
     visibleCount: PAGE_SIZE,
     favorites: new Set(safeStorage.get(STORAGE_KEYS.FAVORITES, [])),
     recentIds: Array.isArray(safeStorage.get(STORAGE_KEYS.RECENT, []))
@@ -315,6 +317,7 @@
     clearFiltersBtn: document.getElementById("clear-filters-btn"),
     categoryChips: document.querySelectorAll(".category-scroll .chip"),
     utensilChips: document.querySelectorAll(".utensil-chips .chip-utensil"),
+    timeChips: document.querySelectorAll(".utensil-chips .chip-time"),
     exactFridgeChip: document.getElementById("exact-fridge-chip"),
     oneMoreFridgeChip: document.getElementById("one-more-fridge-chip"),
     recentSection: document.getElementById("recent-section"),
@@ -602,6 +605,9 @@
       for (const tag of state.selectedTags) {
         if (!recipe.tags.includes(tag)) return false;
       }
+      if (state.maxTime > 0 && (recipe.time <= 0 || recipe.time > state.maxTime)) {
+        return false;
+      }
       for (const token of tokens) {
         if (!recipe._searchIndex.includes(token)) return false;
       }
@@ -658,6 +664,11 @@
         if (fb !== fa) return fb - fa;
         return b.date.localeCompare(a.date);
       });
+    } else if (state.sortBy === "random") {
+      sorted.sort(
+        (a, b) =>
+          (state.randomOrderMap.get(a.id) ?? 0) - (state.randomOrderMap.get(b.id) ?? 0)
+      );
     } else {
       sorted.sort((a, b) => b.date.localeCompare(a.date));
     }
@@ -669,6 +680,7 @@
       state.searchQuery.trim() !== "" ||
       state.category !== "すべて" ||
       state.selectedTags.size > 0 ||
+      state.maxTime > 0 ||
       state.fridgeFilterMode ||
       state.exactFridgeMode ||
       state.oneMoreFridgeMode
@@ -693,6 +705,7 @@
       img.src = recipe.image_url;
       img.alt = recipe.title;
       img.loading = "lazy";
+      img.decoding = "async";
       img.addEventListener("error", () => {
         img.remove();
         const fallback = document.createElement("span");
@@ -1715,6 +1728,7 @@
     state.searchQuery = "";
     state.category = "すべて";
     state.selectedTags.clear();
+    state.maxTime = 0;
     state.fridgeFilterMode = false;
     state.exactFridgeMode = false;
     state.oneMoreFridgeMode = false;
@@ -1727,6 +1741,7 @@
       c.setAttribute("aria-selected", String(active));
     });
     els.utensilChips.forEach((c) => c.classList.remove("is-active"));
+    els.timeChips.forEach((c) => c.classList.remove("is-active"));
     els.exactFridgeChip?.classList.remove("is-active");
     els.oneMoreFridgeChip?.classList.remove("is-active");
     renderRecipesView();
@@ -1738,10 +1753,15 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
+    let searchDebounceTimer = null;
     els.searchInput.addEventListener("input", (e) => {
-      state.searchQuery = e.target.value;
-      state.visibleCount = PAGE_SIZE;
-      renderRecipesView();
+      const val = e.target.value;
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        state.searchQuery = val;
+        state.visibleCount = PAGE_SIZE;
+        renderRecipesView();
+      }, 150);
     });
 
     els.clearFiltersBtn.addEventListener("click", clearFilters);
@@ -1802,8 +1822,25 @@
       renderRecipesView();
     });
 
+    els.timeChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = Number(chip.dataset.maxTime) || 0;
+        state.maxTime = state.maxTime === val ? 0 : val;
+        els.timeChips.forEach((c) =>
+          c.classList.toggle("is-active", Number(c.dataset.maxTime) === state.maxTime)
+        );
+        state.visibleCount = PAGE_SIZE;
+        renderRecipesView();
+      });
+    });
+
     els.sortSelect.addEventListener("change", (e) => {
       state.sortBy = e.target.value;
+      if (state.sortBy === "random") {
+        state.randomOrderMap = new Map(
+          state.allRecipes.map((r) => [r.id, Math.random()])
+        );
+      }
       renderRecipesView();
     });
 
