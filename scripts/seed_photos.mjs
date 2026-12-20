@@ -126,11 +126,15 @@ async function main() {
   const seenTitles = base.map((r) => r.title).filter(Boolean);
   const rawPool = [];
 
-  // 1. YouTube 多ジャンル一括取得（各ジャンル人気上位5本まで）
-  for (const q of YT_QUERIES) {
+  const MAX_ADD_PER_RUN = Number(process.env.MAX_ADD_PER_RUN || 60);
+  const shuffledQueries = [...YT_QUERIES].sort(() => Math.random() - 0.5);
+
+  // 1. YouTube 多ジャンル一括取得（各ジャンル人気上位4本まで、最大80候補集まったら整形へ）
+  for (const q of shuffledQueries) {
+    if (rawPool.length >= MAX_ADD_PER_RUN + 20) break;
     const res = await fetchYouTubeRecipes({
       query: q,
-      perQueryLimit: 5,
+      perQueryLimit: 4,
       excludeIds: seenIds,
     });
     if (res.status === "SUCCESS") {
@@ -153,6 +157,7 @@ async function main() {
   const added = [];
   let similarSkipped = 0;
   for (const raw of rawPool) {
+    if (added.length >= MAX_ADD_PER_RUN) break;
     if (raw.source_url && seenUrls.has(raw.source_url)) continue;
     try {
       const normalized = await normalizeExternalRecipeWithGemini(raw, { date: today });
