@@ -623,7 +623,22 @@
     });
 
     const sorted = [...list];
-    if (state.fridgeFilterMode) {
+    if (state.oneMoreFridgeMode && state.fridgeItems.length > 0) {
+      const scoreUrgentFridge = (rec) => {
+        let score = 0;
+        for (const f of state.fridgeItems) {
+          const used = rec.ingredients.some((ing) => {
+            const ingNorm = normalizeText(ing.name);
+            return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
+          });
+          if (!used) continue;
+          const d = getExpiryDiffDays(f.expiry);
+          score += d !== null && d <= 2 ? 10 : 1;
+        }
+        return score;
+      };
+      sorted.sort((a, b) => scoreUrgentFridge(b) - scoreUrgentFridge(a) || b.date.localeCompare(a.date));
+    } else if (state.fridgeFilterMode) {
       sorted.sort((a, b) => {
         const countMatches = (rec) =>
           state.fridgeItems.filter((f) =>
@@ -1980,4 +1995,10 @@
   updateWakeLockUI();
   bindEvents();
   loadRecipes();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 })();
