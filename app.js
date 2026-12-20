@@ -296,6 +296,7 @@
     weekPlan: Array.isArray(safeStorage.get(STORAGE_KEYS.WEEK_PLAN, []))
       ? safeStorage.get(STORAGE_KEYS.WEEK_PLAN, [])
       : [],
+    collapsedAisles: new Set(),
     wakeLockEnabled: false,
     wakeLockSentinel: null,
     lastFocusedElement: null,
@@ -327,6 +328,9 @@
     recentSection: document.getElementById("recent-section"),
     recentChips: document.getElementById("recent-chips"),
     sortSelect: document.getElementById("sort-select"),
+    favoritesMiniBar: document.getElementById("favorites-mini-bar"),
+    favSortBtns: document.querySelectorAll(".chip-fav-sort"),
+    favCategorySelect: document.getElementById("fav-category-select"),
     resultSummary: document.getElementById("result-summary"),
     featuredSection: document.getElementById("featured-section"),
     featuredDate: document.getElementById("featured-date"),
@@ -381,14 +385,31 @@
   };
 
   let toastTimer = null;
-  function showToast(message) {
+  function showToast(message, undoOpts = null) {
     if (!els.toast) return;
-    els.toast.textContent = message;
+    els.toast.innerHTML = "";
+    const msgSpan = document.createElement("span");
+    msgSpan.textContent = message;
+    els.toast.appendChild(msgSpan);
+
+    if (undoOpts && typeof undoOpts.onUndo === "function") {
+      const undoBtn = document.createElement("button");
+      undoBtn.type = "button";
+      undoBtn.className = "toast-undo-btn";
+      undoBtn.textContent = undoOpts.label || "元に戻す";
+      undoBtn.addEventListener("click", () => {
+        clearTimeout(toastTimer);
+        els.toast.hidden = true;
+        undoOpts.onUndo();
+      });
+      els.toast.appendChild(undoBtn);
+    }
+
     els.toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       els.toast.hidden = true;
-    }, 2400);
+    }, undoOpts ? 5200 : 2400);
   }
 
   function updateBadges() {
@@ -668,6 +689,10 @@
       });
     } else if (state.sortBy === "time_asc") {
       sorted.sort((a, b) => (a.time || 999) - (b.time || 999));
+    } else if (state.sortBy === "fav_newest") {
+      const favOrder = [...state.favorites];
+      const rankMap = new Map(favOrder.map((id, i) => [id, i]));
+      sorted.sort((a, b) => (rankMap.get(b.id) ?? -1) - (rankMap.get(a.id) ?? -1));
     } else if (state.sortBy === "fav_first") {
       sorted.sort((a, b) => {
         const fa = state.favorites.has(a.id) ? 1 : 0;
@@ -837,6 +862,18 @@
     if (els.oneMoreFridgeChip) {
       els.oneMoreFridgeChip.classList.toggle("is-active", state.oneMoreFridgeMode);
     }
+    if (els.favoritesMiniBar) {
+      const isFavView = state.activeView === "favorites";
+      els.favoritesMiniBar.hidden = !isFavView;
+      if (isFavView) {
+        els.favSortBtns.forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.favSort === state.sortBy);
+        });
+        if (els.favCategorySelect) {
+          els.favCategorySelect.value = state.category;
+        }
+      }
+    }
 
     renderRecentSection();
 
@@ -967,6 +1004,13 @@
   }
 
   function renderShoppingList() {
+    const checkedCount = state.shoppingList.filter((i) => i.checked).length;
+    if (els.clearCheckedBtn) {
+      els.clearCheckedBtn.textContent =
+        checkedCount > 0 ? `購入済みを削除 (${checkedCount})` : "購入済みを削除";
+      els.clearCheckedBtn.disabled = checkedCount === 0;
+    }
+
     if (state.shoppingList.length === 0) {
       els.shoppingContainer.innerHTML = `
         <div class="state-container">
@@ -988,62 +1032,81 @@
     els.shoppingContainer.innerHTML = "";
     for (const [aisle, items] of groups.entries()) {
       if (items.length === 0) continue;
+      const doneCount = items.filter((i) => i.checked).length;
+      const allDone = doneCount === items.length;
+      const isCollapsed = state.collapsedAisles.has(aisle);
+
       const groupEl = document.createElement("div");
-      groupEl.className = "shopping-group";
+      groupEl.className = `shopping-group${allDone ? " is-all-done" : ""}${isCollapsed ? " is-collapsed" : ""}`;
 
-      const titleEl = document.createElement("h3");
-      titleEl.className = "shopping-group-title";
-      titleEl.textContent = `${aisle}（${items.length}）`;
-      groupEl.appendChild(titleEl);
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "shopping-group-toggle";
+      toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
+      toggleBtn.innerHTML = `
+        <span>${isCollapsed ? "▶" : "▼"} ${escapeHtml(aisle)}（${items.length}）</span>
+        <span class="shopping-group-meta">${allDone ? "✓ 完了" : `済 ${doneCount}/${items.length}`}</span>
+      `;
+      toggleBtn.addEventListener("click", () => {
+        if (state.collapsedAisles.has(aisle)) {
+          state.collapsedAisles.delete(aisle);
+        } else {
+          state.collapsedAisles.add(aisle);
+        }
+        renderShoppingList();
+      });
+      groupEl.appendChild(toggleBtn);
 
-      for (const item of items) {
-        const row = document.createElement("div");
-        row.className = `shopping-item${item.checked ? " is-checked" : ""}`;
+      if (!isCollapsed) {
+        for (const item of items) {
+          const row = document.createElement("div");
+          row.className = `shopping-item${item.checked ? " is-checked" : ""}`;
 
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.className = "shopping-check";
-        checkbox.checked = Boolean(item.checked);
-        checkbox.setAttribute("aria-label", `${item.name} を購入済みにする`);
-        checkbox.addEventListener("change", () => {
-          item.checked = checkbox.checked;
-          saveShoppingList();
-          renderShoppingList();
-        });
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "shopping-check";
+          checkbox.checked = Boolean(item.checked);
+          checkbox.setAttribute("aria-label", `${item.name} を購入済みにする`);
+          checkbox.addEventListener("change", () => {
+            item.checked = checkbox.checked;
+            saveShoppingList();
+            renderShoppingList();
+          });
 
-        const main = document.createElement("div");
-        main.className = "shopping-item-main";
-        main.innerHTML = `
-          <div class="shopping-item-top">
-            <span class="shopping-item-name">${escapeHtml(item.name)}</span>
+          const main = document.createElement("div");
+          main.className = "shopping-item-main";
+          main.innerHTML = `
+            <div class="shopping-item-top">
+              <span class="shopping-item-name">${escapeHtml(item.name)}</span>
+              ${
+                item.amount
+                  ? `<span class="shopping-item-amount">${escapeHtml(item.amount)}</span>`
+                  : ""
+              }
+            </div>
             ${
-              item.amount
-                ? `<span class="shopping-item-amount">${escapeHtml(item.amount)}</span>`
+              item.recipes?.length
+                ? `<div class="shopping-item-recipes">レシピ: ${escapeHtml(item.recipes.join(" / "))}</div>`
                 : ""
             }
-          </div>
-          ${
-            item.recipes?.length
-              ? `<div class="shopping-item-recipes">レシピ: ${escapeHtml(item.recipes.join(" / "))}</div>`
-              : ""
-          }
-        `;
+          `;
 
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "shopping-del-btn";
-        delBtn.setAttribute("aria-label", `${item.name} を削除`);
-        delBtn.textContent = "✕";
-        delBtn.addEventListener("click", () => {
-          state.shoppingList = state.shoppingList.filter((x) => x.id !== item.id);
-          saveShoppingList();
-          renderShoppingList();
-        });
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "shopping-del-btn";
+          delBtn.setAttribute("aria-label", `${item.name} を削除`);
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            state.shoppingList = state.shoppingList.filter((x) => x.id !== item.id);
+            saveShoppingList();
+            renderShoppingList();
+          });
 
-        row.appendChild(checkbox);
-        row.appendChild(main);
-        row.appendChild(delBtn);
-        groupEl.appendChild(row);
+          row.appendChild(checkbox);
+          row.appendChild(main);
+          row.appendChild(delBtn);
+          groupEl.appendChild(row);
+        }
       }
 
       els.shoppingContainer.appendChild(groupEl);
@@ -1614,6 +1677,97 @@
     }
   }
 
+  function cookWeekSlot(dayIndex, role) {
+    const entry = state.weekPlan[dayIndex];
+    if (!entry) return;
+    const rec = entry[role];
+    if (!rec) return;
+
+    const cookedKey = `${role}Cooked`;
+    const prevCooked = Boolean(entry[cookedKey]);
+    if (prevCooked) {
+      entry[cookedKey] = false;
+      saveWeekPlan();
+      renderWeekPlan();
+      showToast(`${entry.day}の「${rec.title}」を未作成に戻しました`);
+      return;
+    }
+
+    const matchedItems = state.fridgeItems.filter(
+      (f) =>
+        categorizeIngredient(f.name) !== "調味料" &&
+        rec.ingredients.some((ing) => {
+          const ingNorm = normalizeText(ing.name);
+          return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
+        })
+    );
+    const removedIds = new Set(matchedItems.map((i) => i.id));
+    if (removedIds.size > 0) {
+      state.fridgeItems = state.fridgeItems.filter((i) => !removedIds.has(i.id));
+      saveFridgeItems();
+    }
+    entry[cookedKey] = true;
+    saveWeekPlan();
+    renderWeekPlan();
+
+    const msg =
+      removedIds.size > 0
+        ? `「${rec.title}」完了！冷蔵庫から${removedIds.size}品を消費 🍳`
+        : `「${rec.title}」を作成済みにしました 🍳`;
+
+    showToast(msg, {
+      label: "元に戻す",
+      onUndo: () => {
+        if (matchedItems.length > 0) {
+          const existingIds = new Set(state.fridgeItems.map((i) => i.id));
+          const toRestore = matchedItems.filter((i) => !existingIds.has(i.id));
+          state.fridgeItems = [...state.fridgeItems, ...toRestore];
+          saveFridgeItems();
+        }
+        entry[cookedKey] = prevCooked;
+        saveWeekPlan();
+        renderWeekPlan();
+        showToast("取り消して元に戻しました ↩️");
+      },
+    });
+  }
+
+  function rerollRemainingSlotsUrgent() {
+    if (!state.weekPlan.length) return;
+    if (els.gachaUrgentFridge) els.gachaUrgentFridge.checked = true;
+    let changed = 0;
+    const usedIds = new Set(
+      state.weekPlan
+        .flatMap((d) => [
+          d.mainCooked ? d.main?.id : null,
+          d.sideCooked ? d.side?.id : null,
+        ])
+        .filter(Boolean)
+    );
+    for (const d of state.weekPlan) {
+      for (const [role, cat] of [
+        ["main", "主菜"],
+        ["side", "副菜"],
+      ]) {
+        if (d[`${role}Cooked`]) continue;
+        const pool = getWeekSlotPool(cat);
+        const candidates = pool.filter((r) => !usedIds.has(r.id));
+        const pickFrom = candidates.length > 0 ? candidates : pool;
+        if (pickFrom.length > 0) {
+          const picked = pickFrom[0];
+          d[role] = picked;
+          usedIds.add(picked.id);
+          changed++;
+        }
+      }
+    }
+    if (changed > 0) {
+      saveWeekPlan();
+      renderWeekPlan();
+      showToast(`未作成の${changed}品を冷蔵庫の期限優先に入れ替えました 🧊`);
+    }
+  }
+
   function renderWeekPlan() {
     els.gachaResults.innerHTML = "";
     if (!state.weekPlan.length) return;
@@ -1682,6 +1836,44 @@
     header.appendChild(actions);
     wrap.appendChild(header);
 
+    const remainingSlots = state.weekPlan.reduce(
+      (acc, d) => acc + (d.main && !d.mainCooked ? 1 : 0) + (d.side && !d.sideCooked ? 1 : 0),
+      0
+    );
+    if (remainingSlots > 0 && state.fridgeItems.length > 0) {
+      const remBar = document.createElement("div");
+      remBar.className = "week-remaining-bar";
+      remBar.innerHTML = `<span class="week-remaining-text">💡 未作成 ${remainingSlots}品・冷蔵庫 ${state.fridgeItems.length}品</span>`;
+      const remBtns = document.createElement("div");
+      remBtns.className = "week-remaining-btns";
+
+      const urgentRerollBtn = document.createElement("button");
+      urgentRerollBtn.type = "button";
+      urgentRerollBtn.id = "week-urgent-reroll-btn";
+      urgentRerollBtn.className = "btn btn-outline btn-sm";
+      urgentRerollBtn.textContent = "🧊 未作成を期限優先に入れ替え";
+      urgentRerollBtn.addEventListener("click", rerollRemainingSlotsUrgent);
+
+      const searchFridgeBtn = document.createElement("button");
+      searchFridgeBtn.type = "button";
+      searchFridgeBtn.id = "week-remaining-search-btn";
+      searchFridgeBtn.className = "btn btn-outline btn-sm";
+      searchFridgeBtn.textContent = "🔍 残り食材で探す";
+      searchFridgeBtn.addEventListener("click", () => {
+        state.fridgeFilterMode = true;
+        state.exactFridgeMode = false;
+        state.oneMoreFridgeMode = false;
+        state.visibleCount = PAGE_SIZE;
+        switchView("recipes");
+        showToast("冷蔵庫の残り食材を使うレシピを表示中 🔍");
+      });
+
+      remBtns.appendChild(urgentRerollBtn);
+      remBtns.appendChild(searchFridgeBtn);
+      remBar.appendChild(remBtns);
+      wrap.appendChild(remBar);
+    }
+
     state.weekPlan.forEach((d, idx) => {
       const card = document.createElement("div");
       card.className = "week-day-card";
@@ -1696,8 +1888,9 @@
       ]) {
         const rec = d[role];
         if (!rec) continue;
+        const isCooked = Boolean(d[`${role}Cooked`]);
         const slotEl = document.createElement("div");
-        slotEl.className = "week-slot-item";
+        slotEl.className = `week-slot-item${isCooked ? " is-cooked" : ""}`;
 
         const img = document.createElement("img");
         img.className = "week-slot-thumb";
@@ -1713,6 +1906,16 @@
         `;
         info.addEventListener("click", () => openRecipeModal(rec.id));
 
+        const slotActions = document.createElement("div");
+        slotActions.className = "week-slot-actions";
+
+        const cookBtn = document.createElement("button");
+        cookBtn.type = "button";
+        cookBtn.className = "week-cook-btn";
+        cookBtn.textContent = isCooked ? "✓ 作成済" : "🍳 作った";
+        cookBtn.setAttribute("aria-label", `${d.day}の${roleLabel}を作ったとして記録`);
+        cookBtn.addEventListener("click", () => cookWeekSlot(idx, role));
+
         const rerollBtn = document.createElement("button");
         rerollBtn.type = "button";
         rerollBtn.className = "week-reroll-btn";
@@ -1720,9 +1923,12 @@
         rerollBtn.setAttribute("aria-label", `${d.day}の${roleLabel}を入れ替え`);
         rerollBtn.addEventListener("click", () => rerollWeekSlot(idx, role));
 
+        slotActions.appendChild(cookBtn);
+        slotActions.appendChild(rerollBtn);
+
         slotEl.appendChild(img);
         slotEl.appendChild(info);
-        slotEl.appendChild(rerollBtn);
+        slotEl.appendChild(slotActions);
         slots.appendChild(slotEl);
       }
 
@@ -2156,6 +2362,26 @@
           state.allRecipes.map((r) => [r.id, Math.random()])
         );
       }
+      renderRecipesView();
+    });
+
+    els.favSortBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.sortBy = btn.dataset.favSort || "fav_newest";
+        if (els.sortSelect) els.sortSelect.value = state.sortBy;
+        state.visibleCount = PAGE_SIZE;
+        renderRecipesView();
+      });
+    });
+
+    els.favCategorySelect?.addEventListener("change", (e) => {
+      state.category = e.target.value;
+      els.categoryChips.forEach((c) => {
+        const active = c.dataset.category === state.category;
+        c.classList.toggle("is-active", active);
+        c.setAttribute("aria-selected", String(active));
+      });
+      state.visibleCount = PAGE_SIZE;
       renderRecipesView();
     });
 

@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#e86a33" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=202612210656" />
+  <link rel="stylesheet" href="./style.css?v=202612210740" />
 </head>
 <body>
   <!-- ヘッダー -->
@@ -91,6 +91,7 @@
             <label for="sort-select" class="sr-only">並び替え</label>
             <select id="sort-select" class="sort-select" aria-label="並び替え">
               <option value="newest">新着順</option>
+              <option value="fav_newest">お気に入り追加順</option>
               <option value="time_asc">調理時間が短い順</option>
               <option value="fav_first">お気に入り優先</option>
               <option value="random">ランダム</option>
@@ -103,6 +104,28 @@
       <div id="recent-section" class="recent-section" hidden>
         <span class="recent-label">🕘 最近見た</span>
         <div id="recent-chips" class="recent-chips"></div>
+      </div>
+
+      <!-- お気に入り専用ミニフィルタバー -->
+      <div id="favorites-mini-bar" class="favorites-mini-bar" hidden>
+        <div class="fav-mini-group" role="group" aria-label="お気に入りの並び替え">
+          <span class="fav-mini-label">並び替え：</span>
+          <button type="button" class="chip chip-fav-sort" data-fav-sort="fav_newest">新しい順</button>
+          <button type="button" class="chip chip-fav-sort" data-fav-sort="time_asc">時短順</button>
+          <button type="button" class="chip chip-fav-sort" data-fav-sort="newest">レシピ新着順</button>
+        </div>
+        <div class="fav-mini-group" role="group" aria-label="お気に入りのカテゴリ絞り込み">
+          <span class="fav-mini-label">カテゴリ：</span>
+          <select id="fav-category-select" class="sort-select fav-category-select" aria-label="お気に入りカテゴリ絞り込み">
+            <option value="すべて">すべて</option>
+            <option value="主菜">主菜</option>
+            <option value="副菜">副菜</option>
+            <option value="汁物">汁物</option>
+            <option value="ご飯・麺">ご飯・麺</option>
+            <option value="スイーツ">スイーツ</option>
+            <option value="時短">時短</option>
+          </select>
+        </div>
       </div>
 
       <!-- 件数バー -->
@@ -395,6 +418,6 @@
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=202612210656"></script>
+  <script src="./app.js?v=202612210740"></script>
 </body>
 </html>
