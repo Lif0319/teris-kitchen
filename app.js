@@ -1857,11 +1857,36 @@
       saveFavorites();
     }
     if (Array.isArray(parsed.shoppingList)) {
-      state.shoppingList = parsed.shoppingList.filter((i) => i && typeof i.name === "string");
+      state.shoppingList = parsed.shoppingList
+        .filter((i) => i && typeof i.name === "string" && i.name.trim())
+        .map((i) => {
+          const cleanName = i.name.trim();
+          return {
+            id: String(i.id || `shop_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`),
+            normKey: String(i.normKey || normalizeText(cleanName)),
+            name: cleanName,
+            amount: String(i.amount ?? "").trim(),
+            aisle: String(i.aisle || categorizeIngredient(cleanName)),
+            checked: Boolean(i.checked),
+            recipes: Array.isArray(i.recipes) ? i.recipes.map((r) => String(r)) : [],
+          };
+        });
       saveShoppingList();
     }
     if (Array.isArray(parsed.fridgeItems)) {
-      state.fridgeItems = parsed.fridgeItems.filter((i) => i && typeof i.name === "string");
+      state.fridgeItems = parsed.fridgeItems
+        .filter((i) => i && typeof i.name === "string" && i.name.trim())
+        .map((i) => {
+          const cleanName = i.name.trim();
+          return {
+            id: String(i.id || `fridge_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`),
+            normKey: String(i.normKey || normalizeText(cleanName)),
+            name: cleanName,
+            amount: String(i.amount ?? "").trim(),
+            expiry: String(i.expiry ?? "").trim(),
+            aisle: String(i.aisle || categorizeIngredient(cleanName)),
+          };
+        });
       saveFridgeItems();
     }
 
