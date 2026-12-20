@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#e86a33" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=202612210142" />
+  <link rel="stylesheet" href="./style.css?v=202612210641" />
 </head>
 <body>
   <!-- ヘッダー -->
@@ -256,6 +256,18 @@
               <input type="file" id="backup-file-input" accept="application/json,.json" hidden />
             </label>
           </div>
+          <div class="backup-paste-wrap">
+            <textarea
+              id="backup-paste-input"
+              class="backup-paste-input"
+              rows="3"
+              placeholder="スマホ向け：コピーしたJSONをここに貼り付けて復元"
+              aria-label="バックアップJSON貼り付け欄"
+            ></textarea>
+            <button type="button" id="backup-paste-btn" class="btn btn-primary btn-sm">
+              📥 貼り付けたJSONから復元
+            </button>
+          </div>
         </details>
       </div>
     </section>
@@ -319,6 +331,9 @@
           <button type="button" id="run-gacha-btn" class="btn btn-primary btn-lg">
             🎲 ガチャを回す！
           </button>
+          <button type="button" id="run-week-gacha-btn" class="btn btn-secondary btn-lg">
+            📅 平日5日分の献立を一括提案
+          </button>
         </div>
 
         <div id="gacha-results" class="gacha-results"></div>
@@ -380,6 +395,6 @@
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=202612210142"></script>
+  <script src="./app.js?v=202612210641"></script>
 </body>
 </html>

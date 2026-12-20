@@ -292,6 +292,7 @@
       : [],
     currentModalRecipeId: null,
     currentServings: 2,
+    weekPlan: [],
     wakeLockEnabled: false,
     wakeLockSentinel: null,
     lastFocusedElement: null,
@@ -357,11 +358,14 @@
     gachaCount: document.getElementById("gacha-count"),
     gachaUrgentFridge: document.getElementById("gacha-urgent-fridge"),
     runGachaBtn: document.getElementById("run-gacha-btn"),
+    runWeekGachaBtn: document.getElementById("run-week-gacha-btn"),
     gachaResults: document.getElementById("gacha-results"),
 
     backupCopyBtn: document.getElementById("backup-copy-btn"),
     backupDownloadBtn: document.getElementById("backup-download-btn"),
     backupFileInput: document.getElementById("backup-file-input"),
+    backupPasteInput: document.getElementById("backup-paste-input"),
+    backupPasteBtn: document.getElementById("backup-paste-btn"),
 
     modal: document.getElementById("recipe-modal"),
     modalWakeLockBtn: document.getElementById("modal-wakelock-btn"),
@@ -496,8 +500,8 @@
         if (!id || seenIds.has(id)) continue;
 
         const imageUrl = isSafeHttpsUrl(raw.image_url) ? raw.image_url.trim() : "";
-        // 写真があるレシピのみ表示する方針
-        if (!imageUrl) continue;
+        // 写真があるレシピのみ表示・リンク切れフラグ(broken:true)は非表示
+        if (!imageUrl || raw.broken === true) continue;
 
         const sourceUrl = isSafeHttpsUrl(raw.source_url) ? raw.source_url.trim() : "";
         if (sourceUrl && seenUrls.has(sourceUrl)) continue;
@@ -1455,6 +1459,173 @@
     els.gachaResults.appendChild(fragment);
   }
 
+  // 平日5日分（主菜＋副菜）一括献立ガチャ
+  function getWeekSlotPool(roleCategory) {
+    const maxTime = Number(els.gachaTime.value) || 0;
+    const tag = els.gachaTag.value;
+    const urgentOnly = Boolean(els.gachaUrgentFridge?.checked);
+
+    let pool = state.allRecipes.filter((r) => {
+      if (roleCategory === "主菜") {
+        if (r.category !== "主菜" && r.category !== "ご飯・麺") return false;
+      } else {
+        if (r.category !== "副菜" && r.category !== "汁物" && r.category !== "時短") return false;
+      }
+      if (maxTime > 0 && (r.time <= 0 || r.time > maxTime)) return false;
+      if (tag && !r.tags.includes(tag)) return false;
+      return true;
+    });
+
+    if (pool.length === 0) {
+      pool = state.allRecipes;
+    }
+
+    if (urgentOnly && state.fridgeItems.length > 0) {
+      const urgentList = state.fridgeItems.filter((item) => {
+        const d = getExpiryDiffDays(item.expiry);
+        return d !== null && d <= 2;
+      });
+      const target = urgentList.length > 0 ? urgentList : state.fridgeItems;
+      return [...pool].sort((a, b) => {
+        const score = (rec) =>
+          target.filter((f) =>
+            rec.ingredients.some((ing) => {
+              const ingNorm = normalizeText(ing.name);
+              return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
+            })
+          ).length;
+        return score(b) - score(a) || Math.random() - 0.5;
+      });
+    }
+    return [...pool].sort(() => Math.random() - 0.5);
+  }
+
+  function runWeekGacha() {
+    const days = ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日"];
+    const mainPool = getWeekSlotPool("主菜");
+    const sidePool = getWeekSlotPool("副菜");
+    if (mainPool.length === 0 || sidePool.length === 0) {
+      showToast("献立を作成できるレシピがありません");
+      return;
+    }
+
+    const usedIds = new Set();
+    const pickUnique = (pool) => {
+      const found = pool.find((r) => !usedIds.has(r.id)) || pool[Math.floor(Math.random() * pool.length)];
+      if (found) usedIds.add(found.id);
+      return found;
+    };
+
+    state.weekPlan = days.map((day) => ({
+      day,
+      main: pickUnique(mainPool),
+      side: pickUnique(sidePool),
+    }));
+    renderWeekPlan();
+  }
+
+  function rerollWeekSlot(dayIndex, role) {
+    const entry = state.weekPlan[dayIndex];
+    if (!entry) return;
+    const pool = getWeekSlotPool(role === "main" ? "主菜" : "副菜");
+    const currentId = entry[role]?.id;
+    const usedIds = new Set(
+      state.weekPlan.flatMap((d) => [d.main?.id, d.side?.id]).filter(Boolean)
+    );
+    const candidates = pool.filter((r) => r.id !== currentId && !usedIds.has(r.id));
+    const fallback = pool.filter((r) => r.id !== currentId);
+    const pickFrom = candidates.length > 0 ? candidates : fallback.length > 0 ? fallback : pool;
+    const next = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+    if (next) {
+      entry[role] = next;
+      renderWeekPlan();
+      showToast(`${entry.day}の${role === "main" ? "主菜" : "副菜"}を入れ替えました 🔄`);
+    }
+  }
+
+  function renderWeekPlan() {
+    els.gachaResults.innerHTML = "";
+    if (!state.weekPlan.length) return;
+
+    const wrap = document.createElement("div");
+    wrap.className = "week-plan-wrap";
+
+    const header = document.createElement("div");
+    header.className = "week-plan-header";
+    header.innerHTML = `<h3 class="week-plan-title">📅 平日5日分の献立（計10品）</h3>`;
+
+    const addAllBtn = document.createElement("button");
+    addAllBtn.type = "button";
+    addAllBtn.id = "week-add-shopping-btn";
+    addAllBtn.className = "btn btn-primary btn-sm";
+    addAllBtn.textContent = "🛒 5日分の材料を買い物リストへ";
+    addAllBtn.addEventListener("click", () => {
+      let count = 0;
+      for (const d of state.weekPlan) {
+        for (const rec of [d.main, d.side]) {
+          if (!rec) continue;
+          for (const ing of rec.ingredients) {
+            addToShoppingList(ing.name, ing.amount, rec.title);
+            count++;
+          }
+        }
+      }
+      showToast(`5日分（延べ${count}品）の材料を買い物リストにまとめました 🛒`);
+    });
+    header.appendChild(addAllBtn);
+    wrap.appendChild(header);
+
+    state.weekPlan.forEach((d, idx) => {
+      const card = document.createElement("div");
+      card.className = "week-day-card";
+      card.innerHTML = `<p class="week-day-label">${escapeHtml(d.day)}</p>`;
+
+      const slots = document.createElement("div");
+      slots.className = "week-day-slots";
+
+      for (const [role, roleLabel] of [
+        ["main", "主菜"],
+        ["side", "副菜"],
+      ]) {
+        const rec = d[role];
+        if (!rec) continue;
+        const slotEl = document.createElement("div");
+        slotEl.className = "week-slot-item";
+
+        const img = document.createElement("img");
+        img.className = "week-slot-thumb";
+        img.src = rec.image_url;
+        img.alt = rec.title;
+        img.loading = "lazy";
+
+        const info = document.createElement("div");
+        info.className = "week-slot-info";
+        info.innerHTML = `
+          <span class="week-slot-role">${roleLabel}${rec.time ? ` · ⏱${escapeHtml(rec.time)}分` : ""}</span>
+          <p class="week-slot-name">${escapeHtml(rec.title)}</p>
+        `;
+        info.addEventListener("click", () => openRecipeModal(rec.id));
+
+        const rerollBtn = document.createElement("button");
+        rerollBtn.type = "button";
+        rerollBtn.className = "week-reroll-btn";
+        rerollBtn.textContent = "🔄 変更";
+        rerollBtn.setAttribute("aria-label", `${d.day}の${roleLabel}を入れ替え`);
+        rerollBtn.addEventListener("click", () => rerollWeekSlot(idx, role));
+
+        slotEl.appendChild(img);
+        slotEl.appendChild(info);
+        slotEl.appendChild(rerollBtn);
+        slots.appendChild(slotEl);
+      }
+
+      card.appendChild(slots);
+      wrap.appendChild(card);
+    });
+
+    els.gachaResults.appendChild(wrap);
+  }
+
   // 冷蔵庫の食材ごとの賞味期限目安（日数）
   const SHELF_LIFE_RULES = [
     { days: 2, keywords: ["ひき肉", "挽肉", "刺身", "さしみ", "魚", "鮭", "さば", "ぶり", "たら", "あさり", "しらす", "もやし"] },
@@ -1995,8 +2166,18 @@
       }
     });
 
+    els.backupPasteBtn?.addEventListener("click", () => {
+      const text = els.backupPasteInput?.value?.trim() || "";
+      if (!text) {
+        showToast("JSONテキストを貼り付けてください");
+        return;
+      }
+      restoreFromBackupJson(text);
+    });
+
     // ガチャ
     els.runGachaBtn.addEventListener("click", runGacha);
+    els.runWeekGachaBtn?.addEventListener("click", runWeekGacha);
 
     // モーダル
     els.modalCloseBtn.addEventListener("click", closeRecipeModal);

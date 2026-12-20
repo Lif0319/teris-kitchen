@@ -32,6 +32,7 @@ async function main() {
   const targets = recipes.filter((r) => r?.image_url);
 
   const broken = [];
+  let recipesUpdated = false;
   const CONCURRENCY = 8;
   for (let i = 0; i < targets.length; i += CONCURRENCY) {
     const chunk = targets.slice(i, i + CONCURRENCY);
@@ -43,14 +44,31 @@ async function main() {
     );
     for (const item of results) {
       if (!item.ok) {
+        const prevStreak = Number(item.recipe.broken_streak || 0);
+        const nextStreak = prevStreak + 1;
+        item.recipe.broken_streak = nextStreak;
+        // 2回連続404等で初めて非表示フラグを立てる（一時障害による誤除外を防止）
+        if (nextStreak >= 2 && !item.recipe.broken) {
+          item.recipe.broken = true;
+        }
+        recipesUpdated = true;
         broken.push({
           id: item.recipe.id,
           title: item.recipe.title,
           status: item.status,
+          streak: nextStreak,
           url: item.recipe.image_url,
         });
+      } else if (item.recipe.broken_streak || item.recipe.broken) {
+        delete item.recipe.broken_streak;
+        delete item.recipe.broken;
+        recipesUpdated = true;
       }
     }
+  }
+
+  if (recipesUpdated) {
+    await fs.writeFile(RECIPES_PATH, JSON.stringify(recipes, null, 2) + "\n", "utf-8");
   }
 
   const today = getTodayJst();
