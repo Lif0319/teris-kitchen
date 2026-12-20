@@ -9,6 +9,7 @@
     RECENT: "teris_kitchen_recent_v1",
     WEEK_PLAN: "teris_kitchen_week_plan_v1",
     COOK_STATS: "teris_kitchen_cook_stats_v1",
+    RECIPE_NOTES: "teris_kitchen_recipe_notes_v1",
   };
 
   // メモリフォールバック付き localStorage ラッパー
@@ -305,6 +306,10 @@
       weekKey: "",
       weekCooked: 0,
     },
+    recipeNotes: (() => {
+      const raw = safeStorage.get(STORAGE_KEYS.RECIPE_NOTES, null);
+      return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    })(),
     wakeLockEnabled: false,
     wakeLockSentinel: null,
     lastFocusedElement: null,
@@ -360,6 +365,7 @@
 
     fridgeContainer: document.getElementById("fridge-list-container"),
     fridgeCookStats: document.getElementById("fridge-cook-stats"),
+    fridgeQuickChips: document.querySelectorAll(".fridge-quick-chip"),
     fridgeExactRecipesBtn: document.getElementById("fridge-exact-recipes-btn"),
     fridgeSearchRecipesBtn: document.getElementById("fridge-search-recipes-btn"),
     clearAllFridgeBtn: document.getElementById("clear-all-fridge-btn"),
@@ -375,6 +381,7 @@
     gachaCount: document.getElementById("gacha-count"),
     gachaUrgentFridge: document.getElementById("gacha-urgent-fridge"),
     runGachaBtn: document.getElementById("run-gacha-btn"),
+    weekDaysMode: document.getElementById("week-days-mode"),
     runWeekGachaBtn: document.getElementById("run-week-gacha-btn"),
     gachaResults: document.getElementById("gacha-results"),
 
@@ -651,7 +658,8 @@
         return false;
       }
       for (const token of tokens) {
-        if (!recipe._searchIndex.includes(token)) return false;
+        const noteNorm = normalizeText(state.recipeNotes[recipe.id] || "");
+        if (!recipe._searchIndex.includes(token) && !noteNorm.includes(token)) return false;
       }
       if (state.exactFridgeMode) {
         if (!canMakeNowWithFridge(recipe)) return false;
@@ -1318,6 +1326,27 @@
           : ""
       }
 
+      <div class="section-block">
+        <div class="section-head">
+          <h3>📝 自分メモ（ひとことノート）</h3>
+        </div>
+        <div class="modal-note-box">
+          <textarea
+            id="modal-recipe-note-input"
+            class="modal-note-input"
+            rows="2"
+            maxlength="300"
+            placeholder="例：少し甘めにする、子ども向けに小さく切る（検索にもヒットします）"
+            aria-label="このレシピの自分メモ"
+          >${escapeHtml(state.recipeNotes[recipe.id] || "")}</textarea>
+          <div class="modal-note-actions">
+            <button type="button" id="save-recipe-note-btn" class="btn btn-secondary btn-sm">
+              💾 メモを保存
+            </button>
+          </div>
+        </div>
+      </div>
+
         <div class="section-block">
           <button type="button" id="cook-consume-trigger-btn" class="btn btn-primary" style="width: 100%;">
             🍳 作った！冷蔵庫から使った食材を消す
@@ -1328,6 +1357,22 @@
     `;
 
     // アプリ内YouTube埋め込みプレイヤー切替
+    document.getElementById("save-recipe-note-btn")?.addEventListener("click", () => {
+      const input = document.getElementById("modal-recipe-note-input");
+      if (!input) return;
+      const val = input.value.trim();
+      if (val) {
+        state.recipeNotes[recipe.id] = val;
+      } else {
+        delete state.recipeNotes[recipe.id];
+      }
+      safeStorage.set(STORAGE_KEYS.RECIPE_NOTES, state.recipeNotes);
+      if (state.activeView === "recipes" || state.activeView === "favorites") {
+        renderRecipesView();
+      }
+      showToast(val ? "自分メモを保存しました 📝" : "自分メモをクリアしました");
+    });
+
     document.getElementById("toggle-video-player-btn")?.addEventListener("click", (e) => {
       const container = document.getElementById("modal-video-container");
       if (!container || !ytId) return;
@@ -1648,7 +1693,10 @@
   }
 
   function runWeekGacha() {
-    const days = ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日"];
+    const isSeven = els.weekDaysMode?.value === "7";
+    const days = isSeven
+      ? ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"]
+      : ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日"];
     const mainPool = getWeekSlotPool("主菜");
     const sidePool = getWeekSlotPool("副菜");
     if (mainPool.length === 0 || sidePool.length === 0) {
@@ -1665,6 +1713,7 @@
 
     state.weekPlan = days.map((day) => ({
       day,
+      skipped: false,
       main: pickUnique(mainPool),
       side: pickUnique(sidePool),
     }));
@@ -1802,6 +1851,7 @@
         .filter(Boolean)
     );
     for (const d of state.weekPlan) {
+      if (d.skipped) continue;
       for (const [role, cat] of [
         ["main", "主菜"],
         ["side", "副菜"],
@@ -1834,7 +1884,7 @@
 
     const header = document.createElement("div");
     header.className = "week-plan-header";
-    header.innerHTML = `<h3 class="week-plan-title">📅 平日5日分の献立（保存済み）</h3>`;
+    header.innerHTML = `<h3 class="week-plan-title">📅 今週の献立（${state.weekPlan.length}日分・保存済み）</h3>`;
 
     const actions = document.createElement("div");
     actions.className = "week-plan-actions";
@@ -1847,12 +1897,15 @@
     addAllBtn.type = "button";
     addAllBtn.id = "week-add-shopping-btn";
     addAllBtn.className = "btn btn-primary btn-sm";
-    addAllBtn.textContent = "🛒 5日分の材料を買い物リストへ";
+    addAllBtn.textContent = "🛒 献立の材料を買い物リストへ";
     addAllBtn.addEventListener("click", () => {
       const excludeFridge = Boolean(document.getElementById("week-exclude-fridge-check")?.checked);
       let addedCount = 0;
       let skippedCount = 0;
+      let activeDays = 0;
       for (const d of state.weekPlan) {
+        if (d.skipped) continue;
+        activeDays++;
         for (const rec of [d.main, d.side]) {
           if (!rec) continue;
           for (const ing of rec.ingredients) {
@@ -1872,7 +1925,7 @@
         }
       }
       const skipNote = skippedCount > 0 ? `（冷蔵庫の${skippedCount}品は除外）` : "";
-      showToast(`5日分（延べ${addedCount}品）を追加しました${skipNote} 🛒`);
+      showToast(`${activeDays}日分（延べ${addedCount}品）を追加しました${skipNote} 🛒`);
     });
 
     const copyWeekBtn = document.createElement("button");
@@ -1883,6 +1936,10 @@
     copyWeekBtn.addEventListener("click", async () => {
       const lines = ["📅 今週の献立（てりずキッチン）", ""];
       for (const d of state.weekPlan) {
+        if (d.skipped) {
+          lines.push(`・${d.day}：お休み（外食など）`);
+          continue;
+        }
         const m = d.main ? `${d.mainCooked ? "✓" : ""}主菜「${d.main.title}」` : "";
         const s = d.side ? `${d.sideCooked ? "✓" : ""}副菜「${d.side.title}」` : "";
         lines.push(`・${d.day}：${[m, s].filter(Boolean).join(" ／ ")}`);
@@ -1922,7 +1979,10 @@
     wrap.appendChild(header);
 
     const remainingSlots = state.weekPlan.reduce(
-      (acc, d) => acc + (d.main && !d.mainCooked ? 1 : 0) + (d.side && !d.sideCooked ? 1 : 0),
+      (acc, d) =>
+        d.skipped
+          ? acc
+          : acc + (d.main && !d.mainCooked ? 1 : 0) + (d.side && !d.sideCooked ? 1 : 0),
       0
     );
     if (remainingSlots > 0 && state.fridgeItems.length > 0) {
@@ -1961,8 +2021,33 @@
 
     state.weekPlan.forEach((d, idx) => {
       const card = document.createElement("div");
-      card.className = "week-day-card";
-      card.innerHTML = `<p class="week-day-label">${escapeHtml(d.day)}</p>`;
+      card.className = `week-day-card${d.skipped ? " is-skipped" : ""}`;
+
+      const dayHead = document.createElement("div");
+      dayHead.className = "week-day-head";
+      dayHead.innerHTML = `<p class="week-day-label">${escapeHtml(d.day)}</p>`;
+
+      const skipBtn = document.createElement("button");
+      skipBtn.type = "button";
+      skipBtn.className = "week-skip-btn";
+      skipBtn.textContent = d.skipped ? "↩️ 献立を戻す" : "🍽️ 外食・休み";
+      skipBtn.addEventListener("click", () => {
+        d.skipped = !d.skipped;
+        saveWeekPlan();
+        renderWeekPlan();
+        showToast(d.skipped ? `${d.day}をスキップ（お休み）にしました` : `${d.day}の献立を戻しました`);
+      });
+      dayHead.appendChild(skipBtn);
+      card.appendChild(dayHead);
+
+      if (d.skipped) {
+        const msg = document.createElement("p");
+        msg.className = "week-skipped-msg";
+        msg.textContent = "お休み（材料は買い物リストに入りません）";
+        card.appendChild(msg);
+        wrap.appendChild(card);
+        return;
+      }
 
       const slots = document.createElement("div");
       slots.className = "week-day-slots";
@@ -2234,6 +2319,7 @@
         fridgeItems: state.fridgeItems,
         weekPlan: state.weekPlan,
         cookStats: state.cookStats,
+        recipeNotes: state.recipeNotes,
       },
       null,
       2
@@ -2296,7 +2382,7 @@
       );
       saveWeekPlan();
     }
-    if (parsed.cookStats && typeof parsed.cookStats === "object") {
+    if (parsed.cookStats && typeof parsed.cookStats === "object" && !Array.isArray(parsed.cookStats)) {
       state.cookStats = {
         totalCooked: Math.max(0, Number(parsed.cookStats.totalCooked) || 0),
         totalConsumed: Math.max(0, Number(parsed.cookStats.totalConsumed) || 0),
@@ -2304,6 +2390,16 @@
         weekCooked: Math.max(0, Number(parsed.cookStats.weekCooked) || 0),
       };
       saveCookStats();
+    }
+    if (parsed.recipeNotes && typeof parsed.recipeNotes === "object" && !Array.isArray(parsed.recipeNotes)) {
+      const cleanNotes = {};
+      for (const [k, v] of Object.entries(parsed.recipeNotes)) {
+        if (typeof v === "string" && v.trim()) {
+          cleanNotes[String(k)] = v.trim().slice(0, 300);
+        }
+      }
+      state.recipeNotes = cleanNotes;
+      safeStorage.set(STORAGE_KEYS.RECIPE_NOTES, state.recipeNotes);
     }
 
     renderFridgeView();
@@ -2564,6 +2660,17 @@
       manualExpiryEdited = false;
       renderFridgeView();
       showToast(`「${name}」を冷蔵庫に入れました 🧊`);
+    });
+
+    els.fridgeQuickChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const name = chip.dataset.name?.trim();
+        const amount = chip.dataset.amount?.trim() || "";
+        if (!name) return;
+        addToFridge(name, amount, "", getTodayJst());
+        renderFridgeView();
+        showToast(`「${name}」を冷蔵庫に入れました 🧊`);
+      });
     });
 
     els.clearAllFridgeBtn.addEventListener("click", () => {

@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#e86a33" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=202612210749" />
+  <link rel="stylesheet" href="./style.css?v=202612210759" />
 </head>
 <body>
   <!-- ヘッダー -->
@@ -275,6 +275,18 @@
           <button type="submit" class="btn btn-secondary">追加</button>
         </form>
 
+        <div id="fridge-quick-chips" class="fridge-quick-chips" aria-label="よく使う定番食材ワンタップ登録">
+          <span class="fridge-quick-label">定番を1タップ追加：</span>
+          <button type="button" class="chip fridge-quick-chip" data-name="卵" data-amount="6個">🥚 卵</button>
+          <button type="button" class="chip fridge-quick-chip" data-name="牛乳" data-amount="1本">🥛 牛乳</button>
+          <button type="button" class="chip fridge-quick-chip" data-name="玉ねぎ" data-amount="2個">🧅 玉ねぎ</button>
+          <button type="button" class="chip fridge-quick-chip" data-name="豚バラ" data-amount="200g">🥩 豚バラ</button>
+          <button type="button" class="chip fridge-quick-chip" data-name="鶏もも肉" data-amount="1枚">🍗 鶏もも肉</button>
+          <button type="button" class="chip fridge-quick-chip" data-name="キャベツ" data-amount="1/2個">🥬 キャベツ</button>
+          <button type="button" class="chip fridge-quick-chip" data-name="豆腐" data-amount="1丁">🧈 豆腐</button>
+          <button type="button" class="chip fridge-quick-chip" data-name="にんじん" data-amount="1本">🥕 にんじん</button>
+        </div>
+
         <div id="fridge-list-container" class="shopping-groups"></div>
 
         <details class="backup-panel">
@@ -363,9 +375,15 @@
           <button type="button" id="run-gacha-btn" class="btn btn-primary btn-lg">
             🎲 ガチャを回す！
           </button>
-          <button type="button" id="run-week-gacha-btn" class="btn btn-secondary btn-lg">
-            📅 平日5日分の献立を一括提案
-          </button>
+          <div class="week-gacha-group">
+            <select id="week-days-mode" class="select-input week-days-select" aria-label="献立の日数">
+              <option value="5" selected>平日5日分（月〜金）</option>
+              <option value="7">1週間7日分（月〜日）</option>
+            </select>
+            <button type="button" id="run-week-gacha-btn" class="btn btn-secondary btn-lg">
+              📅 献立を一括提案
+            </button>
+          </div>
         </div>
 
         <div id="gacha-results" class="gacha-results"></div>
@@ -427,6 +445,6 @@
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=202612210749"></script>
+  <script src="./app.js?v=202612210759"></script>
 </body>
 </html>
