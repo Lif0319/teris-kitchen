@@ -10,6 +10,8 @@
     WEEK_PLAN: "teris_kitchen_week_plan_v1",
     COOK_STATS: "teris_kitchen_cook_stats_v1",
     RECIPE_NOTES: "teris_kitchen_recipe_notes_v1",
+    REPEAT_RECIPES: "teris_kitchen_repeat_v1",
+    SHOPPING_LARGE: "teris_kitchen_shopping_large_v1",
   };
 
   // メモリフォールバック付き localStorage ラッパー
@@ -279,6 +281,7 @@
     fridgeFilterMode: false,
     exactFridgeMode: false,
     oneMoreFridgeMode: false,
+    memoOnlyMode: false,
     maxTime: 0,
     sortBy: "newest",
     randomOrderMap: new Map(),
@@ -300,6 +303,13 @@
       : [],
     collapsedAisles: new Set(),
     hideCheckedShopping: false,
+    shoppingLargeMode: Boolean(safeStorage.get(STORAGE_KEYS.SHOPPING_LARGE, false)),
+    repeatRecipes: new Set(
+      (() => {
+        const raw = safeStorage.get(STORAGE_KEYS.REPEAT_RECIPES, []);
+        return Array.isArray(raw) ? raw.map((id) => String(id)) : [];
+      })()
+    ),
     cookStats: safeStorage.get(STORAGE_KEYS.COOK_STATS, null) || {
       totalCooked: 0,
       totalConsumed: 0,
@@ -338,6 +348,7 @@
     timeChips: document.querySelectorAll(".utensil-chips .chip-time"),
     exactFridgeChip: document.getElementById("exact-fridge-chip"),
     oneMoreFridgeChip: document.getElementById("one-more-fridge-chip"),
+    memoOnlyChip: document.getElementById("memo-only-chip"),
     recentSection: document.getElementById("recent-section"),
     recentChips: document.getElementById("recent-chips"),
     sortSelect: document.getElementById("sort-select"),
@@ -358,6 +369,7 @@
     moveToFridgeBtn: document.getElementById("move-to-fridge-btn"),
     clearCheckedBtn: document.getElementById("clear-checked-btn"),
     clearAllShoppingBtn: document.getElementById("clear-all-shopping-btn"),
+    shoppingLargeModeCheck: document.getElementById("shopping-large-mode-check"),
     hideCheckedShoppingCheck: document.getElementById("hide-checked-shopping-check"),
     manualShoppingForm: document.getElementById("manual-shopping-form"),
     manualItemName: document.getElementById("manual-item-name"),
@@ -386,6 +398,8 @@
     gachaResults: document.getElementById("gacha-results"),
 
     backupCopyBtn: document.getElementById("backup-copy-btn"),
+    backupPanel: document.getElementById("backup-panel"),
+    backupStatsSummary: document.getElementById("backup-stats-summary"),
     backupDownloadBtn: document.getElementById("backup-download-btn"),
     backupFileInput: document.getElementById("backup-file-input"),
     backupPasteInput: document.getElementById("backup-paste-input"),
@@ -661,6 +675,9 @@
         const noteNorm = normalizeText(state.recipeNotes[recipe.id] || "");
         if (!recipe._searchIndex.includes(token) && !noteNorm.includes(token)) return false;
       }
+      if (state.memoOnlyMode && !(state.recipeNotes[recipe.id] || "").trim()) {
+        return false;
+      }
       if (state.exactFridgeMode) {
         if (!canMakeNowWithFridge(recipe)) return false;
       } else if (state.oneMoreFridgeMode) {
@@ -707,6 +724,13 @@
       });
     } else if (state.sortBy === "time_asc") {
       sorted.sort((a, b) => (a.time || 999) - (b.time || 999));
+    } else if (state.sortBy === "repeat_first") {
+      sorted.sort((a, b) => {
+        const ra = state.repeatRecipes.has(a.id) ? 1 : 0;
+        const rb = state.repeatRecipes.has(b.id) ? 1 : 0;
+        if (rb !== ra) return rb - ra;
+        return b.date.localeCompare(a.date);
+      });
     } else if (state.sortBy === "fav_newest") {
       const favOrder = [...state.favorites];
       const rankMap = new Map(favOrder.map((id, i) => [id, i]));
@@ -737,7 +761,8 @@
       state.maxTime > 0 ||
       state.fridgeFilterMode ||
       state.exactFridgeMode ||
-      state.oneMoreFridgeMode
+      state.oneMoreFridgeMode ||
+      state.memoOnlyMode
     );
   }
 
@@ -775,6 +800,7 @@
       mediaDiv.appendChild(fallback);
     }
 
+    const isRepeat = state.repeatRecipes.has(recipe.id);
     const overlay = document.createElement("div");
     overlay.className = "card-overlay";
     overlay.innerHTML = `
@@ -782,6 +808,7 @@
       <div class="card-overlay-sub">
         <span>${escapeHtml(recipe.category)}</span>
         ${recipe.time > 0 ? `<span>⏱ ${escapeHtml(recipe.time)}分</span>` : ""}
+        ${isRepeat ? `<span class="card-repeat-tag">⭐リピ</span>` : ""}
       </div>
     `;
     mediaDiv.appendChild(overlay);
@@ -879,6 +906,9 @@
     }
     if (els.oneMoreFridgeChip) {
       els.oneMoreFridgeChip.classList.toggle("is-active", state.oneMoreFridgeMode);
+    }
+    if (els.memoOnlyChip) {
+      els.memoOnlyChip.classList.toggle("is-active", state.memoOnlyMode);
     }
     if (els.favoritesMiniBar) {
       const isFavView = state.activeView === "favorites";
@@ -1022,6 +1052,12 @@
   }
 
   function renderShoppingList() {
+    if (els.shoppingContainer) {
+      els.shoppingContainer.classList.toggle("is-large-mode", state.shoppingLargeMode);
+    }
+    if (els.shoppingLargeModeCheck) {
+      els.shoppingLargeModeCheck.checked = state.shoppingLargeMode;
+    }
     const checkedCount = state.shoppingList.filter((i) => i.checked).length;
     if (els.clearCheckedBtn) {
       els.clearCheckedBtn.textContent =
@@ -1207,6 +1243,7 @@
   function renderModalContent(recipe) {
     const factor = state.currentServings / 2;
     const isFav = state.favorites.has(recipe.id);
+    const isRepeat = state.repeatRecipes.has(recipe.id);
     const ytId = extractYouTubeVideoId(recipe.video_url);
 
     els.modalFavBtn.textContent = isFav ? "❤️" : "🤍";
@@ -1216,6 +1253,7 @@
       recipe.source_url
         ? `<a href="${escapeHtml(recipe.source_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 元レシピを見る</a>`
         : "",
+      `<button type="button" id="modal-repeat-btn" class="btn btn-outline btn-sm${isRepeat ? " btn-repeat-active" : ""}" aria-pressed="${String(isRepeat)}">${isRepeat ? "⭐ リピ確定済" : "☆ リピ確定"}</button>`,
       ytId
         ? `<button type="button" id="toggle-video-player-btn" class="btn btn-secondary btn-sm">▶️ アプリ内で動画を見る</button>`
         : "",
@@ -1356,7 +1394,25 @@
       </div>
     `;
 
-    // アプリ内YouTube埋め込みプレイヤー切替
+    // アプリ内YouTube埋め込みプレイヤー切替・リピ確定・自分メモ保存
+    document.getElementById("modal-repeat-btn")?.addEventListener("click", (e) => {
+      if (state.repeatRecipes.has(recipe.id)) {
+        state.repeatRecipes.delete(recipe.id);
+        showToast("リピ確定を外しました");
+      } else {
+        state.repeatRecipes.add(recipe.id);
+        showToast("リピ確定に登録しました ⭐");
+      }
+      safeStorage.set(STORAGE_KEYS.REPEAT_RECIPES, Array.from(state.repeatRecipes));
+      const nowRep = state.repeatRecipes.has(recipe.id);
+      e.currentTarget.textContent = nowRep ? "⭐ リピ確定済" : "☆ リピ確定";
+      e.currentTarget.classList.toggle("btn-repeat-active", nowRep);
+      e.currentTarget.setAttribute("aria-pressed", String(nowRep));
+      if (state.activeView === "recipes" || state.activeView === "favorites") {
+        renderRecipesView();
+      }
+    });
+
     document.getElementById("save-recipe-note-btn")?.addEventListener("click", () => {
       const input = document.getElementById("modal-recipe-note-input");
       if (!input) return;
@@ -2207,8 +2263,16 @@
     return `<span class="expiry-badge">${escapeHtml(expiry.slice(5).replace("-", "/"))}まで</span>`;
   }
 
+  function renderBackupSummary() {
+    if (!els.backupStatsSummary) return;
+    const noteCount = Object.keys(state.recipeNotes).length;
+    els.backupStatsSummary.textContent =
+      `現在の保存データ：お気に入り ${state.favorites.size}件 / リピ確定 ${state.repeatRecipes.size}件 / 自分メモ ${noteCount}件 / 冷蔵庫 ${state.fridgeItems.length}品 / 買い物 ${state.shoppingList.length}件 / 献立 ${state.weekPlan.length}日分`;
+  }
+
   function renderFridgeView() {
     renderCookStats();
+    renderBackupSummary();
     if (state.fridgeItems.length === 0) {
       els.fridgeContainer.innerHTML = `
         <div class="state-container">
@@ -2320,6 +2384,7 @@
         weekPlan: state.weekPlan,
         cookStats: state.cookStats,
         recipeNotes: state.recipeNotes,
+        repeatRecipes: Array.from(state.repeatRecipes),
       },
       null,
       2
@@ -2401,6 +2466,10 @@
       state.recipeNotes = cleanNotes;
       safeStorage.set(STORAGE_KEYS.RECIPE_NOTES, state.recipeNotes);
     }
+    if (Array.isArray(parsed.repeatRecipes)) {
+      state.repeatRecipes = new Set(parsed.repeatRecipes.map((id) => String(id)));
+      safeStorage.set(STORAGE_KEYS.REPEAT_RECIPES, Array.from(state.repeatRecipes));
+    }
 
     renderFridgeView();
     if (state.activeView === "shopping") renderShoppingList();
@@ -2445,6 +2514,7 @@
     state.fridgeFilterMode = false;
     state.exactFridgeMode = false;
     state.oneMoreFridgeMode = false;
+    state.memoOnlyMode = false;
     state.visibleCount = PAGE_SIZE;
 
     els.searchInput.value = "";
@@ -2513,6 +2583,9 @@
         return;
       }
       state.exactFridgeMode = !state.exactFridgeMode;
+      if (state.memoOnlyMode && !(state.recipeNotes[recipe.id] || "").trim()) {
+        return false;
+      }
       if (state.exactFridgeMode) {
         state.oneMoreFridgeMode = false;
         state.fridgeFilterMode = false;
@@ -2531,6 +2604,12 @@
         state.exactFridgeMode = false;
         state.fridgeFilterMode = false;
       }
+      state.visibleCount = PAGE_SIZE;
+      renderRecipesView();
+    });
+
+    els.memoOnlyChip?.addEventListener("click", () => {
+      state.memoOnlyMode = !state.memoOnlyMode;
       state.visibleCount = PAGE_SIZE;
       renderRecipesView();
     });
@@ -2606,6 +2685,11 @@
     });
     els.hideCheckedShoppingCheck?.addEventListener("change", (e) => {
       state.hideCheckedShopping = Boolean(e.target.checked);
+      renderShoppingList();
+    });
+    els.shoppingLargeModeCheck?.addEventListener("change", (e) => {
+      state.shoppingLargeMode = Boolean(e.target.checked);
+      safeStorage.set(STORAGE_KEYS.SHOPPING_LARGE, state.shoppingLargeMode);
       renderShoppingList();
     });
     els.clearAllShoppingBtn.addEventListener("click", () => {
@@ -2741,6 +2825,10 @@
       } finally {
         e.target.value = "";
       }
+    });
+
+    els.backupPanel?.addEventListener("toggle", () => {
+      if (els.backupPanel.open) renderBackupSummary();
     });
 
     els.backupPasteBtn?.addEventListener("click", () => {

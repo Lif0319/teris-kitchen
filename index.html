@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#e86a33" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=202612210759" />
+  <link rel="stylesheet" href="./style.css?v=202612210819" />
 </head>
 <body>
   <!-- ヘッダー -->
@@ -86,12 +86,14 @@
             <button type="button" id="one-more-fridge-chip" class="chip chip-one-more">🛒 あと1品で作れる</button>
             <button type="button" class="chip chip-time" data-max-time="10">⏱ 10分以内</button>
             <button type="button" class="chip chip-time" data-max-time="15">⏱ 15分以内</button>
+            <button type="button" id="memo-only-chip" class="chip chip-memo">📝 メモあり</button>
           </div>
           <div class="sort-wrap">
             <label for="sort-select" class="sr-only">並び替え</label>
             <select id="sort-select" class="sort-select" aria-label="並び替え">
               <option value="newest">新着順</option>
               <option value="fav_newest">お気に入り追加順</option>
+              <option value="repeat_first">⭐ リピ確定優先</option>
               <option value="time_asc">調理時間が短い順</option>
               <option value="fav_first">お気に入り優先</option>
               <option value="random">ランダム</option>
@@ -111,6 +113,7 @@
         <div class="fav-mini-group" role="group" aria-label="お気に入りの並び替え">
           <span class="fav-mini-label">並び替え：</span>
           <button type="button" class="chip chip-fav-sort" data-fav-sort="fav_newest">新しい順</button>
+          <button type="button" class="chip chip-fav-sort" data-fav-sort="repeat_first">⭐ リピ優先</button>
           <button type="button" class="chip chip-fav-sort" data-fav-sort="time_asc">時短順</button>
           <button type="button" class="chip chip-fav-sort" data-fav-sort="newest">レシピ新着順</button>
         </div>
@@ -204,6 +207,10 @@
 
         <div class="shopping-filter-bar">
           <label class="week-exclude-fridge">
+            <input type="checkbox" id="shopping-large-mode-check" />
+            <span>🔍 大きな文字（買い出しモード）</span>
+          </label>
+          <label class="week-exclude-fridge">
             <input type="checkbox" id="hide-checked-shopping-check" />
             <span>購入済みを隠す（未購入を上へ）</span>
           </label>
@@ -289,9 +296,10 @@
 
         <div id="fridge-list-container" class="shopping-groups"></div>
 
-        <details class="backup-panel">
+        <details class="backup-panel" id="backup-panel">
           <summary class="backup-summary">⚙️ お気に入り・買い物・冷蔵庫のバックアップ／復元</summary>
           <p class="backup-desc">機種変更やブラウザ履歴クリアに備えて、現在のデータをJSONで保存・復元できます。</p>
+          <p id="backup-stats-summary" class="backup-stats-summary"></p>
           <div class="backup-actions">
             <button type="button" id="backup-copy-btn" class="btn btn-outline btn-sm">📋 データをコピー</button>
             <button type="button" id="backup-download-btn" class="btn btn-outline btn-sm">💾 ファイル保存</button>
@@ -445,6 +453,6 @@
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=202612210759"></script>
+  <script src="./app.js?v=202612210819"></script>
 </body>
 </html>

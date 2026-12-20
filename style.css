@@ -1980,6 +1980,63 @@ body.modal-open {
   color: var(--text-muted);
 }
 
+/* 第22章: 買い物大きな文字モード・リピ確定・バックアップサマリ */
+.shopping-filter-bar {
+  gap: 8px 14px;
+}
+
+.shopping-groups.is-large-mode .shopping-group-toggle {
+  font-size: 16px;
+  padding: 11px 14px;
+}
+
+.shopping-groups.is-large-mode .shopping-item {
+  padding: 12px 10px;
+  gap: 14px;
+}
+
+.shopping-groups.is-large-mode .shopping-check {
+  width: 24px;
+  height: 24px;
+  transform: scale(1.15);
+  flex-shrink: 0;
+}
+
+.shopping-groups.is-large-mode .shopping-item-name {
+  font-size: 1.08rem;
+}
+
+.shopping-groups.is-large-mode .shopping-item-amount {
+  font-size: 0.96rem;
+}
+
+.shopping-groups.is-large-mode .shopping-del-btn {
+  padding: 6px 10px;
+  font-size: 1rem;
+}
+
+.card-repeat-tag {
+  color: #fde047;
+  font-weight: 800;
+}
+
+.btn-repeat-active {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #eab308;
+}
+
+.backup-stats-summary {
+  margin: 0 0 10px;
+  padding: 7px 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
 /* タブレット・PC対応 */
 @media (min-width: 640px) {
   .recipe-grid,
