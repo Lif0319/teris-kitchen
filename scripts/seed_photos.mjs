@@ -1,6 +1,6 @@
 /**
- * 写真付きレシピ一括投入スクリプト（YouTube多ジャンル + TheMealDB + 楽天レシピ）
- * 楽天が503で落ちている時でも、YouTubeとTheMealDBだけで一気に写真付きレシピを増やせます
+ * 写真付きレシピ一括投入スクリプト（YouTube 14ジャンル×最大3本 ＋ TheMealDB ＋ 楽天）
+ * 類似タイトル重複チェック付きで、1回の実行で30〜40件前後の人気家庭料理を追加可能
  */
 
 import fs from "node:fs/promises";
@@ -20,15 +20,50 @@ const RECIPES_PATH = path.resolve("./recipes.json");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const YT_QUERIES = [
-  "簡単 主菜 豚肉 鶏肉 レシピ",
-  "簡単 副菜 野菜 おかず レシピ",
-  "簡単 味噌汁 スープ 汁物 レシピ",
-  "簡単 丼 麺 パスタ ご飯 レシピ",
-  "フライパンだけ 時短 レシピ",
-  "レンジだけ 簡単 おかず レシピ",
-  "和食 家庭料理 定番 レシピ",
-  "簡単 スイーツ お菓子 レシピ",
+  "クラシル 豚肉 簡単 レシピ",
+  "クラシル 鶏肉 簡単 レシピ",
+  "DELISH KITCHEN 簡単 副菜 レシピ",
+  "リュウジ 簡単 おかず レシピ",
+  "コウケンテツ 定番 家庭料理 レシピ",
+  "簡単 魚 鮭 サバ レシピ 作り方",
+  "簡単 豆腐 厚揚げ おかず レシピ",
+  "簡単 卵 料理 節約 レシピ",
+  "簡単 キャベツ もやし 副菜 レシピ",
+  "簡単 パスタ うどん 麺 レシピ",
+  "簡単 丼 チャーハン ご飯 レシピ",
+  "簡単 スープ 汁物 レシピ",
+  "フライパンだけ 時短 10分 レシピ",
+  "簡単 スイーツ お菓子 作り方",
 ];
+
+function normalizeTitleCore(title) {
+  return String(title || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+    .replace(/(基本の|簡単|絶品|究極|至高|シン・|やみつき|とろとろ|おうちで|本格|時短|の作り方|レシピ)/g, "")
+    .replace(/[\s\u3000・!！?？【】「」()（）]/g, "")
+    .replace(/^お(?=[あ-ん一-龯])/, "");
+}
+
+function isSimilarTitle(titleA, titleB) {
+  const a = normalizeTitleCore(titleA);
+  const b = normalizeTitleCore(titleB);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if (a.length >= 3 && b.length >= 3 && (a.includes(b) || b.includes(a))) return true;
+  const bigrams = (s) => {
+    const set = new Set();
+    for (let i = 0; i < s.length - 1; i++) set.add(s.slice(i, i + 2));
+    return set;
+  };
+  const ba = bigrams(a);
+  const bb = bigrams(b);
+  if (ba.size === 0 || bb.size === 0) return false;
+  let inter = 0;
+  for (const g of ba) if (bb.has(g)) inter++;
+  return inter / (ba.size + bb.size - inter) >= 0.7;
+}
 
 function getTodayJst() {
   const now = new Date();
@@ -62,17 +97,27 @@ async function main() {
 
   const seenIds = new Set(base.map((r) => r.id));
   const seenUrls = new Set(base.map((r) => r.source_url).filter(Boolean));
+  const seenTitles = base.map((r) => r.title).filter(Boolean);
   const rawPool = [];
 
-  // 1. YouTube 多ジャンル取得
+  // 1. YouTube 多ジャンル一括取得（各ジャンル人気上位3本まで）
   for (const q of YT_QUERIES) {
-    const res = await fetchYouTubeRecipes({ query: q, limit: 3 });
-    if (res.status === "SUCCESS") rawPool.push(...res.items);
-    await sleep(300);
+    const res = await fetchYouTubeRecipes({
+      query: q,
+      perQueryLimit: 3,
+      excludeIds: seenIds,
+    });
+    if (res.status === "SUCCESS") {
+      for (const item of res.items) {
+        seenIds.add(item.raw_id);
+        rawPool.push(item);
+      }
+    }
+    await sleep(250);
   }
 
   // 2. TheMealDB（キー不要・写真付き）
-  const mealRes = await fetchTheMealDBRecipes({ count: 2 });
+  const mealRes = await fetchTheMealDBRecipes({ count: 3 });
   if (mealRes.status === "SUCCESS") rawPool.push(...mealRes.items);
 
   // 3. 楽天レシピ（キーがある場合のみ）
@@ -80,19 +125,24 @@ async function main() {
   if (rakutenRes.status === "SUCCESS") rawPool.push(...rakutenRes.items);
 
   const added = [];
+  let similarSkipped = 0;
   for (const raw of rawPool) {
-    if (seenIds.has(raw.raw_id) || (raw.source_url && seenUrls.has(raw.source_url))) continue;
+    if (raw.source_url && seenUrls.has(raw.source_url)) continue;
     try {
       const normalized = await normalizeExternalRecipeWithGemini(raw, { date: today });
       if (!normalized.image_url) continue;
-      seenIds.add(normalized.id);
+      if (seenTitles.some((t) => isSimilarTitle(t, normalized.title))) {
+        similarSkipped++;
+        continue;
+      }
       if (normalized.source_url) seenUrls.add(normalized.source_url);
+      seenTitles.push(normalized.title);
       added.push(normalized);
       console.log(`+ [${normalized.source}] ${normalized.title}`);
     } catch (err) {
       console.warn(`整形スキップ (${raw.raw_id}): ${err.message}`);
     }
-    await sleep(500);
+    await sleep(350);
   }
 
   const merged = [...added, ...base]
@@ -100,13 +150,19 @@ async function main() {
     .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 
   await fs.writeFile(RECIPES_PATH, JSON.stringify(merged, null, 2) + "\n", "utf-8");
-  console.log(`一括投入完了: 今回追加 ${added.length}件 / 合計 ${merged.length}件`);
+  console.log(`一括投入完了: 今回追加 ${added.length}件 / 類似スキップ ${similarSkipped}件 / 合計 ${merged.length}件`);
 
   if (isSheetsConfigured()) {
     try {
       if (added.length > 0) await appendLedgerRecipes(added, sheetsToken);
       await appendExecutionLogs(
-        [{ date: today, source: "写真レシピ一括投入", status: "SUCCESS", added_count: added.length, message: `YouTube+TheMealDB等から${added.length}件追加` }],
+        [{
+          date: today,
+          source: "写真レシピ一括投入",
+          status: "SUCCESS",
+          added_count: added.length,
+          message: `${YT_QUERIES.length}ジャンル巡回 / 追加:${added.length}件 / 類似重複スキップ:${similarSkipped}件`,
+        }],
         sheetsToken
       );
     } catch (err) {

@@ -46,13 +46,14 @@ function classifySkipReason(snippet) {
   return null;
 }
 
-async function searchTopVideoForQuery({
+async function searchTopVideosForQuery({
   apiKey,
   query,
   channelId,
   excludeIds,
   publishedAfter,
   skipStats,
+  take = 1,
 }) {
   const searchUrl = new URL(YT_SEARCH_URL);
   searchUrl.searchParams.set("key", apiKey);
@@ -116,30 +117,31 @@ async function searchTopVideoForQuery({
     })
     .sort((a, b) => Number(b.statistics?.viewCount || 0) - Number(a.statistics?.viewCount || 0));
 
-  const top = candidates[0];
-  if (!top) return null;
+  const results = [];
+  for (const top of candidates.slice(0, take)) {
+    const sn = top.snippet || {};
+    const thumb =
+      sn.thumbnails?.high?.url ||
+      sn.thumbnails?.medium?.url ||
+      sn.thumbnails?.default?.url ||
+      "";
 
-  const sn = top.snippet || {};
-  const thumb =
-    sn.thumbnails?.high?.url ||
-    sn.thumbnails?.medium?.url ||
-    sn.thumbnails?.default?.url ||
-    "";
-
-  return {
-    raw_id: `yt_${top.id}`,
-    source: "YouTube",
-    channel: String(sn.channelTitle ?? "").trim(),
-    viewCount: Number(top.statistics?.viewCount || 0),
-    title: String(sn.title ?? "").trim(),
-    desc: String(sn.description ?? "").slice(0, 800),
-    time_hint: "",
-    image_url: thumb,
-    video_url: `https://www.youtube.com/watch?v=${top.id}`,
-    source_url: `https://www.youtube.com/watch?v=${top.id}`,
-    ingredients_raw: [],
-    steps_raw: [],
-  };
+    results.push({
+      raw_id: `yt_${top.id}`,
+      source: "YouTube",
+      channel: String(sn.channelTitle ?? "").trim(),
+      viewCount: Number(top.statistics?.viewCount || 0),
+      title: String(sn.title ?? "").trim(),
+      desc: String(sn.description ?? "").slice(0, 800),
+      time_hint: "",
+      image_url: thumb,
+      video_url: `https://www.youtube.com/watch?v=${top.id}`,
+      source_url: `https://www.youtube.com/watch?v=${top.id}`,
+      ingredients_raw: [],
+      steps_raw: [],
+    });
+  }
+  return results;
 }
 
 export async function fetchYouTubeRecipes({
@@ -147,6 +149,7 @@ export async function fetchYouTubeRecipes({
   query = process.env.YOUTUBE_QUERY || "",
   channelId = process.env.YOUTUBE_CHANNEL_ID || "",
   limit = 4,
+  perQueryLimit = 1,
   excludeIds = new Set(),
 } = {}) {
   if (!apiKey) {
@@ -164,26 +167,28 @@ export async function fetchYouTubeRecipes({
     const skipStats = { nonJapanese: 0, excludedKeyword: 0, alreadyInLedger: 0 };
 
     for (const q of queries) {
-      let item = await searchTopVideoForQuery({
+      let picked = await searchTopVideosForQuery({
         apiKey,
         query: q,
         channelId,
         excludeIds: localSeen,
         publishedAfter,
         skipStats,
+        take: perQueryLimit,
       });
       // 期間絞り込みで0件だった場合は全期間へフォールバック
-      if (!item && publishedAfter) {
-        item = await searchTopVideoForQuery({
+      if (picked.length === 0 && publishedAfter) {
+        picked = await searchTopVideosForQuery({
           apiKey,
           query: q,
           channelId,
           excludeIds: localSeen,
           publishedAfter: "",
           skipStats,
+          take: perQueryLimit,
         });
       }
-      if (item) {
+      for (const item of picked) {
         localSeen.add(item.raw_id);
         items.push(item);
       }
