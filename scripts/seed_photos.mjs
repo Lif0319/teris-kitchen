@@ -34,6 +34,32 @@ const YT_QUERIES = [
   "簡単 スープ 汁物 レシピ",
   "フライパンだけ 時短 10分 レシピ",
   "簡単 スイーツ お菓子 作り方",
+  "簡単 牛肉 おかず レシピ 作り方",
+  "簡単 ひき肉 節約 おかず レシピ",
+  "簡単 大根 白菜 煮物 レシピ",
+  "簡単 じゃがいも 玉ねぎ おかず レシピ",
+  "簡単 なす ピーマン 炒め物 レシピ",
+  "簡単 きのこ しめじ えのき レシピ",
+  "簡単 ぶり たら 魚 煮付け レシピ",
+  "簡単 エビ イカ 魚介 レシピ",
+  "簡単 カレー シチュー 定番 レシピ",
+  "簡単 グラタン ドリア レシピ",
+  "簡単 餃子 シュウマイ 中華 レシピ",
+  "簡単 唐揚げ とんかつ 揚げ物 レシピ",
+  "簡単 焼きそば 焼きうどん レシピ",
+  "簡単 ラーメン そうめん アレンジ レシピ",
+  "簡単 オムライス オムレツ レシピ",
+  "簡単 おにぎり 混ぜご飯 レシピ",
+  "簡単 サラダ ポテトサラダ レシピ",
+  "簡単 きんぴら ひじき 和食 副菜",
+  "簡単 ほうれん草 小松菜 おひたし 和え物",
+  "簡単 中華スープ 卵スープ レシピ",
+  "簡単 ポタージュ ミネストローネ スープ",
+  "レンジだけ 5分 時短 おかず レシピ",
+  "火を使わない 簡単 おつまみ 副菜",
+  "お弁当 簡単 作り置き おかず レシピ",
+  "簡単 プリン ゼリー チーズケーキ",
+  "簡単 ホットケーキ クッキー スイーツ",
 ];
 
 function normalizeTitleCore(title) {
@@ -100,11 +126,11 @@ async function main() {
   const seenTitles = base.map((r) => r.title).filter(Boolean);
   const rawPool = [];
 
-  // 1. YouTube 多ジャンル一括取得（各ジャンル人気上位3本まで）
+  // 1. YouTube 多ジャンル一括取得（各ジャンル人気上位5本まで）
   for (const q of YT_QUERIES) {
     const res = await fetchYouTubeRecipes({
       query: q,
-      perQueryLimit: 3,
+      perQueryLimit: 5,
       excludeIds: seenIds,
     });
     if (res.status === "SUCCESS") {
@@ -117,7 +143,7 @@ async function main() {
   }
 
   // 2. TheMealDB（キー不要・写真付き）
-  const mealRes = await fetchTheMealDBRecipes({ count: 3 });
+  const mealRes = await fetchTheMealDBRecipes({ count: 8 });
   if (mealRes.status === "SUCCESS") rawPool.push(...mealRes.items);
 
   // 3. 楽天レシピ（キーがある場合のみ）
