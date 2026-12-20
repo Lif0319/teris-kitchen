@@ -1851,6 +1851,34 @@ body.modal-open {
   border-color: #d1d5db;
 }
 
+/* 第20章: 買い物表示切替・節約カウンター */
+.shopping-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.fridge-cook-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: #eef8f0;
+  border: 1px solid #b9e0c3;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f7a38;
+}
+
+.fridge-cook-stats[hidden] {
+  display: none;
+}
+
 /* タブレット・PC対応 */
 @media (min-width: 640px) {
   .recipe-grid,
