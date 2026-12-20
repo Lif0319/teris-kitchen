@@ -7,6 +7,7 @@
     SHOPPING: "teris_kitchen_shopping_v1",
     FRIDGE: "teris_kitchen_fridge_v1",
     RECENT: "teris_kitchen_recent_v1",
+    WEEK_PLAN: "teris_kitchen_week_plan_v1",
   };
 
   // メモリフォールバック付き localStorage ラッパー
@@ -292,7 +293,9 @@
       : [],
     currentModalRecipeId: null,
     currentServings: 2,
-    weekPlan: [],
+    weekPlan: Array.isArray(safeStorage.get(STORAGE_KEYS.WEEK_PLAN, []))
+      ? safeStorage.get(STORAGE_KEYS.WEEK_PLAN, [])
+      : [],
     wakeLockEnabled: false,
     wakeLockSentinel: null,
     lastFocusedElement: null,
@@ -415,6 +418,10 @@
   function saveFridgeItems() {
     safeStorage.set(STORAGE_KEYS.FRIDGE, state.fridgeItems);
     updateBadges();
+  }
+
+  function saveWeekPlan() {
+    safeStorage.set(STORAGE_KEYS.WEEK_PLAN, state.weekPlan);
   }
 
   function saveShoppingList() {
@@ -1088,10 +1095,34 @@
     }
   }
 
+  // YouTube動画ID抽出（埋め込みプレイヤー用）
+  function extractYouTubeVideoId(url) {
+    if (!isSafeHttpsUrl(url)) return "";
+    try {
+      const u = new URL(url.trim());
+      if (u.hostname.includes("youtu.be")) {
+        const id = u.pathname.replace(/^\//, "").split("/")[0];
+        return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+      }
+      if (u.hostname.includes("youtube.com")) {
+        const v = u.searchParams.get("v");
+        if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+        const parts = u.pathname.split("/").filter(Boolean);
+        if ((parts[0] === "shorts" || parts[0] === "embed") && /^[A-Za-z0-9_-]{11}$/.test(parts[1] || "")) {
+          return parts[1];
+        }
+      }
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
   // レシピ詳細モーダル
   function renderModalContent(recipe) {
     const factor = state.currentServings / 2;
     const isFav = state.favorites.has(recipe.id);
+    const ytId = extractYouTubeVideoId(recipe.video_url);
 
     els.modalFavBtn.textContent = isFav ? "❤️" : "🤍";
     els.modalFavBtn.setAttribute("aria-pressed", String(isFav));
@@ -1100,8 +1131,11 @@
       recipe.source_url
         ? `<a href="${escapeHtml(recipe.source_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 元レシピを見る</a>`
         : "",
+      ytId
+        ? `<button type="button" id="toggle-video-player-btn" class="btn btn-secondary btn-sm">▶️ アプリ内で動画を見る</button>`
+        : "",
       recipe.video_url
-        ? `<a href="${escapeHtml(recipe.video_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">▶️ 動画を見る</a>`
+        ? `<a href="${escapeHtml(recipe.video_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">↗️ YouTubeで開く</a>`
         : "",
     ]
       .filter(Boolean)
@@ -1128,7 +1162,7 @@
           ${recipe.desc ? `<div class="modal-desc-box">${escapeHtml(recipe.desc)}</div>` : ""}
         </div>
 
-        ${linksHtml ? `<div class="modal-links">${linksHtml}</div>` : ""}
+        ${linksHtml ? `<div class="modal-links">${linksHtml}</div><div id="modal-video-container"></div>` : ""}
 
         <div class="section-block">
         <div class="section-head">
@@ -1215,6 +1249,35 @@
         </div>
       </div>
     `;
+
+    // アプリ内YouTube埋め込みプレイヤー切替
+    document.getElementById("toggle-video-player-btn")?.addEventListener("click", (e) => {
+      const container = document.getElementById("modal-video-container");
+      if (!container || !ytId) return;
+      const existing = document.getElementById("modal-video-iframe");
+      if (existing) {
+        existing.src = "";
+        container.innerHTML = "";
+        e.currentTarget.textContent = "▶️ アプリ内で動画を見る";
+        return;
+      }
+      container.innerHTML = `
+        <div class="modal-video-wrap">
+          <iframe
+            id="modal-video-iframe"
+            src="https://www.youtube-nocookie.com/embed/${escapeHtml(ytId)}?rel=0"
+            title="${escapeHtml(recipe.title)}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+          <div class="modal-video-fallback">
+            再生できない場合は <a href="${escapeHtml(recipe.video_url)}" target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a>
+          </div>
+        </div>
+      `;
+      e.currentTarget.textContent = "⏹ 動画を閉じる";
+    });
 
     // モーダル画像エラー時の絵文字フォールバック
     const modalImg = document.getElementById("modal-recipe-img");
@@ -1371,6 +1434,12 @@
 
   function closeRecipeModal() {
     if (els.modal.hidden) return;
+    // 再生中の埋め込み動画・音声を確実に停止
+    const iframe = document.getElementById("modal-video-iframe");
+    if (iframe) iframe.src = "";
+    const videoContainer = document.getElementById("modal-video-container");
+    if (videoContainer) videoContainer.innerHTML = "";
+
     els.modal.hidden = true;
     document.body.classList.remove("modal-open");
     state.currentModalRecipeId = null;
@@ -1521,6 +1590,7 @@
       main: pickUnique(mainPool),
       side: pickUnique(sidePool),
     }));
+    saveWeekPlan();
     renderWeekPlan();
   }
 
@@ -1538,6 +1608,7 @@
     const next = pickFrom[Math.floor(Math.random() * pickFrom.length)];
     if (next) {
       entry[role] = next;
+      saveWeekPlan();
       renderWeekPlan();
       showToast(`${entry.day}の${role === "main" ? "主菜" : "副菜"}を入れ替えました 🔄`);
     }
@@ -1552,7 +1623,14 @@
 
     const header = document.createElement("div");
     header.className = "week-plan-header";
-    header.innerHTML = `<h3 class="week-plan-title">📅 平日5日分の献立（計10品）</h3>`;
+    header.innerHTML = `<h3 class="week-plan-title">📅 平日5日分の献立（保存済み）</h3>`;
+
+    const actions = document.createElement("div");
+    actions.className = "week-plan-actions";
+
+    const excludeLabel = document.createElement("label");
+    excludeLabel.className = "week-exclude-fridge";
+    excludeLabel.innerHTML = `<input type="checkbox" id="week-exclude-fridge-check" checked /> <span>冷蔵庫にある食材を除く</span>`;
 
     const addAllBtn = document.createElement("button");
     addAllBtn.type = "button";
@@ -1560,19 +1638,48 @@
     addAllBtn.className = "btn btn-primary btn-sm";
     addAllBtn.textContent = "🛒 5日分の材料を買い物リストへ";
     addAllBtn.addEventListener("click", () => {
-      let count = 0;
+      const excludeFridge = Boolean(document.getElementById("week-exclude-fridge-check")?.checked);
+      let addedCount = 0;
+      let skippedCount = 0;
       for (const d of state.weekPlan) {
         for (const rec of [d.main, d.side]) {
           if (!rec) continue;
           for (const ing of rec.ingredients) {
+            if (excludeFridge && state.fridgeItems.length > 0 && categorizeIngredient(ing.name) !== "調味料") {
+              const ingNorm = normalizeText(ing.name);
+              const inFridge = state.fridgeItems.some(
+                (f) => ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm)
+              );
+              if (inFridge) {
+                skippedCount++;
+                continue;
+              }
+            }
             addToShoppingList(ing.name, ing.amount, rec.title);
-            count++;
+            addedCount++;
           }
         }
       }
-      showToast(`5日分（延べ${count}品）の材料を買い物リストにまとめました 🛒`);
+      const skipNote = skippedCount > 0 ? `（冷蔵庫の${skippedCount}品は除外）` : "";
+      showToast(`5日分（延べ${addedCount}品）を追加しました${skipNote} 🛒`);
     });
-    header.appendChild(addAllBtn);
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.id = "week-clear-btn";
+    clearBtn.className = "btn btn-outline btn-sm";
+    clearBtn.textContent = "クリア";
+    clearBtn.addEventListener("click", () => {
+      state.weekPlan = [];
+      saveWeekPlan();
+      renderWeekPlan();
+      showToast("保存していた献立をクリアしました");
+    });
+
+    actions.appendChild(excludeLabel);
+    actions.appendChild(addAllBtn);
+    actions.appendChild(clearBtn);
+    header.appendChild(actions);
     wrap.appendChild(header);
 
     state.weekPlan.forEach((d, idx) => {
@@ -1833,6 +1940,7 @@
         favorites: Array.from(state.favorites),
         shoppingList: state.shoppingList,
         fridgeItems: state.fridgeItems,
+        weekPlan: state.weekPlan,
       },
       null,
       2
@@ -1889,9 +1997,16 @@
         });
       saveFridgeItems();
     }
+    if (Array.isArray(parsed.weekPlan)) {
+      state.weekPlan = parsed.weekPlan.filter(
+        (d) => d && typeof d.day === "string" && (d.main || d.side)
+      );
+      saveWeekPlan();
+    }
 
     renderFridgeView();
     if (state.activeView === "shopping") renderShoppingList();
+    if (state.activeView === "gacha") renderWeekPlan();
     if (state.activeView === "recipes" || state.activeView === "favorites") renderRecipesView();
     showToast("データを復元しました ✨");
   }
@@ -1917,6 +2032,10 @@
       renderShoppingList();
     } else if (viewName === "fridge") {
       renderFridgeView();
+    } else if (viewName === "gacha") {
+      if (state.weekPlan.length > 0 && els.gachaResults.children.length === 0) {
+        renderWeekPlan();
+      }
     }
   }
 

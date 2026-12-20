@@ -1150,6 +1150,58 @@ body.modal-open {
   background: var(--primary-soft);
 }
 
+.week-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.week-exclude-fridge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.week-exclude-fridge input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.modal-video-wrap {
+  margin-top: 10px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+.modal-video-wrap iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.modal-video-fallback {
+  padding: 6px 10px;
+  background: var(--surface-soft);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.modal-video-fallback a {
+  color: var(--primary-hover);
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .backup-paste-wrap {
   margin-top: 10px;
   display: flex;
