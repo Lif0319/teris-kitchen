@@ -2083,6 +2083,34 @@ body.modal-open {
   }
 }
 
+/* 第24章: 詳細絞り込み折りたたみ・タップ余白微調整 */
+.detail-filters-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.detail-filters-panel[hidden] {
+  display: none;
+}
+
+.chip-detail-toggle.has-active {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+  background: var(--primary-soft, #fff3ea);
+  font-weight: 700;
+}
+
+.week-cook-btn,
+.week-reroll-btn,
+.week-skip-btn {
+  min-height: 28px;
+  padding: 5px 10px;
+}
+
 /* タブレット・PC対応 */
 @media (min-width: 640px) {
   .recipe-grid,

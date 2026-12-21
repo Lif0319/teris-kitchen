@@ -351,8 +351,10 @@
     searchInput: document.getElementById("search-input"),
     clearFiltersBtn: document.getElementById("clear-filters-btn"),
     categoryChips: document.querySelectorAll(".category-scroll .chip"),
-    utensilChips: document.querySelectorAll(".utensil-chips .chip-utensil"),
-    timeChips: document.querySelectorAll(".utensil-chips .chip-time"),
+    utensilChips: document.querySelectorAll(".search-panel .chip-utensil"),
+    timeChips: document.querySelectorAll(".search-panel .chip-time"),
+    toggleDetailFiltersBtn: document.getElementById("toggle-detail-filters-btn"),
+    detailFiltersPanel: document.getElementById("detail-filters-panel"),
     exactFridgeChip: document.getElementById("exact-fridge-chip"),
     oneMoreFridgeChip: document.getElementById("one-more-fridge-chip"),
     memoOnlyChip: document.getElementById("memo-only-chip"),
@@ -928,6 +930,21 @@
     }
     if (els.repeatOnlyChip) {
       els.repeatOnlyChip.classList.toggle("is-active", state.repeatOnlyMode);
+    }
+    if (els.toggleDetailFiltersBtn) {
+      const detailCount =
+        state.selectedTags.size +
+        (state.maxTime === 10 ? 1 : 0) +
+        (state.memoOnlyMode ? 1 : 0) +
+        (state.repeatOnlyMode ? 1 : 0);
+      const isOpen = Boolean(els.detailFiltersPanel && !els.detailFiltersPanel.hidden);
+      els.toggleDetailFiltersBtn.textContent =
+        detailCount > 0
+          ? `⚙️ 詳細絞り込み (${detailCount})`
+          : isOpen
+          ? "⚙️ 詳細を閉じる"
+          : "⚙️ 詳細絞り込み";
+      els.toggleDetailFiltersBtn.classList.toggle("has-active", detailCount > 0);
     }
     if (els.favoritesMiniBar) {
       const isFavView = state.activeView === "favorites";
@@ -2690,6 +2707,14 @@
     els.repeatOnlyChip?.addEventListener("click", () => {
       state.repeatOnlyMode = !state.repeatOnlyMode;
       state.visibleCount = PAGE_SIZE;
+      renderRecipesView();
+    });
+
+    els.toggleDetailFiltersBtn?.addEventListener("click", () => {
+      if (!els.detailFiltersPanel) return;
+      const nextHidden = !els.detailFiltersPanel.hidden;
+      els.detailFiltersPanel.hidden = nextHidden;
+      els.toggleDetailFiltersBtn.setAttribute("aria-expanded", String(!nextHidden));
       renderRecipesView();
     });
 

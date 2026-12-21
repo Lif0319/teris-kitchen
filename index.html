@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#e86a33" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=202612211212" />
+  <link rel="stylesheet" href="./style.css?v=202612211448" />
 </head>
 <body>
   <!-- ヘッダー -->
@@ -76,18 +76,21 @@
           <button type="button" class="chip" data-category="時短" role="tab" aria-selected="false">時短</button>
         </div>
 
-        <!-- 調理器具ワンタップ絞り込み & 並び替え -->
+        <!-- 普段使いの絞り込み & 並び替え -->
         <div class="subfilter-row">
-          <div class="utensil-chips" aria-label="調理器具・条件で絞り込み">
-            <button type="button" class="chip chip-utensil" data-tag="フライパンだけ">🍳 フライパンだけ</button>
-            <button type="button" class="chip chip-utensil" data-tag="レンジだけ">⚡ レンジだけ</button>
-            <button type="button" class="chip chip-utensil" data-tag="火を使わない">❄️ 火を使わない</button>
+          <div class="utensil-chips" aria-label="よく使う条件で絞り込み">
             <button type="button" id="exact-fridge-chip" class="chip chip-exact">✨ 今すぐ作れる</button>
             <button type="button" id="one-more-fridge-chip" class="chip chip-one-more">🛒 あと1品で作れる</button>
-            <button type="button" class="chip chip-time" data-max-time="10">⏱ 10分以内</button>
             <button type="button" class="chip chip-time" data-max-time="15">⏱ 15分以内</button>
-            <button type="button" id="memo-only-chip" class="chip chip-memo">📝 メモあり</button>
-            <button type="button" id="repeat-only-chip" class="chip chip-repeat">⭐ リピ確定</button>
+            <button
+              type="button"
+              id="toggle-detail-filters-btn"
+              class="chip chip-detail-toggle"
+              aria-expanded="false"
+              aria-controls="detail-filters-panel"
+            >
+              ⚙️ 詳細絞り込み
+            </button>
           </div>
           <div class="sort-wrap">
             <label for="sort-select" class="sr-only">並び替え</label>
@@ -100,6 +103,16 @@
               <option value="random">ランダム</option>
             </select>
           </div>
+        </div>
+
+        <!-- 折りたたみ式：詳細絞り込み -->
+        <div id="detail-filters-panel" class="detail-filters-panel" hidden>
+          <button type="button" class="chip chip-utensil" data-tag="フライパンだけ">🍳 フライパンだけ</button>
+          <button type="button" class="chip chip-utensil" data-tag="レンジだけ">⚡ レンジだけ</button>
+          <button type="button" class="chip chip-utensil" data-tag="火を使わない">❄️ 火を使わない</button>
+          <button type="button" class="chip chip-time" data-max-time="10">⏱ 10分以内</button>
+          <button type="button" id="memo-only-chip" class="chip chip-memo">📝 メモあり</button>
+          <button type="button" id="repeat-only-chip" class="chip chip-repeat">⭐ リピ確定</button>
         </div>
       </div>
 
@@ -460,6 +473,6 @@
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=202612211212"></script>
+  <script src="./app.js?v=202612211448"></script>
 </body>
 </html>
