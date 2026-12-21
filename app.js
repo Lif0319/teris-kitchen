@@ -1674,6 +1674,14 @@
     if (videoContainer) videoContainer.innerHTML = "";
 
     els.modal.hidden = true;
+    const dialog =
+      typeof els.modal.querySelector === "function"
+        ? els.modal.querySelector(".modal-dialog")
+        : null;
+    if (dialog) {
+      dialog.style.transform = "";
+      dialog.style.transition = "";
+    }
     document.body.classList.remove("modal-open");
     state.currentModalRecipeId = null;
 
@@ -2992,6 +3000,73 @@
         closeRecipeModal();
       }
     });
+
+    // スマホ向け：右スワイプでモーダルを閉じる（戻る）
+    const modalDialog =
+      typeof els.modal.querySelector === "function"
+        ? els.modal.querySelector(".modal-dialog")
+        : null;
+    if (modalDialog) {
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swipeActive = false;
+      let swipeDragging = false;
+
+      modalDialog.addEventListener(
+        "touchstart",
+        (e) => {
+          if (els.modal.hidden || e.touches.length !== 1) return;
+          if (e.target.closest?.(".modal-video-wrap, input, textarea, select")) return;
+          swipeStartX = e.touches[0].clientX;
+          swipeStartY = e.touches[0].clientY;
+          swipeActive = true;
+          swipeDragging = false;
+          modalDialog.style.transition = "none";
+        },
+        { passive: true }
+      );
+
+      modalDialog.addEventListener(
+        "touchmove",
+        (e) => {
+          if (!swipeActive || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - swipeStartX;
+          const dy = e.touches[0].clientY - swipeStartY;
+          if (!swipeDragging) {
+            if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) {
+              swipeActive = false;
+              return;
+            }
+            if (dx > 18 && dx > Math.abs(dy) * 1.4) {
+              swipeDragging = true;
+            } else {
+              return;
+            }
+          }
+          if (dx > 0) {
+            modalDialog.style.transform = `translateX(${Math.min(dx, 160)}px)`;
+          }
+        },
+        { passive: true }
+      );
+
+      const finishSwipe = (e) => {
+        if (!swipeActive) return;
+        const touch = e.changedTouches?.[0];
+        const dx = touch ? touch.clientX - swipeStartX : 0;
+        const wasDragging = swipeDragging;
+        swipeActive = false;
+        swipeDragging = false;
+        modalDialog.style.transition = "transform 0.18s ease-out";
+        modalDialog.style.transform = "";
+        if (wasDragging && dx >= 75) {
+          closeRecipeModal();
+        }
+      };
+
+      modalDialog.addEventListener("touchend", finishSwipe, { passive: true });
+      modalDialog.addEventListener("touchcancel", finishSwipe, { passive: true });
+    }
     els.modalFavBtn.addEventListener("click", () => {
       if (state.currentModalRecipeId) {
         toggleFavorite(state.currentModalRecipeId);
