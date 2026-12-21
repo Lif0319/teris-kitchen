@@ -85,8 +85,24 @@
     [/蕪/g, "かぶ"],
   ];
 
+  function stripGroupPrefix(value) {
+    return String(value ?? "")
+      .replace(/^[\s]*(?:[\[【\(（][A-Za-zＡ-Ｚａ-ｚ0-9０-９][\]】\)）]|[☆★●◎〇○◆◇■□▽▼※])[\s　]*/g, "")
+      .trim();
+  }
+
+  function formatIngredientNameHtml(name) {
+    const raw = String(name ?? "").trim();
+    const m = raw.match(/^[\[【]([A-Za-zＡ-Ｚ0-9０-９])[\]】][\s　]*(.+)$/);
+    if (m) {
+      const badge = m[1].normalize("NFKC").toUpperCase();
+      return `<span class="ing-group-badge">${escapeHtml(badge)}</span>${escapeHtml(m[2])}`;
+    }
+    return escapeHtml(raw);
+  }
+
   function normalizeBase(value) {
-    let text = String(value ?? "").normalize("NFKC").toLowerCase();
+    let text = stripGroupPrefix(value).normalize("NFKC").toLowerCase();
     // カタカナ -> ひらがな
     text = text.replace(/[\u30a1-\u30f6]/g, (ch) =>
       String.fromCharCode(ch.charCodeAt(0) - 0x60)
@@ -1060,7 +1076,7 @@
 
   // 買い物リスト追加（重複まとめ）
   function addToShoppingList(name, amount, recipeTitle = "") {
-    const cleanName = String(name ?? "").trim();
+    const cleanName = stripGroupPrefix(name) || String(name ?? "").trim();
     if (!cleanName) return;
     const normKey = normalizeText(cleanName);
     const cleanAmount = String(amount ?? "").trim();
@@ -1355,7 +1371,7 @@
                 <li class="ingredient-row">
                   <div class="ingredient-left">
                     <button type="button" class="ingredient-add-btn${alreadyAdded ? " is-added" : ""}" data-ing-index="${idx}">${alreadyAdded ? "✓ 追加済" : "+ 買い物"}</button>
-                    <span>${escapeHtml(ing.name)}</span>
+                    <span>${formatIngredientNameHtml(ing.name)}</span>
                     ${inFridge ? `<span class="in-fridge-pill">🧊 冷蔵庫にあり</span>` : ""}
                   </div>
                   <span class="ingredient-amount">${escapeHtml(scaled)}</span>

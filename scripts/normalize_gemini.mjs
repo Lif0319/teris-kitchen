@@ -123,8 +123,8 @@ export async function normalizeExternalRecipeWithGemini(rawItem, { date, apiKey 
 - desc: 句点「。」なしの30文字前後の一言説明
 - category: "${ALLOWED_CATEGORIES.join('" / "')}" のいずれか1つ
 - time: 調理時間の目安（半角整数のみ、単位なし）
-- ingredients: 2人分想定の [{"name":"材料名","amount":"分量"}] 配列（数字は半角）
-- steps: 先頭番号を除いた手順文字列の配列（2〜5ステップ）
+- ingredients: 2人分想定の [{"name":"材料名","amount":"分量"}] 配列（数字は半角）。合わせ調味料・タレ・下味など複数調味料をまとめて加える場合は、材料名の先頭に "[A] 醤油" のようにグループ記号（[A], [B] 等）を付けること
+- steps: 先頭番号を除いた手順文字列の配列（2〜5ステップ）。「調味料を加えて」のようにぼかさず、グループ記号を付けた場合は「[A]を加えて」「[A]を混ぜて」のように具体的に記載すること
 - tips: 20〜60文字程度の簡潔なコツ（なければ空文字）
 - emoji: 料理を表す絵文字1文字
 - tags: "${ALLOWED_TAGS.join('" / "')}" のうち該当するものだけの配列（該当なしなら []）
