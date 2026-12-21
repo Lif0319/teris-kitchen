@@ -2037,6 +2037,52 @@ body.modal-open {
   line-height: 1.5;
 }
 
+/* 第23章: 期限間近フィルタ・調理回数タグ・トップへ戻る */
+.chip-urgent-filter {
+  margin-left: auto;
+}
+
+.card-cook-tag {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.scroll-top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--bottom-nav-h) + 16px + env(safe-area-inset-bottom));
+  z-index: 45;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-top-btn[hidden] {
+  display: none;
+}
+
+.scroll-top-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+@media (min-width: 900px) {
+  .scroll-top-btn {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
 /* タブレット・PC対応 */
 @media (min-width: 640px) {
   .recipe-grid,
