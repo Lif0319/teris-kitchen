@@ -720,6 +720,10 @@ body.modal-open {
   font-size: 0.8rem;
 }
 
+.btn-clear[hidden] {
+  display: none;
+}
+
 .load-more-wrap {
   margin-top: 18px;
   text-align: center;
