@@ -1,5 +1,6149 @@
 [
   {
+    "id": "yt_f27cDlgKa4Q",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "サバ缶カレー",
+    "desc": "カレールウを使わずサバ缶の旨味を活かした栄養満点カレー",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/f27cDlgKa4Q/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=f27cDlgKa4Q",
+    "source_url": "https://www.youtube.com/watch?v=f27cDlgKa4Q",
+    "ingredients": [
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "ココナッツオイル",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "サバ水煮缶",
+        "amount": "1缶"
+      },
+      {
+        "name": "[A] カレー粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] ケチャップ",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "トマト",
+        "amount": "1/2個"
+      },
+      {
+        "name": "本だし",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "ご飯",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "フライパンにココナッツオイルを入れて中火で熱し、みじん切りにした玉ねぎを飴色になるまで炒める",
+      "一度火を止め、サバ缶を汁ごと加え、[A]を入れてサバをほぐしながら中火で炒め合わせる",
+      "みじん切りにしたトマトを加え、ヘラで潰しながら水分が出るまで中火で炒める",
+      "本だしを加えて味をととのえ、ご飯に盛り付ける"
+    ],
+    "tips": "サバ缶の汁は旨味がたっぷりなので捨てずに使いましょう。火を止めてからカレー粉を加えると焦げません。",
+    "emoji": "🍛",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_0NsgvIgU8bc",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "サバ缶キーマカレー",
+    "desc": "サバ缶の汁を活かしてフライパンひとつで作る旨味たっぷりのキーマカレー",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/0NsgvIgU8bc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=0NsgvIgU8bc",
+    "source_url": "https://www.youtube.com/watch?v=0NsgvIgU8bc",
+    "ingredients": [
+      {
+        "name": "サバ水煮缶",
+        "amount": "1缶"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "にんじん",
+        "amount": "1/3本"
+      },
+      {
+        "name": "生姜",
+        "amount": "ひとかけ"
+      },
+      {
+        "name": "カレールー",
+        "amount": "ひとかけ"
+      },
+      {
+        "name": "ケチャップ",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "水",
+        "amount": "100ml"
+      },
+      {
+        "name": "油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "ごはん",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "玉ねぎとにんじん、生姜をみじん切りにする",
+      "フライパンに油と生姜を入れて弱火で香りが出るまで炒め、玉ねぎとにんじんを加えて中火でしんなりするまで炒める",
+      "サバ缶を汁ごと加え、水100mlを足してサバをほぐしながら煮立てる",
+      "いったん火を止め、カレールーとケチャップを入れてよく溶かす",
+      "ルーが溶けたら中火にし、混ぜながら3分ほど煮込んでごはんにかける"
+    ],
+    "tips": "野菜をじっくり炒めると甘みが出て、ルーが少なくても美味しく仕上がります。ルーは必ず火を止めてから入れてください。",
+    "emoji": "🍛",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_cC09gxzab9w",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "鮭ときのこのフライパン蒸し",
+    "desc": "包まずにフライパンひとつで作れるジューシーな鮭ときのこの蒸し焼き",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/cC09gxzab9w/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=cC09gxzab9w",
+    "source_url": "https://www.youtube.com/watch?v=cC09gxzab9w",
+    "ingredients": [
+      {
+        "name": "鮭",
+        "amount": "2切れ"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      },
+      {
+        "name": "しめじ",
+        "amount": "1パック"
+      },
+      {
+        "name": "まいたけ",
+        "amount": "1パック"
+      },
+      {
+        "name": "エリンギ",
+        "amount": "1パック"
+      },
+      {
+        "name": "大葉",
+        "amount": "5枚"
+      },
+      {
+        "name": "レモン",
+        "amount": "1/8個"
+      },
+      {
+        "name": "ブラックペッパー",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1/2"
+      }
+    ],
+    "steps": [
+      "鮭のうろことぬめりをこそげ取り、塩をふって出てきた水分を拭き取る",
+      "エリンギ、しめじ、まいたけを食べやすい大きさに切る",
+      "[A]を容器に入れてよく混ぜ合わせる",
+      "フライパンにきのこを敷き詰め、鮭をのせて蓋をし、中火弱で約6分蒸し焼きにする",
+      "火が通ったら[A]を回しかけ、全体に絡めてお皿に盛り付ける"
+    ],
+    "tips": "鮭の水分をしっかり拭き取ると魚臭さがなくなり旨味が凝縮します。お好みでバターを加えるのもおすすめです。",
+    "emoji": "🐟",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_2UytETqzADg",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "さばの南蛮漬け",
+    "desc": "旬の鯖を揚げずに焼いて漬け汁に浸すだけの簡単南蛮漬け",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/2UytETqzADg/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=2UytETqzADg",
+    "source_url": "https://www.youtube.com/watch?v=2UytETqzADg",
+    "ingredients": [
+      {
+        "name": "生鯖",
+        "amount": "1枚"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "1個"
+      },
+      {
+        "name": "玉葱",
+        "amount": "1/4個"
+      },
+      {
+        "name": "人参",
+        "amount": "40g"
+      },
+      {
+        "name": "片栗粉",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "塩、胡椒",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 酢",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 醬油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 白だし",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "大さじ2"
+      }
+    ],
+    "steps": [
+      "容器に[A]を合わせて漬け汁を作っておく",
+      "鯖は骨を取り除いて一口大に切り、塩コショウと片栗粉をまぶす",
+      "フライパンで鯖を両面焼き、漬け汁に入れる",
+      "同じフライパンで千切りにした人参、玉葱、ピーマンをしんなりするまで炒めて漬け汁に加え、冷蔵庫で15分漬け込む"
+    ],
+    "tips": "鯖を揚げずに焼くことでカロリーを抑え、手軽に美味しく作ることができます。",
+    "emoji": "🐟",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_vD7HILSXhZo",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ぶり大根",
+    "desc": "しっとり柔らかいぶりと味が染みた大根の絶品煮物",
+    "category": "主菜",
+    "time": 90,
+    "image_url": "https://i.ytimg.com/vi/vD7HILSXhZo/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=vD7HILSXhZo",
+    "source_url": "https://www.youtube.com/watch?v=vD7HILSXhZo",
+    "ingredients": [
+      {
+        "name": "ぶり",
+        "amount": "2切れ"
+      },
+      {
+        "name": "大根",
+        "amount": "1/2本"
+      },
+      {
+        "name": "ネギ",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] たまり醤油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ4"
+      },
+      {
+        "name": "[A] 粉末かつお出汁",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 生姜",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "水",
+        "amount": "500ml"
+      },
+      {
+        "name": "塩",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "大根の皮をむいて大きめに切り、竹串がすっと通るまで15分ほど下茹でする",
+      "水に塩を溶かした塩水にぶりを3分ほど浸して臭みを取り、水気を拭き取る",
+      "[A]を小鍋に入れてよく混ぜ、大根とぶりを加えて落とし蓋と鍋の蓋をし、とろ火で数分煮る",
+      "火を止めて50分ほど冷まし、じっくりと味を染み込ませる"
+    ],
+    "tips": "煮込みすぎず、一度冷ますことでぶりに火が通りすぎずしっとり仕上がります",
+    "emoji": "🐟",
+    "tags": []
+  },
+  {
+    "id": "yt_e0J4xvkeJqw",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "甘塩鮭",
+    "desc": "地元スーパーのサーモンで作る手作りの絶品甘塩鮭",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/e0J4xvkeJqw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=e0J4xvkeJqw",
+    "source_url": "https://www.youtube.com/watch?v=e0J4xvkeJqw",
+    "ingredients": [
+      {
+        "name": "サーモン",
+        "amount": "2切"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "サーモンの表面の水分をキッチンペーパーでしっかりと拭き取る",
+      "全体に塩をまんべんなく振り、冷蔵庫で30分以上寝かせる",
+      "浮き出た水分を再び拭き取り、グリルやフライパンで焼く"
+    ],
+    "tips": "塩を振ってからしっかり水分を抜くことで臭みが取れて美味しく仕上がります",
+    "emoji": "🐟",
+    "tags": []
+  },
+  {
+    "id": "yt_UD6w9WGTo30",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豆腐ティラミス",
+    "desc": "クリームチーズなしでヘルシーに作れる豆腐のティラミス",
+    "category": "スイーツ",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/UD6w9WGTo30/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=UD6w9WGTo30",
+    "source_url": "https://www.youtube.com/watch?v=UD6w9WGTo30",
+    "ingredients": [
+      {
+        "name": "絹ごし豆腐",
+        "amount": "150g"
+      },
+      {
+        "name": "はちみつ",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "濃いめのコーヒー",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "ビスケット",
+        "amount": "2枚"
+      },
+      {
+        "name": "ココアパウダー",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "ボウルに絹ごし豆腐とはちみつを入れ、なめらかになるまでよく混ぜ合わせる",
+      "器に砕いたビスケットを敷き、濃いめのコーヒーをしみ込ませる",
+      "ビスケットの上に混ぜた豆腐クリームをたっぷりと乗せる",
+      "仕上げにココアパウダーを茶こしでしっかりと振るう"
+    ],
+    "tips": "豆腐の水切りは不要です。甘味料ははちみつを使うとコクが出てより美味しく仕上がります",
+    "emoji": "🍮",
+    "tags": [
+      "火を使わない",
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_towMumReSzs",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "いちごのフルーツサンド",
+    "desc": "甘さ控えめのクリームと旬のいちごをパンで挟んだ絶品スイーツ",
+    "category": "スイーツ",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/towMumReSzs/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=towMumReSzs",
+    "source_url": "https://www.youtube.com/watch?v=towMumReSzs",
+    "ingredients": [
+      {
+        "name": "食パン",
+        "amount": "4枚"
+      },
+      {
+        "name": "いちご",
+        "amount": "8粒"
+      },
+      {
+        "name": "生クリーム",
+        "amount": "200ml"
+      },
+      {
+        "name": "砂糖",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "ボウルに生クリームと砂糖を入れて泡立てる",
+      "食パンにホイップクリームを塗り、ヘタを取ったいちごを並べる",
+      "さらにクリームを重ねて別の食パンでサンドする",
+      "ラップに包んで冷蔵庫で少し馴染ませてから半分に切る"
+    ],
+    "tips": "いちごの断面が綺麗に見えるように並べる位置を意識するとお店風に仕上がります",
+    "emoji": "🍓",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_8NFgao2RQq4",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "クリスマスショートケーキ",
+    "desc": "レンジとホットケーキミックスで手軽に作れる本格クリスマスケーキ",
+    "category": "スイーツ",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/8NFgao2RQq4/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=8NFgao2RQq4",
+    "source_url": "https://www.youtube.com/watch?v=8NFgao2RQq4",
+    "ingredients": [
+      {
+        "name": "ホットケーキミックス",
+        "amount": "150g"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      },
+      {
+        "name": "無糖炭酸水",
+        "amount": "大さじ6"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "グラニュー糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "純生クリーム",
+        "amount": "200ml"
+      },
+      {
+        "name": "砂糖（クリーム用）",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "いちご",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] グラニュー糖",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "40ml"
+      }
+    ],
+    "steps": [
+      "卵とグラニュー糖を溶きほぐし、サラダ油、ホットケーキミックス、炭酸水の順に混ぜてタッパーに入れ、レンジで加熱してスポンジを作る",
+      "スポンジを冷ましてから横半分に切り、純生クリームに砂糖を入れて泡立てる",
+      "スポンジに[A]を塗り、クリームといちごを挟んで重ね、表面にもクリームといちごを飾る"
+    ],
+    "tips": "シロップはしっかりめにかけると時間がたっても固くなりにくいです。生クリームの泡だてすぎには注意しましょう。",
+    "emoji": "🍰",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_Bhhw6t0Rsis",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "濃厚チーズカレーうどん",
+    "desc": "レンジだけで作れる包丁まな板不要の濃厚チーズカレーうどん",
+    "category": "ご飯・麺",
+    "time": 8,
+    "image_url": "https://i.ytimg.com/vi/Bhhw6t0Rsis/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=Bhhw6t0Rsis",
+    "source_url": "https://www.youtube.com/watch?v=Bhhw6t0Rsis",
+    "ingredients": [
+      {
+        "name": "冷凍うどん",
+        "amount": "2玉"
+      },
+      {
+        "name": "長ネギ",
+        "amount": "10cm"
+      },
+      {
+        "name": "豚切り落とし肉",
+        "amount": "8〜10枚"
+      },
+      {
+        "name": "カレールー",
+        "amount": "2個"
+      },
+      {
+        "name": "[A] 白だし",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "460ml"
+      },
+      {
+        "name": "ピザ用チーズ",
+        "amount": "2〜4つかみ"
+      },
+      {
+        "name": "カットネギ",
+        "amount": "お好みで"
+      }
+    ],
+    "steps": [
+      "耐熱容器に冷凍うどんを入れる",
+      "長ネギをハサミで切りながら入れ、豚肉を広げてのせる",
+      "カレールーと[A]を入れてふんわりラップをし、600Wで7分加熱する",
+      "ルーを溶かしながらよく混ぜる",
+      "チーズをのせ、ラップなしで600Wで1分加熱する"
+    ],
+    "tips": "豚肉は広げて入れるとムラなく加熱できます。加熱後は容器が熱いので火傷に注意してください。",
+    "emoji": "🍛",
+    "tags": [
+      "レンジだけ",
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_A4VOPUAVuQs",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ミートドリア",
+    "desc": "レンジとトースターで簡単に作れる濃厚なミートドリア",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/A4VOPUAVuQs/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=A4VOPUAVuQs",
+    "source_url": "https://www.youtube.com/watch?v=A4VOPUAVuQs",
+    "ingredients": [
+      {
+        "name": "ご飯",
+        "amount": "300g"
+      },
+      {
+        "name": "牛乳",
+        "amount": "180ml"
+      },
+      {
+        "name": "とろけるチーズ",
+        "amount": "30g"
+      },
+      {
+        "name": "顆粒コンソメ",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "耐熱容器にご飯、牛乳、顆粒コンソメを入れてよく混ぜ合わせる",
+      "電子レンジで加熱してホワイトソースご飯を作る",
+      "上にミートソースととろけるチーズを乗せる",
+      "トースターで焼き色がつくまで焼く"
+    ],
+    "tips": "火を使わずに電子レンジとトースターで調理できるので忙しい日のランチや晩ごはんに最適です",
+    "emoji": "🧀",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_yjLsfeJLhjA",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "大学芋風かぼちゃ",
+    "desc": "レンジで時短して作るホクホク甘い大学芋風かぼちゃ",
+    "category": "副菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/yjLsfeJLhjA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=yjLsfeJLhjA",
+    "source_url": "https://www.youtube.com/watch?v=yjLsfeJLhjA",
+    "ingredients": [
+      {
+        "name": "かぼちゃ",
+        "amount": "300g"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] はちみつ",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "黒胡麻",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "かぼちゃの種とワタを取り、2〜3cm角に切って耐熱容器に入れ、レンジで加熱して柔らかくする",
+      "フライパンにサラダ油を熱し、かぼちゃの表面に焼き色がつくまで焼き上げる",
+      "[A]を加えて全体にしっかりと絡めながら炒りつける",
+      "器に盛り付け、黒胡麻を散らす"
+    ],
+    "tips": "レンジであらかじめ加熱しておくことで、加熱時間が短縮されホクホクの食感に仕上がります",
+    "emoji": "🎃",
+    "tags": [
+      "フライパンだけ",
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_2CvV9-A3L7Q",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "さつまいものツナマヨサラダ",
+    "desc": "電子レンジで作るさつまいもとツナの簡単サラダ",
+    "category": "副菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/2CvV9-A3L7Q/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=2CvV9-A3L7Q",
+    "source_url": "https://www.youtube.com/watch?v=2CvV9-A3L7Q",
+    "ingredients": [
+      {
+        "name": "さつまいも",
+        "amount": "250g"
+      },
+      {
+        "name": "[A] ツナ缶",
+        "amount": "1缶"
+      },
+      {
+        "name": "[A] レモン果汁",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 粗挽き黒こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] マヨネーズ",
+        "amount": "大さじ2"
+      }
+    ],
+    "steps": [
+      "さつまいもを一口大に切って耐熱容器に入れ、電子レンジで加熱して柔らかくする",
+      "[A]をボウルに混ぜ合わせる",
+      "加熱したさつまいもを加えて和える"
+    ],
+    "tips": "さつまいもが熱いうちに下味をなじませると美味しく仕上がります",
+    "emoji": "🍠",
+    "tags": [
+      "レンジだけ",
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_64WGMIvTmcw",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豆腐の炒め物",
+    "desc": "安価な木綿豆腐で作るご飯が進む絶品節約おかず",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/64WGMIvTmcw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=64WGMIvTmcw",
+    "source_url": "https://www.youtube.com/watch?v=64WGMIvTmcw",
+    "ingredients": [
+      {
+        "name": "木綿豆腐",
+        "amount": "1丁（350g）"
+      },
+      {
+        "name": "青ねぎ",
+        "amount": "5本"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1個"
+      },
+      {
+        "name": "[A] 料理酒",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] しょうゆ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] オイスターソース",
+        "amount": "小さじ3"
+      },
+      {
+        "name": "[A] お酢",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "ごま油",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "木綿豆腐を一口大に切り、青ねぎとニンニクを切る",
+      "フライパンにごま油を熱し、豆腐とニンニクを炒める",
+      "[A]を混ぜ合わせて加え、全体に味を絡める",
+      "青ねぎを加えてさっと炒め合わせる"
+    ],
+    "tips": "豆腐はあらかじめ水切りをしておくと味がしっかりと染み込みやすくなります",
+    "emoji": "🧊",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_QXSY8XpNhkU",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "小松菜のうまおかか和え",
+    "desc": "たった5分で簡単に作れる箸が止まらない絶品副菜",
+    "category": "副菜",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/QXSY8XpNhkU/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=QXSY8XpNhkU",
+    "source_url": "https://www.youtube.com/watch?v=QXSY8XpNhkU",
+    "ingredients": [
+      {
+        "name": "小松菜",
+        "amount": "1袋"
+      },
+      {
+        "name": "[A] しょうゆ",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 白だし",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "鰹節",
+        "amount": "1パック"
+      }
+    ],
+    "steps": [
+      "小松菜を適当な大きさに切る",
+      "耐熱容器に入れてレンジで加熱し水気を絞る",
+      "[A]を加えてよく和える",
+      "鰹節を加えて全体を混ぜ合わせる"
+    ],
+    "tips": "水気はしっかり絞ることで味が薄まらず美味しく仕上がります",
+    "emoji": "🥬",
+    "tags": [
+      "レンジだけ",
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_dI_RwsOL-EE",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ブロッコリーと野菜天の白だししょうが炒め",
+    "desc": "生姜の風味と白だしが食欲をそそる簡単な副菜",
+    "category": "副菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/dI_RwsOL-EE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=dI_RwsOL-EE",
+    "source_url": "https://www.youtube.com/watch?v=dI_RwsOL-EE",
+    "ingredients": [
+      {
+        "name": "ブロッコリー",
+        "amount": "1株"
+      },
+      {
+        "name": "野菜天",
+        "amount": "4枚"
+      },
+      {
+        "name": "水",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "いりごま",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 白だし",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] しょうゆ",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] 太白ごま油",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] しょうがチューブ",
+        "amount": "5cm"
+      },
+      {
+        "name": "[A] 鶏ガラスープの素",
+        "amount": "小さじ1/2"
+      }
+    ],
+    "steps": [
+      "ブロッコリーは小房に分け、茎は硬い皮をむいて食べやすい大きさに切り、野菜天も食べやすい大きさに切る",
+      "ボウルなどに[A]の調味料を混ぜ合わせておく",
+      "フライパンにブロッコリーと水を入れてふたをし、弱めの中火で5分ほど蒸し焼きにする",
+      "フライパンに残った水気を拭き取り、野菜天を加えて中火で3分ほど炒める",
+      "[A]を回し入れて全体に絡め、火を止めていりごまを加えて混ぜ合わせる"
+    ],
+    "tips": "ブロッコリーを蒸し焼きにした後の水気をしっかり拭き取ると、調味料がよく絡んで美味しく仕上がります",
+    "emoji": "🥦",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_H9WkrMOFNjs",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豚バラ白菜のレンジ蒸し",
+    "desc": "レンジで簡単に作れるジューシーな豚バラ白菜蒸し",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/H9WkrMOFNjs/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=H9WkrMOFNjs",
+    "source_url": "https://www.youtube.com/watch?v=H9WkrMOFNjs",
+    "ingredients": [
+      {
+        "name": "豚バラ肉薄切り",
+        "amount": "100g"
+      },
+      {
+        "name": "白菜",
+        "amount": "150g"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ1/4"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] だしの素",
+        "amount": "小さじ1/4"
+      }
+    ],
+    "steps": [
+      "白菜は食べやすい大きさに切り、豚バラ肉は一口大に切る",
+      "耐熱容器に白菜と豚バラ肉を交互に重ねて入れる",
+      "[A]を回しかけ、ふんわりとラップをして電子レンジ600Wで約5分加熱する",
+      "火が通るまで全体をよく混ぜ合わせて器に盛る"
+    ],
+    "tips": "加熱ムラを防ぐために白菜と豚バラ肉は重なりすぎないように並べましょう",
+    "emoji": "🥬",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_8zCGZAmgClc",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "無限もやし",
+    "desc": "電子レンジだけで簡単に作れる定番のツナごま油味",
+    "category": "副菜",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/8zCGZAmgClc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=8zCGZAmgClc",
+    "source_url": "https://www.youtube.com/watch?v=8zCGZAmgClc",
+    "ingredients": [
+      {
+        "name": "もやし",
+        "amount": "200g"
+      },
+      {
+        "name": "ツナ缶（オイル漬け）",
+        "amount": "1缶(80g)"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] 鶏ガラスープの素",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] ごま油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "白いりごま",
+        "amount": "適量"
+      },
+      {
+        "name": "粗挽き黒こしょう",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "耐熱容器にもやしを入れ、ふんわりとラップをかけて電子レンジ600Wで2分加熱する",
+      "加熱後、水気をしっかりと絞る",
+      "ボウルにもやしとツナ、[A]を加えてよく和える",
+      "器に盛り付け、白いりごまおとび粗挽き黒こしょうをちらす"
+    ],
+    "tips": "もやしの加熱後は水分がたまるため、しっかりと水気を切ることで味がぼけず美味しく仕上がります",
+    "emoji": "🌱",
+    "tags": [
+      "レンジだけ",
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_hcLxOMcG7O0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "さつまいもバター醤油",
+    "desc": "レンジで簡単に作れる秋の味覚を楽しめる甘辛い副菜",
+    "category": "副菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/hcLxOMcG7O0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=hcLxOMcG7O0",
+    "source_url": "https://www.youtube.com/watch?v=hcLxOMcG7O0",
+    "ingredients": [
+      {
+        "name": "さつまいも",
+        "amount": "1本"
+      },
+      {
+        "name": "[A] バター",
+        "amount": "10g"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "さつまいもを一口大に切って水にさらす",
+      "耐熱容器に入れてラップをかけ、レンジで柔らかくなるまで加熱する",
+      "[A]を加えて全体によく絡める"
+    ],
+    "tips": "さつまいもを水にさらすことでアクが抜け、加熱ムラを防げます",
+    "emoji": "🍠",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_OXD-jTQTBX0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "かぼちゃケーキ",
+    "desc": "タッパーで混ぜてレンチンだけで作れるヘルシーなスイーツ",
+    "category": "スイーツ",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/OXD-jTQTBX0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=OXD-jTQTBX0",
+    "source_url": "https://www.youtube.com/watch?v=OXD-jTQTBX0",
+    "ingredients": [
+      {
+        "name": "かぼちゃ",
+        "amount": "120g"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      },
+      {
+        "name": "牛乳",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "甘味料",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "ベーキングパウダー",
+        "amount": "5g"
+      }
+    ],
+    "steps": [
+      "タッパーにかぼちゃを入れて柔らかく加熱し、フォークなどで潰す",
+      "潰したかぼちゃに卵、牛乳、甘味料、ベーキングパウダーを加えてよく混ぜ合わせる",
+      "電子レンジで加熱して火を通す",
+      "温かいままでも、冷蔵庫で冷やしても美味しく食べられる"
+    ],
+    "tips": "温かいままだと蒸しパン風、冷やすとしっとりケーキ食感になります",
+    "emoji": "🎃",
+    "tags": [
+      "レンジだけ",
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_2UTFgkD2khY",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "じゃがいもと玉ねぎのたらこバター醤油",
+    "desc": "たらことバター醤油のコクが絡むやみつき副菜",
+    "category": "副菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/2UTFgkD2khY/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=2UTFgkD2khY",
+    "source_url": "https://www.youtube.com/watch?v=2UTFgkD2khY",
+    "ingredients": [
+      {
+        "name": "じゃがいも",
+        "amount": "1個半"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "3/4個"
+      },
+      {
+        "name": "たらこ",
+        "amount": "1.5腹"
+      },
+      {
+        "name": "バター",
+        "amount": "7g"
+      },
+      {
+        "name": "太白ごま油",
+        "amount": "小さじ1強"
+      },
+      {
+        "name": "黒こしょう",
+        "amount": "適量"
+      },
+      {
+        "name": "いりごま",
+        "amount": "大さじ3/4"
+      },
+      {
+        "name": "パセリ",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] しょうゆ",
+        "amount": "大さじ3/4"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ3/4"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ3/4"
+      },
+      {
+        "name": "[A] コンソメ",
+        "amount": "小さじ1/3"
+      },
+      {
+        "name": "[A] にんにくチューブ",
+        "amount": "1.5cm"
+      }
+    ],
+    "steps": [
+      "じゃがいもはひと口大に切って水にさらし、玉ねぎは薄切りにする",
+      "耐熱ボウルに水気を切ったじゃがいもと玉ねぎ、太白ごま油を入れて絡め、ラップをしてレンジで5分加熱する",
+      "一度混ぜて再び3分加熱し、[A]を加えて混ぜ、ラップなしで1分30秒加熱する",
+      "バターを加えて余熱で溶かし、たらこと黒こしょう、いりごまを加えて混ぜてから30秒加熱し、パセリを振る"
+    ],
+    "tips": "レンジ加熱中に水分が出た場合は、しっかり拭き取ると味なじみが良くなります。",
+    "emoji": "🥔",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_aAKN5b2xgg8",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "タラの臭み取り下処理",
+    "desc": "ひと手間で劇的に変わるタラの臭みを取る方法",
+    "category": "主菜",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/aAKN5b2xgg8/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=aAKN5b2xgg8",
+    "source_url": "https://www.youtube.com/watch?v=aAKN5b2xgg8",
+    "ingredients": [
+      {
+        "name": "タラ",
+        "amount": "2切れ"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "熱湯",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "タラの両面に塩を振り、10分ほど置いて水分を出す",
+      "出てきた水分をキッチンペーパーでしっかりと拭き取る",
+      "タラをざるに並べ、上から熱湯を回しかけて表面のぬめりを取る",
+      "冷水にさっとさらして水気を拭き取る"
+    ],
+    "tips": "塩を振って浮き出た水分と熱湯で霜降りにすることが臭みを抜く最大のコツです。",
+    "emoji": "🐟",
+    "tags": []
+  },
+  {
+    "id": "yt_M3eEhm8oK3c",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "サバ缶のアクアパッツァ",
+    "desc": "サバ缶を焼いて煮るだけでお店の本格的な味に",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/M3eEhm8oK3c/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=M3eEhm8oK3c",
+    "source_url": "https://www.youtube.com/watch?v=M3eEhm8oK3c",
+    "ingredients": [
+      {
+        "name": "サバ水煮缶",
+        "amount": "1缶"
+      },
+      {
+        "name": "ミニトマト",
+        "amount": "8個"
+      },
+      {
+        "name": "ブラックオリーブ",
+        "amount": "8粒"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1片"
+      },
+      {
+        "name": "EXVオリーブオイル",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 白ワイン",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "80ml"
+      },
+      {
+        "name": "[A] 野菜ブイヨン",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "EXVオリーブオイル（仕上げ用）",
+        "amount": "ひとまわし"
+      }
+    ],
+    "steps": [
+      "フライパンにオリーブオイルとにんにくを入れて熱し、スライスした玉ねぎを炒める",
+      "サバ水煮缶の身を加え、両面に焼き色がつくまでしっかりと焼く",
+      "ミニトマト、ブラックオリーブ、[A]を加えて煮立てる",
+      "サバの缶汁も加え、全体を軽く煮詰めて仕上げのオリーブオイルを回しかける"
+    ],
+    "tips": "サバ缶の身を一度焼くことで香ばしさが加わり、魚臭さが消えて旨みが引き立ちます",
+    "emoji": "🐟",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_Hjc7Z5X4qW0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "白身魚のとろろ昆布締め",
+    "desc": "とろろ昆布で巻いて旨味を凝縮させた絶品刺身",
+    "category": "副菜",
+    "time": 185,
+    "image_url": "https://i.ytimg.com/vi/Hjc7Z5X4qW0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=Hjc7Z5X4qW0",
+    "source_url": "https://www.youtube.com/watch?v=Hjc7Z5X4qW0",
+    "ingredients": [
+      {
+        "name": "白身魚の刺身",
+        "amount": "1パック"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      },
+      {
+        "name": "とろろ昆布",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "白身魚の刺身に塩をふって15分ほどおく",
+      "出てきた水分をキッチンペーパーでしっかりと拭き取る",
+      "表面をとろろ昆布で隙間なくしっかりと包み込む",
+      "冷蔵庫で3時間ほど寝かせてから食べやすい大きさに切る"
+    ],
+    "tips": "刺身の水分をしっかり拭き取ることが旨味を凝縮させる最大のコツです",
+    "emoji": "🐟",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_Z19_KBytClk",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ブリの照り焼き",
+    "desc": "焼いた後にお湯をかけることで身がふっくら仕上がります",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/Z19_KBytClk/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=Z19_KBytClk",
+    "source_url": "https://www.youtube.com/watch?v=Z19_KBytClk",
+    "ingredients": [
+      {
+        "name": "ブリの切り身",
+        "amount": "2切れ"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "片栗粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "お湯",
+        "amount": "100ml"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "ブリに塩を振り、出た水分を拭き取ってから片栗粉を薄くまぶす",
+      "フライパンにサラダ油を熱し、ブリの両面に焼き色がつくまで焼く",
+      "一度火を止め、お湯を回し入れて余分な脂や臭みを洗い流し、お湯を捨ててキッチンペーパーで水分を拭き取る",
+      "[A]を混ぜ合わせてフライパンに加え、弱火でタレを絡めながら煮詰める"
+    ],
+    "tips": "焼いた後にお湯をかけて余分な脂を落とすことで、臭みが取れてふっくらとした仕上がりになります",
+    "emoji": "🐟",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_JLSuGvfGKok",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "サバ缶の洋風みぞれ煮",
+    "desc": "サバ缶と大根おろしで作る体想いの洋風みぞれ煮",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/JLSuGvfGKok/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=JLSuGvfGKok",
+    "source_url": "https://www.youtube.com/watch?v=JLSuGvfGKok",
+    "ingredients": [
+      {
+        "name": "サバ水煮缶",
+        "amount": "1缶"
+      },
+      {
+        "name": "大根",
+        "amount": "1/3本(300g)"
+      },
+      {
+        "name": "長ねぎ",
+        "amount": "1本"
+      }
+    ],
+    "steps": [
+      "長ねぎとサバをフライパンで香ばしく焼き目をつける",
+      "たっぷりの大根おろしとサバ缶の汁、野菜ブイヨンを加える",
+      "さっと煮上げてエキストラバージンオリーブオイルと黒こしょうで仕上げる"
+    ],
+    "tips": "大根おろしの汁も捨てずにそのまま使うことで栄養と旨味が逃げません",
+    "emoji": "🐟",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_UrYPykJvNms",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "天然ブリの切り身",
+    "desc": "新鮮な天然ブリの切り身の仕込み方",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/UrYPykJvNms/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=UrYPykJvNms",
+    "source_url": "https://www.youtube.com/watch?v=UrYPykJvNms",
+    "ingredients": [
+      {
+        "name": "ブリ",
+        "amount": "1尾"
+      }
+    ],
+    "steps": [
+      "ブリのウロコやエラを取り除く",
+      "三枚におろして骨を取り除く",
+      "食べやすい厚さに切り分ける"
+    ],
+    "tips": "包丁をしっかり研いでから作業すると身が崩れず綺麗に仕上がります",
+    "emoji": "🐟",
+    "tags": []
+  },
+  {
+    "id": "yt_YqoNNjHXcZQ",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "タラのフライ",
+    "desc": "当て塩とお酒のひと手間で臭みを抜きふっくらサクサクに仕上げるタラのフライ",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/YqoNNjHXcZQ/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=YqoNNjHXcZQ",
+    "source_url": "https://www.youtube.com/watch?v=YqoNNjHXcZQ",
+    "ingredients": [
+      {
+        "name": "タラの切り身",
+        "amount": "2切れ"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "溶き卵",
+        "amount": "1/2個分"
+      },
+      {
+        "name": "パン粉",
+        "amount": "適量"
+      },
+      {
+        "name": "揚げ油",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "タラの切り身に塩を振ってしばらく置き、出てきた水分をキッチンペーパーで拭き取る",
+      "タラの両面に酒を振って臭みを抑え、再度水気をしっかりと拭き取る",
+      "薄力粉、溶き卵、パン粉の順に衣をしっかりとつける",
+      "170度に熱した揚げ油に入れ、きつね色になるまでカラッと揚げて油を切る"
+    ],
+    "tips": "揚げる前に塩と酒で水分と臭みをしっかり抜くことで、魚特有の臭みが消えて驚くほど美味しく仕上がります",
+    "emoji": "🐟",
+    "tags": []
+  },
+  {
+    "id": "yt_QKhiSp6IVV4",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ウオゼの煮付け",
+    "desc": "ふっくら食感と甘辛い煮汁がご飯に合う絶品の魚の煮付け",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/QKhiSp6IVV4/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=QKhiSp6IVV4",
+    "source_url": "https://www.youtube.com/watch?v=QKhiSp6IVV4",
+    "ingredients": [
+      {
+        "name": "ウオゼ",
+        "amount": "2尾"
+      },
+      {
+        "name": "生姜",
+        "amount": "1かけ"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "200ml"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ2"
+      }
+    ],
+    "steps": [
+      "ウオゼのウロコや内臓を取り除き、臭みを抑えるための下処理をしてから包丁を入れる",
+      "鍋に[A]を合わせて火にかけ、スライスした生姜を入れる",
+      "煮汁が沸騰したらウオゼを並べ入れ、落し蓋をして中火で煮る",
+      "スプーンで煮汁を回しかけながら、身にしっかりと味をしみ込ませる"
+    ],
+    "tips": "魚を入れる前に煮汁をしっかりと沸騰させ、落し蓋をすることで煮崩れを防ぎ美味しく仕上がります",
+    "emoji": "🐟",
+    "tags": []
+  },
+  {
+    "id": "yt_IjCdhH6TTiQ",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "牛肉と野菜のオイスターソース炒め",
+    "desc": "牛肉とたっぷり野菜をオイスターソースで炒めたジューシーな一品",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/IjCdhH6TTiQ/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=IjCdhH6TTiQ",
+    "source_url": "https://www.youtube.com/watch?v=IjCdhH6TTiQ",
+    "ingredients": [
+      {
+        "name": "牛肉こま切れ",
+        "amount": "200g"
+      },
+      {
+        "name": "玉葱",
+        "amount": "2/3個"
+      },
+      {
+        "name": "人参",
+        "amount": "1/3本"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "2〜3個"
+      },
+      {
+        "name": "キャベツ",
+        "amount": "200g"
+      },
+      {
+        "name": "[A] オイスターソース",
+        "amount": "大さじ4"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "小さじ2/3"
+      }
+    ],
+    "steps": [
+      "一口大に切った野菜と牛肉をフライパンで炒める",
+      "[A]を混ぜ合わせておく",
+      "具材に火が通ったら[A]を加えて全体に絡めながら炒め合わせる"
+    ],
+    "tips": "野菜は火の通りにくいものから順に炒めると食感が良くなります",
+    "emoji": "🥩",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_GbL_xhTzAq0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ぶりの生姜照り煮",
+    "desc": "塩と酒で臭みを取りふっくら上品に仕上げるぶりの生姜照り煮",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/GbL_xhTzAq0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=GbL_xhTzAq0",
+    "source_url": "https://www.youtube.com/watch?v=GbL_xhTzAq0",
+    "ingredients": [
+      {
+        "name": "ぶり",
+        "amount": "2切れ"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "料理酒",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 料理酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] チューブの生姜",
+        "amount": "2cm"
+      }
+    ],
+    "steps": [
+      "ぶりは一口大に切り、キッチンペーパーの上で両面に塩と料理酒をふって少しおく",
+      "[A]の合わせ調味料を用意しておく",
+      "フライパンにホイルを敷き、ぶりを並べて両面を軽く焼く",
+      "[A]とぶりが浸るくらいの水を加え、煮詰まるまで煮て照りをつける"
+    ],
+    "tips": "塩と酒で下処理をすることで魚の臭みが抜け、ふっくらとした上品な仕上がりになります",
+    "emoji": "🐟",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_6PNHEn9ZEAE",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豚バラ肉の大葉チーズ巻き",
+    "desc": "大葉とチーズを豚バラで巻いて香ばしく焼いた絶品おかず",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/6PNHEn9ZEAE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=6PNHEn9ZEAE",
+    "source_url": "https://www.youtube.com/watch?v=6PNHEn9ZEAE",
+    "ingredients": [
+      {
+        "name": "豚バラスライス",
+        "amount": "200g"
+      },
+      {
+        "name": "大葉",
+        "amount": "6枚"
+      },
+      {
+        "name": "スライスチーズ",
+        "amount": "3枚"
+      },
+      {
+        "name": "片栗粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 料理酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 濃口醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] おろしにんにく",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "豚バラスライスを広げて大葉とチーズをのせ、クルクルと巻き上げる",
+      "全体に片栗粉を薄くまぶす",
+      "フライパンで豚肉の巻き終わりを下にして焼き、全体に焼き色をつける",
+      "[A]を加えて煮絡め、とろみがついたら火を止める"
+    ],
+    "tips": "豚肉を巻くときはきつめに巻くとチーズが溶け出しにくくなります",
+    "emoji": "豚",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_E57YPDDlwgw",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豚こまと豆腐の肉豆腐",
+    "desc": "豚こまと豆腐を香ばしく焼き上げて旨味を閉じ込めた絶品肉豆腐",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/E57YPDDlwgw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=E57YPDDlwgw",
+    "source_url": "https://www.youtube.com/watch?v=E57YPDDlwgw",
+    "ingredients": [
+      {
+        "name": "豚こま切れ肉",
+        "amount": "150g"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] ごま油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "木綿豆腐",
+        "amount": "1パック(250g)"
+      },
+      {
+        "name": "片栗粉(豆腐用)",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "しらたき",
+        "amount": "150g"
+      },
+      {
+        "name": "長ねぎ",
+        "amount": "2/3本"
+      },
+      {
+        "name": "[B] 水",
+        "amount": "200cc"
+      },
+      {
+        "name": "[B] 醤油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[B] みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[B] 砂糖",
+        "amount": "大さじ2/3"
+      },
+      {
+        "name": "[B] 生姜チューブ",
+        "amount": "3g"
+      },
+      {
+        "name": "[B] 唐辛子",
+        "amount": "少々"
+      },
+      {
+        "name": "[B] かつお節",
+        "amount": "1パック(1.5g)"
+      }
+    ],
+    "steps": [
+      "豚こま肉に[A]を揉み込み、木綿豆腐は食べやすい大きさに切って片栗粉をまぶす",
+      "フライパンにごま油を熱し、豚肉と豆腐の表面をこんがりと焼き色がつくまで焼いて一度取り出す",
+      "同じフライパンにしらたきと斜め切りにした長ねぎを炒め、[B]を加えて煮立てる",
+      "お肉と豆腐を戻し入れ、弱火で汁気が少なくなるまで煮詰める"
+    ],
+    "tips": "豚こま肉と豆腐に片栗粉をまぶして表面を香ばしく焼くことで、煮崩れを防ぎタレがよく絡みます",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_rM6Q__HIfj8",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豚肩ロースの白ワイン蒸し煮",
+    "desc": "白ワインとハーブでじっくり煮込み箸で切れるほどやわらかく仕上げる絶品料理",
+    "category": "主菜",
+    "time": 45,
+    "image_url": "https://i.ytimg.com/vi/rM6Q__HIfj8/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=rM6Q__HIfj8",
+    "source_url": "https://www.youtube.com/watch?v=rM6Q__HIfj8",
+    "ingredients": [
+      {
+        "name": "豚肩ロース塊肉",
+        "amount": "400g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "2個"
+      },
+      {
+        "name": "ニンニク",
+        "amount": "2かけ"
+      },
+      {
+        "name": "白ワイン",
+        "amount": "100cc"
+      },
+      {
+        "name": "水",
+        "amount": "300〜400cc"
+      },
+      {
+        "name": "乾燥タイム",
+        "amount": "適量"
+      },
+      {
+        "name": "ローズマリー",
+        "amount": "適量"
+      },
+      {
+        "name": "ローリエ",
+        "amount": "2枚"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] 豚肉の煮汁",
+        "amount": "300cc"
+      },
+      {
+        "name": "[A] ディジョンマスタード",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[B] 豚肉の煮汁",
+        "amount": "300cc"
+      },
+      {
+        "name": "[B] アンチョビ",
+        "amount": "2枚"
+      },
+      {
+        "name": "[B] バター",
+        "amount": "30g"
+      },
+      {
+        "name": "パセリみじん切り",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "鍋にオリーブオイルを熱し、塩を振った豚肩ロースとニンニクを入れ、全体にしっかり焼き色をつける",
+      "スライスした玉ねぎ、白ワイン、水、ハーブ類を加え、蓋をして弱火でやわらかくなるまでじっくり蒸し煮にする",
+      "煮汁を取り分け、[A]または[B]の材料を合わせてソースを作り、肉にかけてパセリを散らす"
+    ],
+    "tips": "焼き色をしっかりつけてから蒸し煮にするとソースのコクが変わります",
+    "emoji": "🥩",
+    "tags": []
+  },
+  {
+    "id": "yt_JXiyC2P2OV0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豚肉と厚揚げのすき焼き風",
+    "desc": "食材3つで簡単に作れる甘辛味の節約おかず",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/JXiyC2P2OV0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=JXiyC2P2OV0",
+    "source_url": "https://www.youtube.com/watch?v=JXiyC2P2OV0",
+    "ingredients": [
+      {
+        "name": "豚肩ロース切り落とし肉",
+        "amount": "200g"
+      },
+      {
+        "name": "厚揚げ",
+        "amount": "2枚"
+      },
+      {
+        "name": "長ネギ",
+        "amount": "1/2本"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "150ml"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "片栗粉",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "長ネギを斜め切りにし、厚揚げを食べやすい大きさに切る",
+      "豚肉は食べやすい大きさに切り、片栗粉をまぶす",
+      "フライパンに具材を並べ、[A]を加えて火にかける",
+      "全体に味が馴染むまで煮詰める"
+    ],
+    "tips": "豚肉に片栗粉をまぶすことで、旨味が閉じ込められタレにとろみがついて美味しく仕上がります。",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_16fdJ2p_twA",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豚こまで作る肉じゃが",
+    "desc": "豚こま肉で手軽に作れる王道の絶品肉じゃが",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/16fdJ2p_twA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=16fdJ2p_twA",
+    "source_url": "https://www.youtube.com/watch?v=16fdJ2p_twA",
+    "ingredients": [
+      {
+        "name": "[A] 豚こま肉",
+        "amount": "150g"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "じゃが芋",
+        "amount": "3個（450g）"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1個（200g）"
+      },
+      {
+        "name": "人参",
+        "amount": "1/2個（100g）"
+      },
+      {
+        "name": "生姜",
+        "amount": "5g"
+      },
+      {
+        "name": "[B] 醤油",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[B] みりん",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[B] かつお節",
+        "amount": "1パック（2g）"
+      },
+      {
+        "name": "[B] 水",
+        "amount": "300g"
+      }
+    ],
+    "steps": [
+      "豚こま肉に[A]を揉み込み、じゃが芋、玉ねぎ、人参、生姜を食べやすい大きさに切る",
+      "フライパンに油を熱し、豚こま肉と野菜を炒める",
+      "[B]を加えて沸騰させ、アクを取りながら落とし蓋をして柔らかくなるまで煮込む"
+    ],
+    "tips": "豚肉に片栗粉をまぶすことで旨味が閉じ込められ、煮汁にとろみがついて美味しく仕上がります",
+    "emoji": "🥔",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_IcvZSr6pNnI",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "本格塩煮豚",
+    "desc": "角煮超えの旨みを凝縮した油不要の絶品塩煮豚",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/IcvZSr6pNnI/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=IcvZSr6pNnI",
+    "source_url": "https://www.youtube.com/watch?v=IcvZSr6pNnI",
+    "ingredients": [
+      {
+        "name": "豚ブロック肉",
+        "amount": "300g"
+      },
+      {
+        "name": "長ネギの青い部分",
+        "amount": "1本分"
+      },
+      {
+        "name": "生姜",
+        "amount": "1片"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "400ml"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "鍋に豚ブロック肉、長ネギの青い部分、生姜、[A]を入れて火にかける",
+      "沸騰したらアクを取り除き、蓋をして弱火で煮込む",
+      "豚肉に火が通ったら食べやすい厚さに切る"
+    ],
+    "tips": "弱火でじっくり煮込むことでお肉が柔らかく仕上がります",
+    "emoji": "🥩",
+    "tags": []
+  },
+  {
+    "id": "yt_rEg2JhZDL4E",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "秋刀魚の蒲焼き",
+    "desc": "フライパンで簡単に作れるふっくら香ばしい秋刀魚の蒲焼き",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/rEg2JhZDL4E/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=rEg2JhZDL4E",
+    "source_url": "https://www.youtube.com/watch?v=rEg2JhZDL4E",
+    "ingredients": [
+      {
+        "name": "秋刀魚",
+        "amount": "2尾"
+      },
+      {
+        "name": "片栗粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "秋刀魚の内臓を取り除いて半分に切り、片栗粉を薄くまぶす",
+      "熱したフライパンにサラダ油をひき、秋刀魚の両面に焼き色がつくまで焼く",
+      "[A]を混ぜ合わせて加え、タレを絡めながら照り焼きにする"
+    ],
+    "tips": "秋刀魚に片栗粉をまぶしてから焼くことで、パサつかずふっくらとした仕上がりになります",
+    "emoji": "🐟",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_TFW5kj8bncw",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豚こま肉巻き",
+    "desc": "豚コマ肉でパサつかずボリューム満点に仕上がる絶品肉巻き",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/TFW5kj8bncw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=TFW5kj8bncw",
+    "source_url": "https://www.youtube.com/watch?v=TFW5kj8bncw",
+    "ingredients": [
+      {
+        "name": "豚こま切れ肉",
+        "amount": "200g"
+      },
+      {
+        "name": "片栗粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "豚こま切れ肉に片栗粉をまぶして丸め、食べやすい大きさに成形する",
+      "フライパンにサラダ油を熱し、成形した豚肉を並べて全体に焼き色がつくまで焼く",
+      "[A]を混ぜ合わせて加え、弱火にしてタレが絡むまで煮詰める",
+      "器に盛り付けて仕上げる"
+    ],
+    "tips": "豚こま肉をしっかり丸めて片栗粉をまぶすことでパサつきと型崩れを防ぎます",
+    "emoji": "🥩",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_1-JYRWs0tRg",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "春巻きロールハンバーグ",
+    "desc": "春巻きの皮で巻いて焼いたもちっとジューシーなハンバーグ",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/1-JYRWs0tRg/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=1-JYRWs0tRg",
+    "source_url": "https://www.youtube.com/watch?v=1-JYRWs0tRg",
+    "ingredients": [
+      {
+        "name": "豚ひき肉",
+        "amount": "200g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "白菜",
+        "amount": "200g"
+      },
+      {
+        "name": "絹豆富",
+        "amount": "60g"
+      },
+      {
+        "name": "塩こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "醤油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "春巻きの皮",
+        "amount": "4枚"
+      },
+      {
+        "name": "ごま油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] 味噌",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] すりごま",
+        "amount": "大さじ1.5"
+      }
+    ],
+    "steps": [
+      "ボウルに豚ひき肉、みじん切りにした玉ねぎと白菜、絹豆富、塩こしょう、醤油を入れてよく混ぜ合わせる",
+      "春巻きの皮に肉ダネをのせてくるくると巻き、巻き終わりを水溶き小麦粉などで留める",
+      "フライパンにごま油を熱し、春巻きロールハンバーグの表面がきつね色になるまで焼き上げる",
+      "[A]を加えて全体にからめながら香ばしく焼き上げる"
+    ],
+    "tips": "チーズを加えたり餃子の具にアレンジしても美味しく仕上がります",
+    "emoji": "🌯",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_MfEY2g1pTGM",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "平日5日間のお弁当おかずセット",
+    "desc": "作り置きでサボらず作れる便利な平日お弁当おかず",
+    "category": "時短",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/MfEY2g1pTGM/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=MfEY2g1pTGM",
+    "source_url": "https://www.youtube.com/watch?v=MfEY2g1pTGM",
+    "ingredients": [
+      {
+        "name": "豚肉",
+        "amount": "200g"
+      },
+      {
+        "name": "野菜",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "食材を食べやすい大きさに切る",
+      "フライパンで炒めて火を通す",
+      "味付けをして仕上げる"
+    ],
+    "tips": "休日にまとめて作り置きをしておくと平日の朝がとても楽になります",
+    "emoji": "🍱",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_QRYI-1e6Iro",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "鶏の葱だくレンジ蒸し",
+    "desc": "レンジで簡単調理なのに旨味がたっぷり詰まった一品",
+    "category": "時短",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/QRYI-1e6Iro/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=QRYI-1e6Iro",
+    "source_url": "https://www.youtube.com/watch?v=QRYI-1e6Iro",
+    "ingredients": [
+      {
+        "name": "鶏もも肉",
+        "amount": "1枚"
+      },
+      {
+        "name": "長ねぎ",
+        "amount": "120g"
+      },
+      {
+        "name": "ちぢみ菜",
+        "amount": "1株"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1片"
+      },
+      {
+        "name": "[A] 醤油ポン酢",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] ガラスープの素",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "小ねぎ",
+        "amount": "適量"
+      },
+      {
+        "name": "いりごま",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "耐熱容器に食べやすく切った鶏もも肉、斜め切りにした長ねぎ、ちぢみ菜、すりおろしにんにくを入れる",
+      "[A]の調味料を回しかけてふんわりとラップをかける",
+      "電子レンジで火が通るまで加熱し、仕上げに小ねぎといりごまを散らす"
+    ],
+    "tips": "レンジ加熱の際はふんわりとラップをかけ、鶏肉にしっかり火が通っていることを確認してください。",
+    "emoji": "🍗",
+    "tags": [
+      "レンジだけ",
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_OIru9cDyukk",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "じゃがいもとウインナーのナポリタン炒め",
+    "desc": "子どもも喜ぶ冷めても美味しいお弁当おかず",
+    "category": "副菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/OIru9cDyukk/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=OIru9cDyukk",
+    "source_url": "https://www.youtube.com/watch?v=OIru9cDyukk",
+    "ingredients": [
+      {
+        "name": "じゃがいも",
+        "amount": "3個(450g)"
+      },
+      {
+        "name": "ウインナーソーセージ",
+        "amount": "5本"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "1個"
+      },
+      {
+        "name": "[A] ケチャップ",
+        "amount": "大さじ2杯"
+      },
+      {
+        "name": "[A] ウスターソース",
+        "amount": "小さじ1杯"
+      },
+      {
+        "name": "[A] コンソメ",
+        "amount": "小さじ1杯"
+      },
+      {
+        "name": "バター（有塩）",
+        "amount": "10g"
+      }
+    ],
+    "steps": [
+      "じゃがいもは一口大に切り、ウインナーは斜め切り、ピーマンは細切りにする",
+      "フライパンにバターを熱し、じゃがいもとウインナー、ピーマンを炒める",
+      "[A]を加えて全体に味を絡める"
+    ],
+    "tips": "じゃがいもはあらかじめレンジで少し加熱しておくと炒め時間が短縮できます",
+    "emoji": "🥔",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_8T-cfnCtbIA",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豆腐とえのきの焼きつくね",
+    "desc": "コスパ最強で冷凍保存もできるお弁当にぴったりな焼きつくね",
+    "category": "副菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/8T-cfnCtbIA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=8T-cfnCtbIA",
+    "source_url": "https://www.youtube.com/watch?v=8T-cfnCtbIA",
+    "ingredients": [
+      {
+        "name": "木綿豆腐",
+        "amount": "170g"
+      },
+      {
+        "name": "えのき",
+        "amount": "100g"
+      },
+      {
+        "name": "大葉",
+        "amount": "5枚"
+      },
+      {
+        "name": "カニカマ",
+        "amount": "5本"
+      },
+      {
+        "name": "[A] 鶏ガラスープの素",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "大さじ4"
+      },
+      {
+        "name": "[A] ブラックペッパー",
+        "amount": "適量"
+      },
+      {
+        "name": "油",
+        "amount": "適量"
+      },
+      {
+        "name": "ごま油",
+        "amount": "小さじ2"
+      }
+    ],
+    "steps": [
+      "木綿豆腐は水切りをして、えのきは大葉、カニカマと共に食べやすい大きさに切る",
+      "ボウルに材料と[A]を入れてしっかりと混ぜ合わせる",
+      "フライパンに油を熱し、形を整えたタネを並べて両面をこんがりと焼く",
+      "仕上げにごま油を回し入れて香りづけをする"
+    ],
+    "tips": "豆腐の水切りをしっかり行うことで形が崩れにくくなります",
+    "emoji": "🍢",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_hgX6ILoHc14",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "キャベツと冷凍えのきの塩昆布ごまマヨ和え",
+    "desc": "塩昆布とマヨネーズが絶妙に絡むあと引く味わいの一品",
+    "category": "副菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/hgX6ILoHc14/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=hgX6ILoHc14",
+    "source_url": "https://www.youtube.com/watch?v=hgX6ILoHc14",
+    "ingredients": [
+      {
+        "name": "キャベツ",
+        "amount": "200g"
+      },
+      {
+        "name": "冷凍えのき",
+        "amount": "50g"
+      },
+      {
+        "name": "いりごま",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] 塩昆布",
+        "amount": "7.5g"
+      },
+      {
+        "name": "[A] マヨネーズ",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] めんつゆ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 酢",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "[A] 太白ごま油",
+        "amount": "小さじ1/4"
+      }
+    ],
+    "steps": [
+      "キャベツを洗い、ざく切りにする",
+      "耐熱ボウルにキャベツと冷凍えのきを入れ、ふたをして電子レンジで6分加熱し、一度混ぜてからさらに2分加熱する",
+      "加熱後、キャベツとえのきの水分をしっかり絞る",
+      "ボウルに[A]を入れてよく混ぜ合わせ、水気を絞った野菜と和えていりごまを加える"
+    ],
+    "tips": "加熱後の水分をしっかりと絞ることで味がぼやけず美味しく仕上がります",
+    "emoji": "🥬",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_KtMsO6lqMPE",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "お弁当おかず5品まとめ作り",
+    "desc": "朝の弁当作りがラクになる冷凍ストックおかず",
+    "category": "時短",
+    "time": 60,
+    "image_url": "https://i.ytimg.com/vi/KtMsO6lqMPE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=KtMsO6lqMPE",
+    "source_url": "https://www.youtube.com/watch?v=KtMsO6lqMPE",
+    "ingredients": [
+      {
+        "name": "豚ひき肉",
+        "amount": "200g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "小松菜",
+        "amount": "1束"
+      },
+      {
+        "name": "人参",
+        "amount": "1/2本"
+      },
+      {
+        "name": "ちくわ",
+        "amount": "2本"
+      }
+    ],
+    "steps": [
+      "食材をそれぞれ下ごしらえしてハンバーグや副菜の調理を進める",
+      "卵焼きを焼き、人参のきんぴらと小松菜のおひたしを作る",
+      "ちくわの磯辺焼きを作り、すべての料理を冷ます",
+      "お弁当用のカップに小分けにして冷凍保存する"
+    ],
+    "tips": "冷凍保存する際はしっかりと粗熱を取り、空気が入らないように密閉するのがコツです。",
+    "emoji": "🍱",
+    "tags": []
+  },
+  {
+    "id": "yt_-P2zhK9s-3k",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豆と野菜の食べるミネストローネ",
+    "desc": "たっぷりの豆と野菜を煮込んだ食物繊維とたんぱく質が摂れる一品",
+    "category": "汁物",
+    "time": 25,
+    "image_url": "https://i.ytimg.com/vi/-P2zhK9s-3k/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=-P2zhK9s-3k",
+    "source_url": "https://www.youtube.com/watch?v=-P2zhK9s-3k",
+    "ingredients": [
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "人参",
+        "amount": "1/4本"
+      },
+      {
+        "name": "セロリ",
+        "amount": "1/4本"
+      },
+      {
+        "name": "ミックスビーンズ",
+        "amount": "1缶"
+      },
+      {
+        "name": "トマトピューレ",
+        "amount": "200g"
+      },
+      {
+        "name": "水",
+        "amount": "300ml"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "玉ねぎ、人参、セロリを小さめの角切りにする",
+      "鍋にオリーブオイルを熱し、野菜をしんなりするまで炒める",
+      "トマトピューレ、水、ミックスビーンズを加えて弱火でじっくり煮込む",
+      "塩で味を調えて器に盛り付ける"
+    ],
+    "tips": "野菜を細かく切ることで、煮込み時間が短くなり具材の一体感が出ます。",
+    "emoji": "🍅",
+    "tags": []
+  },
+  {
+    "id": "yt_V7vhjH2KmdQ",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ミートボールのミネストラ",
+    "desc": "野菜と肉のうまみが溶け込んだやさしい味わいのスープ",
+    "category": "汁物",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/V7vhjH2KmdQ/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=V7vhjH2KmdQ",
+    "source_url": "https://www.youtube.com/watch?v=V7vhjH2KmdQ",
+    "ingredients": [
+      {
+        "name": "鶏ひき肉",
+        "amount": "150g"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "小さじ1/3"
+      },
+      {
+        "name": "[A] こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/4個"
+      },
+      {
+        "name": "にんじん",
+        "amount": "40g"
+      },
+      {
+        "name": "キャベツ",
+        "amount": "100g"
+      },
+      {
+        "name": "水",
+        "amount": "400ml"
+      },
+      {
+        "name": "コンソメ",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "ボウルに鶏ひき肉と[A]を入れてよく練り混ぜ、一口大のミートボールに丸める。",
+      "玉ねぎとにんじんは薄切りにし、キャベツは一口大に切る。",
+      "鍋に水とコンソメ、切った野菜を入れて火にかけ、煮立ったらミートボールを加える。",
+      "アクを取りながら中火で約10分煮込み、火を通す。"
+    ],
+    "tips": "ミートボールに片栗粉を加えることで、スープにとろみがつき柔らかく仕上がります。",
+    "emoji": "🥣",
+    "tags": []
+  },
+  {
+    "id": "yt_o3_PF5ITHEk",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "さつまいものポタージュ",
+    "desc": "自動調理ポットで作るなめらかで濃厚な秋のスープ",
+    "category": "汁物",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/o3_PF5ITHEk/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=o3_PF5ITHEk",
+    "source_url": "https://www.youtube.com/watch?v=o3_PF5ITHEk",
+    "ingredients": [
+      {
+        "name": "さつまいも",
+        "amount": "1本"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/4個"
+      },
+      {
+        "name": "牛乳",
+        "amount": "200ml"
+      },
+      {
+        "name": "水",
+        "amount": "150ml"
+      },
+      {
+        "name": "コンソメ",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "さつまいもは皮をむいて一口大に切り、玉ねぎは薄切りにする",
+      "自動調理ポットに材料をすべて入れる",
+      "ポタージュモードを選択してスイッチを入れる"
+    ],
+    "tips": "自動調理ポットを使うことで材料を入れるだけで簡単に本格的なポタージュが作れます",
+    "emoji": "🍠",
+    "tags": []
+  },
+  {
+    "id": "yt_RUmq9_JYaGQ",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "鶏の水炊き",
+    "desc": "骨を割ることで旨味が溶け出す極上の鶏水炊き",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/RUmq9_JYaGQ/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=RUmq9_JYaGQ",
+    "source_url": "https://www.youtube.com/watch?v=RUmq9_JYaGQ",
+    "ingredients": [
+      {
+        "name": "手羽元",
+        "amount": "6本"
+      },
+      {
+        "name": "手羽先",
+        "amount": "6本"
+      },
+      {
+        "name": "水",
+        "amount": "800ml"
+      },
+      {
+        "name": "昆布",
+        "amount": "10g"
+      },
+      {
+        "name": "長ネギ",
+        "amount": "1本"
+      },
+      {
+        "name": "白菜",
+        "amount": "1/4株"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] レモン汁",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "手羽元と手羽先の骨を包丁の背などで叩いて割る",
+      "鍋に水と昆布、鶏肉を入れて火にかけ、アクを取りながら煮込む",
+      "食べやすい大きさに切った野菜を加えて火を通す",
+      "[A]を混ぜ合わせたレモン醤油をつけて食べる"
+    ],
+    "tips": "鶏の骨をあらかじめ割ることでスープに濃厚な旨味が溶け出します",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "yt_puA0KvszJqU",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "玉ねぎ丸ごとスープ",
+    "desc": "煮るだけで玉ねぎが驚くほど甘くとろとろになる絶品スープ",
+    "category": "汁物",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/puA0KvszJqU/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=puA0KvszJqU",
+    "source_url": "https://www.youtube.com/watch?v=puA0KvszJqU",
+    "ingredients": [
+      {
+        "name": "玉ねぎ",
+        "amount": "3個"
+      },
+      {
+        "name": "ウインナー",
+        "amount": "6本"
+      },
+      {
+        "name": "水",
+        "amount": "750ml"
+      },
+      {
+        "name": "固形ブイヨン",
+        "amount": "2個"
+      },
+      {
+        "name": "にんにくチューブ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "コショウ",
+        "amount": "少々"
+      },
+      {
+        "name": "乾燥パセリ",
+        "amount": "お好みで"
+      }
+    ],
+    "steps": [
+      "玉ねぎは皮をむいて上下のヘタを切り落とし、十字に切れ込みを入れる",
+      "鍋に玉ねぎ、ウインナー、水、固形ブイヨン、にんにくチューブ、塩、コショウを入れて火にかける",
+      "沸騰したら弱火にし、玉ねぎがとろとろになるまでじっくり煮込む",
+      "器に盛り付け、お好みで乾燥パセリを散らす"
+    ],
+    "tips": "玉ねぎに十字の切れ込みを入れておくことで、火が通りやすく味が染み込みやすくなります",
+    "emoji": "🧅",
+    "tags": []
+  },
+  {
+    "id": "yt_KFVgwp7ixOw",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "白菜ちゃんぽんスープ",
+    "desc": "炒めて煮るだけで簡単に作れる野菜たっぷりの具沢山スープ",
+    "category": "汁物",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/KFVgwp7ixOw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=KFVgwp7ixOw",
+    "source_url": "https://www.youtube.com/watch?v=KFVgwp7ixOw",
+    "ingredients": [
+      {
+        "name": "豚バラ薄切り肉",
+        "amount": "80g"
+      },
+      {
+        "name": "白菜",
+        "amount": "200g"
+      },
+      {
+        "name": "もやし",
+        "amount": "100g"
+      },
+      {
+        "name": "にんじん",
+        "amount": "30g"
+      },
+      {
+        "name": "コーン",
+        "amount": "30g"
+      },
+      {
+        "name": "かまぼこ",
+        "amount": "30g"
+      },
+      {
+        "name": "水",
+        "amount": "400ml"
+      },
+      {
+        "name": "牛乳",
+        "amount": "130ml"
+      },
+      {
+        "name": "[A] 鶏ガラスープの素",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] にんにくチューブ",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] 生姜チューブ",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "ごま油",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "豚バラ肉と野菜を食べやすい大きさに切る",
+      "鍋にごま油を熱し、豚バラ肉とにんじん、白菜の芯の部分を炒める",
+      "残りの白菜の葉ともやしを加えてさらに炒める",
+      "水と[A]を加えて沸騰させ、具材に火が通ったら牛乳とかまぼこ、コーンを加える"
+    ],
+    "tips": "牛乳を加えた後は沸騰させすぎないようにすると分離せず美味しく仕上がります",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_HirzL_j-JzE",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "あんかけスープ",
+    "desc": "具だくさんで体が温まる超簡単あんかけスープ",
+    "category": "汁物",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/HirzL_j-JzE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=HirzL_j-JzE",
+    "source_url": "https://www.youtube.com/watch?v=HirzL_j-JzE",
+    "ingredients": [
+      {
+        "name": "豆腐",
+        "amount": "130g"
+      },
+      {
+        "name": "カニカマ",
+        "amount": "65g"
+      },
+      {
+        "name": "しいたけ",
+        "amount": "2/3個"
+      },
+      {
+        "name": "長ネギ",
+        "amount": "1/3本"
+      },
+      {
+        "name": "ニラ",
+        "amount": "1/6束"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      },
+      {
+        "name": "ザーサイ",
+        "amount": "適量"
+      },
+      {
+        "name": "鶏ガラスープ顆粒",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "にんにくオイル",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "しょうゆ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "酒",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "水溶き片栗粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "おろししょうが",
+        "amount": "小さじ2/3"
+      },
+      {
+        "name": "水",
+        "amount": "400ml"
+      }
+    ],
+    "steps": [
+      "フライパンににんにくオイルとオリーブオイルを熱し、しいたけ、長ネギ、カニカマを焼く",
+      "焼き色がついたら水、豆腐、酒、しょうゆ、鶏ガラスープを加える",
+      "沸騰してひと煮立ちしたら溶き卵を回し入れ、水溶き片栗粉でとろみをつける",
+      "おろししょうがを加えて火を止め、器に盛ってザーサイを散らす"
+    ],
+    "tips": "具材を軽く炒めてから煮込むことで香ばしさと旨味がアップします",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_O63aqR5AnjI",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "福岡の人気ラーメン店風豚骨鍋",
+    "desc": "市販のスープを活用して名店の味を自宅で手軽に再現する濃厚な豚骨鍋",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/O63aqR5AnjI/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=O63aqR5AnjI",
+    "source_url": "https://www.youtube.com/watch?v=O63aqR5AnjI",
+    "ingredients": [
+      {
+        "name": "豚骨鍋スープ",
+        "amount": "1袋"
+      },
+      {
+        "name": "豚肉",
+        "amount": "200g"
+      },
+      {
+        "name": "キャベツ",
+        "amount": "1/4個"
+      },
+      {
+        "name": "もやし",
+        "amount": "1袋"
+      },
+      {
+        "name": "ニラ",
+        "amount": "1束"
+      },
+      {
+        "name": "中華麺",
+        "amount": "1玉"
+      }
+    ],
+    "steps": [
+      "鍋に豚骨鍋スープを入れて火にかけて沸騰させる",
+      "食べやすい大きさに切った豚肉と野菜を加える",
+      "具材に火が通ったらお好みで中華麺を投入して煮込む"
+    ],
+    "tips": "締めに中華麺を入れるとスープの旨味を最後まで味わえます",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "yt_D_IFQbG_hq4",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "もちもち大根すいとん汁",
+    "desc": "大根おろしを混ぜて作るお餅みたいにもっちもちなすいとん汁",
+    "category": "汁物",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/D_IFQbG_hq4/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=D_IFQbG_hq4",
+    "source_url": "https://www.youtube.com/watch?v=D_IFQbG_hq4",
+    "ingredients": [
+      {
+        "name": "大根",
+        "amount": "100g"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "60g"
+      },
+      {
+        "name": "塩",
+        "amount": "ひとつまみ"
+      },
+      {
+        "name": "ごぼう",
+        "amount": "1/2本(80g)"
+      },
+      {
+        "name": "人参",
+        "amount": "1/4本(50g)"
+      },
+      {
+        "name": "しめじ",
+        "amount": "1/2房(100g)"
+      },
+      {
+        "name": "白菜",
+        "amount": "100g"
+      },
+      {
+        "name": "豚こま切れ肉",
+        "amount": "100g"
+      },
+      {
+        "name": "水",
+        "amount": "600ml"
+      },
+      {
+        "name": "だしの素",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 味噌",
+        "amount": "大さじ2"
+      }
+    ],
+    "steps": [
+      "大根をすりおろし、薄力粉と塩を混ぜ合わせてすいとんの生地を作る",
+      "ごぼう、人参、しめじ、白菜、豚こま切れ肉を食べやすい大きさに切る",
+      "鍋に水とだしの素を入れて火を掛け、具材を煮込む",
+      "生地をスプーンなどですくいながら鍋に落とし入れ、火を通す",
+      "[A]を加えて味を調え、全体に火が通ったら仕上げる"
+    ],
+    "tips": "すいとんの生地は柔らかめですが、スプーンですくって落とすと簡単にもっちり美味しく仕上がります",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "yt_TDE5cSzqYt8",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "じゃがいものクリームポタージュ",
+    "desc": "じゃがいもと牛乳だけで作る超とろとろの絶品ポタージュスープ",
+    "category": "汁物",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/TDE5cSzqYt8/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=TDE5cSzqYt8",
+    "source_url": "https://www.youtube.com/watch?v=TDE5cSzqYt8",
+    "ingredients": [
+      {
+        "name": "じゃがいも",
+        "amount": "1個(100g)"
+      },
+      {
+        "name": "牛乳",
+        "amount": "450〜500ml"
+      },
+      {
+        "name": "バター",
+        "amount": "2かけ(16〜20g)"
+      },
+      {
+        "name": "顆粒コンソメ",
+        "amount": "小さじ1/3"
+      },
+      {
+        "name": "塩",
+        "amount": "ひとつまみ(1g)"
+      },
+      {
+        "name": "胡椒",
+        "amount": "2振り"
+      },
+      {
+        "name": "パセリ",
+        "amount": "好みで"
+      }
+    ],
+    "steps": [
+      "じゃがいもの皮を剥き、薄切りにする",
+      "耐熱容器にじゃがいもとひたひたの水を入れてレンジで柔らかくなるまで加熱し、水気を切る",
+      "鍋にじゃがいもと牛乳、バター、顆粒コンソメ、塩、胡椒を加えて加熱する",
+      "じゃがいもを潰しながら混ぜ合わせ、器に盛って好みでパセリを散らす"
+    ],
+    "tips": "必ず熱いうちにお召し上がりください。冷めると固まりますが、水分を足して温め直せばとろみが戻ります。",
+    "emoji": "🥣",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_Sc842JqoNLY",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "中華スープ",
+    "desc": "味覇とネギで作る格別な味わいの中華スープ",
+    "category": "汁物",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/Sc842JqoNLY/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=Sc842JqoNLY",
+    "source_url": "https://www.youtube.com/watch?v=Sc842JqoNLY",
+    "ingredients": [
+      {
+        "name": "長ネギ",
+        "amount": "1本"
+      },
+      {
+        "name": "[A] 味覇",
+        "amount": "5g"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "お湯",
+        "amount": "400ml"
+      }
+    ],
+    "steps": [
+      "長ネギを細かく刻む",
+      "器に[A]を入れ、お湯を注いでよく混ぜ合わせる",
+      "刻んだネギをたっぷり加える"
+    ],
+    "tips": "ネギは多めに入れることで風味が増し料亭のような味わいに近づきます",
+    "emoji": "🍲",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_F2S2NU8CUYw",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "テンジャンチゲ",
+    "desc": "濃厚な味噌の風味とピリ辛がクセになる韓国味噌汁",
+    "category": "汁物",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/F2S2NU8CUYw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=F2S2NU8CUYw",
+    "source_url": "https://www.youtube.com/watch?v=F2S2NU8CUYw",
+    "ingredients": [
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "ズッキーニ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "えのきたけ",
+        "amount": "1束"
+      },
+      {
+        "name": "木綿豆腐",
+        "amount": "150g"
+      },
+      {
+        "name": "[A] テンジャン",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] コチュジャン",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] おろしニンニク",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] サラダ油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "ダシダ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "水",
+        "amount": "500ml"
+      },
+      {
+        "name": "ネギカット",
+        "amount": "少々"
+      }
+    ],
+    "steps": [
+      "玉ねぎ、ズッキーニ、えのき、豆腐を食べやすい大きさに切る",
+      "鍋に[A]を入れて弱火で焦げないようにゆっくり炒める",
+      "味噌が鍋底にくっつき始めたら、水とダシダを注いでよく溶かして沸騰させる",
+      "切っておいた材料をすべて入れて、野菜が柔らかくなるまで煮る"
+    ],
+    "tips": "味噌をあらかじめ油で炒めることで香ばしさとコクが増します。辛さを足したい時は唐辛子粉を少々加えてください。",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "yt_c5meV32BKfA",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "牛テールスープ",
+    "desc": "うま味がすごい義母直伝の絶品牛テールスープ",
+    "category": "汁物",
+    "time": 120,
+    "image_url": "https://i.ytimg.com/vi/c5meV32BKfA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=c5meV32BKfA",
+    "source_url": "https://www.youtube.com/watch?v=c5meV32BKfA",
+    "ingredients": [
+      {
+        "name": "牛テール",
+        "amount": "適量"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1玉"
+      },
+      {
+        "name": "にんじん",
+        "amount": "1本"
+      },
+      {
+        "name": "しょうが",
+        "amount": "大1個"
+      },
+      {
+        "name": "セロリ",
+        "amount": "2本"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1個"
+      },
+      {
+        "name": "水",
+        "amount": "適量"
+      },
+      {
+        "name": "マギーブイヨン",
+        "amount": "2〜3個"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      },
+      {
+        "name": "ブラックペッパー",
+        "amount": "適量"
+      },
+      {
+        "name": "大葉",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "セロリはタコ糸で縛り、にんにくはお茶パックに詰める",
+      "寸胴鍋に水とすべての材料を入れてじっくり煮込む",
+      "マギーブイヨンと塩で味を調える",
+      "器に盛り付けブラックペッパーと大葉をトッピングする"
+    ],
+    "tips": "時間はかかりますがじっくり煮込むことで牛テールのうま味が最大限に引き出されます",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "yt_tycLQwaj7tA",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "コーンスープ",
+    "desc": "材料を入れて待つだけで作れる濃厚なコーンスープ",
+    "category": "汁物",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/tycLQwaj7tA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=tycLQwaj7tA",
+    "source_url": "https://www.youtube.com/watch?v=tycLQwaj7tA",
+    "ingredients": [
+      {
+        "name": "コーン",
+        "amount": "100g"
+      },
+      {
+        "name": "牛乳",
+        "amount": "200ml"
+      },
+      {
+        "name": "バター",
+        "amount": "10g"
+      },
+      {
+        "name": "水",
+        "amount": "100ml"
+      },
+      {
+        "name": "しお",
+        "amount": "小さじ1/4"
+      }
+    ],
+    "steps": [
+      "スープメーカーにコーンと水を入れる",
+      "牛乳とバターとしおを加える",
+      "スイッチを入れて加熱調理する"
+    ],
+    "tips": "スープメーカーを使うことで火加減の調整不要で簡単に滑らかなスープが作れます",
+    "emoji": "🌽",
+    "tags": []
+  },
+  {
+    "id": "yt__j44yZU5HwI",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "奇跡の中華そば",
+    "desc": "たった3分で作れるだし香る絶品醤油らーめん",
+    "category": "ご飯・麺",
+    "time": 3,
+    "image_url": "https://i.ytimg.com/vi/_j44yZU5HwI/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=_j44yZU5HwI",
+    "source_url": "https://www.youtube.com/watch?v=_j44yZU5HwI",
+    "ingredients": [
+      {
+        "name": "生麺",
+        "amount": "240〜300g"
+      },
+      {
+        "name": "[A] 鶏ガラ",
+        "amount": "小さじ4"
+      },
+      {
+        "name": "[A] ほんだし",
+        "amount": "小さじ1強"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] ハイミー",
+        "amount": "10振り"
+      },
+      {
+        "name": "[A] 胡椒",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] かつお節",
+        "amount": "4g"
+      },
+      {
+        "name": "ネギ",
+        "amount": "40g"
+      },
+      {
+        "name": "熱湯",
+        "amount": "1000〜1200ml"
+      }
+    ],
+    "steps": [
+      "丼に[A]の材料をすべて入れる",
+      "熱湯を注いでスープを作る",
+      "別の鍋で生麺を指定時間茹でる",
+      "茹で上がった麺をスープに入れ、刻みネギをトッピングする"
+    ],
+    "tips": "油は太白ごま油のほか米油やラードでも美味しく仕上がります",
+    "emoji": "🍜",
+    "tags": []
+  },
+  {
+    "id": "yt_HMi4iIlZOIU",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "白菜と豆腐の炒め煮",
+    "desc": "こんがり焼いた豆腐と白菜のとろとろ煮",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/HMi4iIlZOIU/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=HMi4iIlZOIU",
+    "source_url": "https://www.youtube.com/watch?v=HMi4iIlZOIU",
+    "ingredients": [
+      {
+        "name": "白菜",
+        "amount": "350g"
+      },
+      {
+        "name": "木綿豆腐",
+        "amount": "1丁"
+      },
+      {
+        "name": "生姜",
+        "amount": "5枚"
+      },
+      {
+        "name": "油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "塩",
+        "amount": "ひとつまみ"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "100cc"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1/3"
+      },
+      {
+        "name": "[A] 鶏がらスープ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 胡椒",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] お酒",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] オイスターソース",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] ごま油",
+        "amount": "少々"
+      }
+    ],
+    "steps": [
+      "フライパンに油を熱し、木綿豆腐と生姜を焼く",
+      "白菜を加えて塩をふり、しんなりするまで炒め合わせる",
+      "[A]を混ぜ合わせてから回し入れ、とろみがつくまで煮込む"
+    ],
+    "tips": "豆腐は両面にこんがりと焼き色をつけると香ばしく仕上がります。",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_zb997jIelBs",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "中華煮卵",
+    "desc": "お酢とにんにくで漬け込む絶品の中華煮卵",
+    "category": "副菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/zb997jIelBs/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=zb997jIelBs",
+    "source_url": "https://www.youtube.com/watch?v=zb997jIelBs",
+    "ingredients": [
+      {
+        "name": "卵",
+        "amount": "6個"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 酢",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 鶏ガラスープの素",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] ニンニク",
+        "amount": "2かけ"
+      }
+    ],
+    "steps": [
+      "沸騰したお湯に冷蔵庫から出した卵を入れ、8分茹でてから氷水でしっかり冷やす",
+      "[A]の材料をボウルで混ぜ合わせて漬けダレを作る",
+      "茹でた卵の殻にヒビを入れ、水をかけながらツルッとむく",
+      "ジップロックに水気を拭いた卵と[A]を入れて空気を抜き、冷蔵庫で一晩漬ける"
+    ],
+    "tips": "茹で上がった卵を氷水でしっかり冷やし、ヒビの隙間に水を当てながらむくと綺麗に殻が剥けます",
+    "emoji": "🍳",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_W97MQH0F0bE",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "白菜と卵のうま煮炒め",
+    "desc": "まろやかな卵にとろみのある旨味が絡む絶品おかず",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/W97MQH0F0bE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=W97MQH0F0bE",
+    "source_url": "https://www.youtube.com/watch?v=W97MQH0F0bE",
+    "ingredients": [
+      {
+        "name": "白菜",
+        "amount": "240g"
+      },
+      {
+        "name": "にんにく",
+        "amount": "2カケ"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "ごま油",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "100cc"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] 胡椒",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] 鶏がらスープ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] お酒",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] オイスターソース",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[B] 水",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[B] 片栗粉",
+        "amount": "大さじ1/2"
+      }
+    ],
+    "steps": [
+      "フライパンに油を熱し、溶き卵を軽く炒めて一度取り出す",
+      "刻んだにんにくと白菜を炒め、[A]を加えて煮立てる",
+      "[B]の水溶き片栗粉を回し入れてとろみをつける",
+      "取り出していた卵を戻し入れ、ごま油を回しかけて仕上げる"
+    ],
+    "tips": "卵は完全に火を通しすぎず、ふんわりとした状態で一度取り出すと食感が良くなります",
+    "emoji": "🍳",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_3ZcE54iHQpQ",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "するする卵スープ",
+    "desc": "感動のなめらか食感を楽しめる絶品中華風茶碗蒸し",
+    "category": "汁物",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/3ZcE54iHQpQ/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=3ZcE54iHQpQ",
+    "source_url": "https://www.youtube.com/watch?v=3ZcE54iHQpQ",
+    "ingredients": [
+      {
+        "name": "鶏＆豚ひき肉のスープ",
+        "amount": "200ml"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      },
+      {
+        "name": "塩",
+        "amount": "小1/3強"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小1/2"
+      },
+      {
+        "name": "[A] 胡麻油",
+        "amount": "小1"
+      }
+    ],
+    "steps": [
+      "スープに塩を加えて溶かし、溶き卵を合わせて混ぜてから網で濾す",
+      "器に分けてアルミホイルでふたをし、蒸気の上がったせいろに入れて約8分蒸す",
+      "[A]の醤油と胡麻油を合わせて醤麻油を作る",
+      "せいろからスープを取り出し、醤麻油少々を垂らして仕上げる"
+    ],
+    "tips": "スープを網で濾すことで、なめらかな口当たりに仕上がります",
+    "emoji": "🥣",
+    "tags": []
+  },
+  {
+    "id": "yt_ivIsIxaXR8o",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ふんわり卵スープ",
+    "desc": "黄金色に輝く口当たりなめらかな絶品中華風卵スープ",
+    "category": "汁物",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/ivIsIxaXR8o/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=ivIsIxaXR8o",
+    "source_url": "https://www.youtube.com/watch?v=ivIsIxaXR8o",
+    "ingredients": [
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "水",
+        "amount": "400ml"
+      },
+      {
+        "name": "[A] 鶏がらスープの素",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "ひとつまみ"
+      },
+      {
+        "name": "水溶き片栗粉",
+        "amount": "適量"
+      },
+      {
+        "name": "ごま油",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "鍋に水と[A]を入れて火にかけ、沸騰させる",
+      "水溶き片栗粉を回し入れてとろみをつける",
+      "溶き卵を細長く円を描くように流し入れる",
+      "卵がふんわりと浮かんできたらごま油を回し入れて火を止める"
+    ],
+    "tips": "スープにとろみをつけてから卵を加えることで、ふんわりと綺麗な仕上がりになります",
+    "emoji": "🥣",
+    "tags": []
+  },
+  {
+    "id": "yt_W58BcPz-8Uc",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "中華風かきたまスープ",
+    "desc": "優しい舌触りと旨味が広がるあつあつの絶品中華スープ",
+    "category": "汁物",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/W58BcPz-8Uc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=W58BcPz-8Uc",
+    "source_url": "https://www.youtube.com/watch?v=W58BcPz-8Uc",
+    "ingredients": [
+      {
+        "name": "水",
+        "amount": "400ml"
+      },
+      {
+        "name": "酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "鶏がらスープの素",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      },
+      {
+        "name": "長ねぎ",
+        "amount": "3cm"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "ごま油",
+        "amount": "適量"
+      },
+      {
+        "name": "黒こしょう",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "長ねぎをみじん切りにし、ボウルに卵を割り入れて溶きほぐす",
+      "鍋に水、酒、鶏がらスープの素を入れて中火にかけ、沸騰させる",
+      "[A]を混ぜ合わせてスープに回し入れ、よく混ぜてとろみをつけたら一度火を止める",
+      "再び火をつけ、沸騰したら溶き卵をそっと回し入れてふんわりと仕上げる"
+    ],
+    "tips": "片栗粉で先にとろみをつけてから卵を加えることで、ふわっときれいに仕上がります",
+    "emoji": "🥣",
+    "tags": []
+  },
+  {
+    "id": "yt_Ju_dZ6RCaDA",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豆腐グラタン",
+    "desc": "豆腐をホワイトソースに見立てたヘルシーで罪悪感のないグラタン",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/Ju_dZ6RCaDA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=Ju_dZ6RCaDA",
+    "source_url": "https://www.youtube.com/watch?v=Ju_dZ6RCaDA",
+    "ingredients": [
+      {
+        "name": "木綿豆腐",
+        "amount": "1丁"
+      },
+      {
+        "name": "ベーコン",
+        "amount": "40g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "しめじ",
+        "amount": "1/2パック"
+      },
+      {
+        "name": "[A] バター",
+        "amount": "15g"
+      },
+      {
+        "name": "[A] 薄力粉",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "[A] コンソメ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 牛乳",
+        "amount": "150ml"
+      },
+      {
+        "name": "ピザ用チーズ",
+        "amount": "適量"
+      },
+      {
+        "name": "パセリ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "フライパンで食べやすい大きさに切った玉ねぎ、しめじ、ベーコンを炒める",
+      "火を止め、水切りした木綿豆腐と[A]を加えてよく混ぜ合わせる",
+      "全体にとろみがつくまで弱火で加熱しながら混ぜ合わせる",
+      "耐熱皿に移してピザ用チーズをのせ、トースターで焼き目をつける"
+    ],
+    "tips": "豆腐はしっかりと水切りをしなくても、[A]の材料と一緒に混ぜ合わせることでなめらかなホワイトソース状に仕上がります。",
+    "emoji": "🧀",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_oPZgCBdGbRo",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "じゃがいもとチーズの悪魔グラタン",
+    "desc": "じゃがいもとチーズをたっぷり使った濃厚な絶品マッケンチーズグラタン",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/oPZgCBdGbRo/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=oPZgCBdGbRo",
+    "source_url": "https://www.youtube.com/watch?v=oPZgCBdGbRo",
+    "ingredients": [
+      {
+        "name": "じゃがいも",
+        "amount": "250g"
+      },
+      {
+        "name": "無塩バター",
+        "amount": "25g"
+      },
+      {
+        "name": "牛乳",
+        "amount": "250cc"
+      },
+      {
+        "name": "生クリーム",
+        "amount": "100cc"
+      },
+      {
+        "name": "チェダーチーズ",
+        "amount": "75g"
+      },
+      {
+        "name": "モッツァレラチーズ",
+        "amount": "100g"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "ブラックペッパー",
+        "amount": "少々"
+      },
+      {
+        "name": "マカロニ",
+        "amount": "125g"
+      }
+    ],
+    "steps": [
+      "じゃがいもの皮をむいて2〜3cm幅に切り、柔らかくなるまで茹でて裏ごしする",
+      "無塩バター、温めた牛乳、生クリームを数回に分けて混ぜ合わせる",
+      "マカロニを指定時間通りに茹でてお湯を切る",
+      "マカロニとじゃがいものピューレを合わせ、チェダーチーズを加えて溶かす"
+    ],
+    "tips": "牛乳と生クリームは温めてから少しずつ加えることで分離せず滑らかに仕上がります",
+    "emoji": "🧀",
+    "tags": []
+  },
+  {
+    "id": "yt_9oamXSWYBYM",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "えびドリア",
+    "desc": "ぷりぷりのえびととろ〜りチーズがおいしいクリーミーなドリア",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/9oamXSWYBYM/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=9oamXSWYBYM",
+    "source_url": "https://www.youtube.com/watch?v=9oamXSWYBYM",
+    "ingredients": [
+      {
+        "name": "むきえび",
+        "amount": "150g"
+      },
+      {
+        "name": "しめじ",
+        "amount": "100g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "50g"
+      },
+      {
+        "name": "バター（有塩）",
+        "amount": "20g"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "牛乳",
+        "amount": "200cc"
+      },
+      {
+        "name": "味付塩こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "コンソメ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "ごはん",
+        "amount": "400g"
+      },
+      {
+        "name": "バター（有塩）",
+        "amount": "10g"
+      },
+      {
+        "name": "味付塩こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "とろけるチーズ",
+        "amount": "30g"
+      },
+      {
+        "name": "ドライパセリ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "フライパンにバターを溶かし、薄切りにした玉ねぎを弱火で炒める",
+      "透明になったらむきえびとしめじを加えてさっと炒める",
+      "薄力粉を加えて粉気がなくなるまで馴染ませ、牛乳を少しずつ加えながらよく混ぜる",
+      "味付塩こしょうとコンソメを加えてとろみが出るまで煮る",
+      "バターと塩こしょうを混ぜたごはんにかけ、チーズをのせて焼く"
+    ],
+    "tips": "牛乳は少しずつ加え、ダマにならないようその都度よく混ぜるのがポイントです",
+    "emoji": "🦐",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_oyCfMFVV1b0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "マカロニグラタン",
+    "desc": "ホワイトソースをたっぷり使った熱々で濃厚な絶品グラタン",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/oyCfMFVV1b0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=oyCfMFVV1b0",
+    "source_url": "https://www.youtube.com/watch?v=oyCfMFVV1b0",
+    "ingredients": [
+      {
+        "name": "マカロニ",
+        "amount": "100g"
+      },
+      {
+        "name": "鶏肉",
+        "amount": "150g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "バター",
+        "amount": "30g"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "牛乳",
+        "amount": "400ml"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] コショウ",
+        "amount": "少々"
+      },
+      {
+        "name": "ピザ用チーズ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "マカロニを茹で、鶏肉と玉ねぎを一口大に切る",
+      "フライパンにバターを熱し、鶏肉と玉ねぎを炒める",
+      "薄力粉を加えて粉っぽさがなくなるまで炒め、牛乳を少しずつ加えてとろみをつける",
+      "[A]で味を整えて茹でたマカロニを混ぜ合わせ、耐熱皿に入れる",
+      "ピザ用チーズをたっぷり乗せ、オーブンで焼き色がつくまで焼く"
+    ],
+    "tips": "ホワイトソースを作る際は牛乳を少しずつ加えながらダマにならないようによく混ぜるのがコツです",
+    "emoji": "🧀",
+    "tags": []
+  },
+  {
+    "id": "yt_1A6tZo02VqA",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "サバ缶の冷凍ドリア",
+    "desc": "市販の缶詰を活用して手軽に作れるサバのドリア",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/1A6tZo02VqA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=1A6tZo02VqA",
+    "source_url": "https://www.youtube.com/watch?v=1A6tZo02VqA",
+    "ingredients": [
+      {
+        "name": "ご飯",
+        "amount": "300g"
+      },
+      {
+        "name": "鯖水煮缶",
+        "amount": "1缶"
+      },
+      {
+        "name": "ホワイトソース缶",
+        "amount": "1/2缶"
+      },
+      {
+        "name": "ミートソース缶",
+        "amount": "1/2缶"
+      },
+      {
+        "name": "ピザ用チーズ",
+        "amount": "適量"
+      },
+      {
+        "name": "乾燥パセリ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "耐熱皿にご飯を平らに盛り付ける",
+      "ほぐした鯖水煮缶を温めてご飯の上にのせる",
+      "ホワイトソースとミートソースをかけ、ピザ用チーズをのせる",
+      "トースターでチーズに焼き色がつくまで焼き、パセリを散らす"
+    ],
+    "tips": "缶詰を使うことで包丁を使わず時短で本格的な味が仕上がります",
+    "emoji": "🧀",
+    "tags": []
+  },
+  {
+    "id": "yt_5yEHwBkUov0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "かぼちゃのグラタン",
+    "desc": "蒸しカボチャを活用した甘くて美味しい絶品グラタン",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/5yEHwBkUov0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=5yEHwBkUov0",
+    "source_url": "https://www.youtube.com/watch?v=5yEHwBkUov0",
+    "ingredients": [
+      {
+        "name": "カボチャ",
+        "amount": "200g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "ベーコン",
+        "amount": "2枚"
+      },
+      {
+        "name": "[A] 牛乳",
+        "amount": "150ml"
+      },
+      {
+        "name": "[A] 薄力粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] バター",
+        "amount": "10g"
+      },
+      {
+        "name": "ピザ用チーズ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "カボチャは一口大に切って耐熱容器に入れ、レンジで加熱して柔らかくする",
+      "フライパンで薄切りにした玉ねぎとベーコンを炒める",
+      "炒めた具材に[A]を加えてとろみがつくまで弱火で加熱する",
+      "耐熱皿にカボチャとソースを入れ、チーズをのせてトースターで焼き色がつくまで焼く"
+    ],
+    "tips": "カボチャをあらかじめレンジで加熱しておくことで調理時間が短縮できます",
+    "emoji": "🎃",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_FuGBtidQXlI",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "明太子グラタン",
+    "desc": "業務スーパーの明太子と牛乳で簡単に作れるグラタン",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/FuGBtidQXlI/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=FuGBtidQXlI",
+    "source_url": "https://www.youtube.com/watch?v=FuGBtidQXlI",
+    "ingredients": [
+      {
+        "name": "じゃがいも",
+        "amount": "300g"
+      },
+      {
+        "name": "バター",
+        "amount": "20g"
+      },
+      {
+        "name": "辛子明太子風バラコ",
+        "amount": "適量"
+      },
+      {
+        "name": "塩・胡椒",
+        "amount": "少々"
+      },
+      {
+        "name": "牛乳",
+        "amount": "200ml"
+      },
+      {
+        "name": "コンソメ",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "じゃがいもを一口大に切り、耐熱容器に入れてレンジで柔らかくなるまで加熱する",
+      "フライパンにバターを熱し、じゃがいもを炒めて塩・胡椒を振る",
+      "牛乳とコンソメを加えて煮込み、とろみをつける",
+      "耐熱皿に移し、辛子明太子風バラコをのせてトースターで焼き色がつくまで焼く"
+    ],
+    "tips": "生クリームの代わりに牛乳を使用するため、弱火でじっくり煮込むことでクリーミーに仕上がります。",
+    "emoji": "🥔",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_n-pTRD3R1iM",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "チキンドリア",
+    "desc": "元シェフが教える超簡単ホワイトソースで作る絶品ドリア",
+    "category": "主菜",
+    "time": 25,
+    "image_url": "https://i.ytimg.com/vi/n-pTRD3R1iM/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=n-pTRD3R1iM",
+    "source_url": "https://www.youtube.com/watch?v=n-pTRD3R1iM",
+    "ingredients": [
+      {
+        "name": "鶏もも肉",
+        "amount": "1枚"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "ごはん",
+        "amount": "2膳分"
+      },
+      {
+        "name": "バター",
+        "amount": "20g"
+      },
+      {
+        "name": "小麦粉",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "牛乳",
+        "amount": "300ml"
+      },
+      {
+        "name": "コンソメ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "塩・胡椒",
+        "amount": "少々"
+      },
+      {
+        "name": "ピザ用チーズ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "一口大に切った鶏肉と薄切りにした玉ねぎをバターで炒める",
+      "火を弱めて小麦粉を加え、粉っぽさがなくなるまで炒め合わせる",
+      "牛乳とコンソメを少しずつ加えながらダマにならないようによく混ぜてとろみをつける",
+      "塩と胡椒で味を整え、バターライスの上にかけ、チーズをのせてトースターで焼き色がつくまで焼く"
+    ],
+    "tips": "牛乳を加える時は少しずつ混ぜながら入れることでダマにならずなめらかなホワイトソースに仕上がります",
+    "emoji": "🧀",
+    "tags": []
+  },
+  {
+    "id": "yt_kMOrz7EG4A8",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "海老のドリア",
+    "desc": "濃厚でクリーミィなホワイトソースがたまらない絶品ドリア",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/kMOrz7EG4A8/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=kMOrz7EG4A8",
+    "source_url": "https://www.youtube.com/watch?v=kMOrz7EG4A8",
+    "ingredients": [
+      {
+        "name": "米",
+        "amount": "1合"
+      },
+      {
+        "name": "バター",
+        "amount": "10g"
+      },
+      {
+        "name": "[A] 玉ねぎ",
+        "amount": "1/3個"
+      },
+      {
+        "name": "[A] ケチャップ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] コンソメ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "玉ねぎ（ホワイトソース用）",
+        "amount": "1/2個"
+      },
+      {
+        "name": "マッシュルーム",
+        "amount": "2〜3個"
+      },
+      {
+        "name": "バター（ホワイトソース用）",
+        "amount": "25g"
+      },
+      {
+        "name": "牛乳",
+        "amount": "500ml"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "コンソメ",
+        "amount": "1個"
+      },
+      {
+        "name": "ローリエ",
+        "amount": "1〜2枚"
+      },
+      {
+        "name": "海老",
+        "amount": "適量"
+      },
+      {
+        "name": "白ワインか酒",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "米と[A]を炊飯器に入れてバターライスを炊き上げる",
+      "フライパンでバターを熱し、スライスした玉ねぎとマッシュルーム、海老を炒めて白ワインを振る",
+      "薄力粉を加えて炒め合わせ、牛乳を少しずつ加えながら混ぜてホワイトソースを作る",
+      "耐熱皿にバターライスを敷き、ホワイトソースと海老を乗せてオーブンで焼き上げる"
+    ],
+    "tips": "ホワイトソースを作る際は牛乳を少しずつ加えるとダマになりにくく綺麗に仕上がります",
+    "emoji": "🦐",
+    "tags": []
+  },
+  {
+    "id": "yt_rS5zrG7D50E",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "冷凍エビ天でチーズドリア",
+    "desc": "冷蔵庫の食材と冷凍エビ天で作るチーズたっぷりドリア",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/rS5zrG7D50E/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=rS5zrG7D50E",
+    "source_url": "https://www.youtube.com/watch?v=rS5zrG7D50E",
+    "ingredients": [
+      {
+        "name": "ご飯",
+        "amount": "茶碗2杯"
+      },
+      {
+        "name": "冷凍エビ天",
+        "amount": "2尾"
+      },
+      {
+        "name": "[A] バター",
+        "amount": "10g"
+      },
+      {
+        "name": "[A] 薄力粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 牛乳",
+        "amount": "200ml"
+      },
+      {
+        "name": "[A] コンソメ",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "ピザ用チーズ",
+        "amount": "適量"
+      },
+      {
+        "name": "パセリ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "フライパンに[A]のバターと薄力粉を入れて熱し、牛乳とコンソメを少しずつ加えながら混ぜてホワイトソースを作る",
+      "耐熱皿にご飯を盛り、作ったホワイトソースをかける",
+      "冷凍エビ天とピザ用チーズをのせる",
+      "トースターでチーズに焼き色がつくまで焼いてパセリを散らす"
+    ],
+    "tips": "冷凍エビ天を使うことで手軽にボリュームと旨味がプラスされます",
+    "emoji": "🧀",
+    "tags": []
+  },
+  {
+    "id": "yt_tFea86nMbVo",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "切り干し大根の煮物",
+    "desc": "薄めの味付けで仕上げるリメイクしやすい定番の煮物",
+    "category": "副菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/tFea86nMbVo/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=tFea86nMbVo",
+    "source_url": "https://www.youtube.com/watch?v=tFea86nMbVo",
+    "ingredients": [
+      {
+        "name": "切り干し大根",
+        "amount": "40g"
+      },
+      {
+        "name": "人参",
+        "amount": "1/2本"
+      },
+      {
+        "name": "油揚げ",
+        "amount": "1枚"
+      },
+      {
+        "name": "[A] だし汁",
+        "amount": "200ml"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "切り干し大根を水で戻し、食べやすい長さに切る",
+      "人参と油揚げを細切りにする",
+      "鍋に油を熱し、具材を炒めてから[A]を加える",
+      "汁気が少なくなるまで弱火で煮含める"
+    ],
+    "tips": "リメイクしやすように最初は薄めのシンプルな味付けにするのがコツです",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "yt_D-TXyekv2F0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ホワイトソースのドリア",
+    "desc": "なめらかなホワイトソースと香ばしいチーズが絶品の定番ドリア",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/D-TXyekv2F0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=D-TXyekv2F0",
+    "source_url": "https://www.youtube.com/watch?v=D-TXyekv2F0",
+    "ingredients": [
+      {
+        "name": "ご飯",
+        "amount": "300g"
+      },
+      {
+        "name": "鶏むね肉",
+        "amount": "100g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "バター",
+        "amount": "30g"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "牛乳",
+        "amount": "300ml"
+      },
+      {
+        "name": "ピザ用チーズ",
+        "amount": "60g"
+      },
+      {
+        "name": "塩・コショウ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "フライパンにバターを熱し、一口大に切った鶏肉と薄切りにした玉ねぎを炒める",
+      "薄力粉を加えて弱火でじっくり炒め、粉っぽさがなくなったら牛乳を数回に分けて少しずつ加えながら混ぜる",
+      "とろみがついたら塩・コショウで味を調え、ホワイトソースを作る",
+      "耐熱皿にご飯を敷き、作ったホワイトソースとピザ用チーズをのせる",
+      "200℃のオーブンで表面にこんがり焼き色がつくまで焼く"
+    ],
+    "tips": "ホワイトソースに牛乳を加える際は数回に分けて少しずつ加え、そのつどしっかり混ぜるとダマになりません",
+    "emoji": "🧀",
+    "tags": []
+  },
+  {
+    "id": "yt_yu8XYDxBUN0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "さつまいもケーキ",
+    "desc": "バターやミキサーを使わずに混ぜるだけで簡単に作れる素朴な味わいのさつまいもケーキ",
+    "category": "スイーツ",
+    "time": 40,
+    "image_url": "https://i.ytimg.com/vi/yu8XYDxBUN0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=yu8XYDxBUN0",
+    "source_url": "https://www.youtube.com/watch?v=yu8XYDxBUN0",
+    "ingredients": [
+      {
+        "name": "さつまいも",
+        "amount": "200g"
+      },
+      {
+        "name": "米粉",
+        "amount": "100g"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "砂糖",
+        "amount": "60g"
+      },
+      {
+        "name": "牛乳",
+        "amount": "60ml"
+      },
+      {
+        "name": "油",
+        "amount": "30g"
+      },
+      {
+        "name": "ベーキングパウダー",
+        "amount": "4g"
+      },
+      {
+        "name": "黒ごま",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "さつまいもの皮をむいて柔らかくなるまで加熱し、フォーク等で潰す",
+      "ボウルに卵、砂糖、牛乳、油を加えてよく混ぜ合わせる",
+      "潰したさつまいもと、米粉、ベーキングパウダーを加えてさらに混ぜる",
+      "型に流し込み、黒ごまをトッピングしてオーブンや炊飯器等で焼き上げる"
+    ],
+    "tips": "ホットケーキミックスを使用する場合は砂糖の量を減らしベーキングパウダーを省いてください",
+    "emoji": "🍠",
+    "tags": []
+  },
+  {
+    "id": "yt_giSxYhuBY0w",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "生チョコケーキ",
+    "desc": "ホットケーキミックスとレンジで簡単に作れる濃厚な生チョコケーキ",
+    "category": "スイーツ",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/giSxYhuBY0w/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=giSxYhuBY0w",
+    "source_url": "https://www.youtube.com/watch?v=giSxYhuBY0w",
+    "ingredients": [
+      {
+        "name": "ホットケーキミックス",
+        "amount": "150g"
+      },
+      {
+        "name": "ミルクココア(加糖)",
+        "amount": "大さじ5"
+      },
+      {
+        "name": "油",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "牛乳",
+        "amount": "150ml"
+      },
+      {
+        "name": "板チョコ",
+        "amount": "2枚(100g)"
+      },
+      {
+        "name": "生クリーム(38〜40％)",
+        "amount": "100ml"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 洋酒(お好みで)",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "ボウルにホットケーキミックス、ココアを入れて泡立て器でかるく混ぜ、油、牛乳を入れてよく混ぜる",
+      "クッキングシートを敷いたタッパーに生地を流し入れ、レンジで加熱してスポンジを作る",
+      "耐熱容器に板チョコと生クリームを入れてレンジで加熱し、なめらかに混ぜてチョコクリームを作る",
+      "スポンジに[A]のシロップを塗り、チョコクリームをかけて冷やし固める"
+    ],
+    "tips": "卵なしでもホットケーキミックスを使えばふんわり美味しい生地に仕上がります",
+    "emoji": "🍰",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_PCWCKg38W2o",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ホットビスケット",
+    "desc": "ホットケーキミックスとトースターで簡単につくれるサクサクのホットビスケット",
+    "category": "スイーツ",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/PCWCKg38W2o/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=PCWCKg38W2o",
+    "source_url": "https://www.youtube.com/watch?v=PCWCKg38W2o",
+    "ingredients": [
+      {
+        "name": "加塩バター",
+        "amount": "35g"
+      },
+      {
+        "name": "油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "牛乳",
+        "amount": "80ml"
+      },
+      {
+        "name": "ホットケーキミックス",
+        "amount": "200g"
+      }
+    ],
+    "steps": [
+      "ボウルに加塩バター、油、牛乳を入れて混ぜ合わせる",
+      "ホットケーキミックスを加えて粉っぽさがなくなるまでゴムベラでさっくりと混ぜる",
+      "生地をまとめてから食べやすい大きさに成形する",
+      "トースターでこんがりと焼き色がつくまで焼く"
+    ],
+    "tips": "バターは冷えた状態のまま使うとサクサクの食感に仕上がります",
+    "emoji": "🍪",
+    "tags": []
+  },
+  {
+    "id": "yt_BkaYjD3xCKE",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ホットケーキミックスで簡単ふわふわパン",
+    "desc": "こねずに発酵なしで作れるチョコチップパン",
+    "category": "スイーツ",
+    "time": 25,
+    "image_url": "https://i.ytimg.com/vi/BkaYjD3xCKE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=BkaYjD3xCKE",
+    "source_url": "https://www.youtube.com/watch?v=BkaYjD3xCKE",
+    "ingredients": [
+      {
+        "name": "たまご",
+        "amount": "1個"
+      },
+      {
+        "name": "牛乳",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "ホットケーキミックス",
+        "amount": "200g"
+      },
+      {
+        "name": "チョコチップ",
+        "amount": "20〜30g"
+      }
+    ],
+    "steps": [
+      "ボウルにたまごを割り入れて泡立て器でよくほぐし、牛乳を入れてかるくまぜる",
+      "ホットケーキミックスを入れてゴムベラでまぜ、チョコチップを入れて全体に行き渡らせる",
+      "オーブンを180度で予熱し、生地を6等分にして丸める",
+      "天板に間隔をあけて並べ、180度で約12〜15分焼く"
+    ],
+    "tips": "生地を丸める際に打ち粉を使うと扱いやすくなります。お好みで切れ目を入れて焼いてください。",
+    "emoji": "🍞",
+    "tags": []
+  },
+  {
+    "id": "yt_zUAdeTTaj30",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "りんごのケーキ",
+    "desc": "ホットケーキミックスとフライパンで作る簡単なりんごケーキ",
+    "category": "スイーツ",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/zUAdeTTaj30/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=zUAdeTTaj30",
+    "source_url": "https://www.youtube.com/watch?v=zUAdeTTaj30",
+    "ingredients": [
+      {
+        "name": "[A] りんご",
+        "amount": "1個"
+      },
+      {
+        "name": "[A] 無塩バター",
+        "amount": "20g"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ4"
+      },
+      {
+        "name": "[B] たまご",
+        "amount": "1個"
+      },
+      {
+        "name": "[B] 砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[B] 牛乳",
+        "amount": "80ml"
+      },
+      {
+        "name": "[B] ホットケーキミックス",
+        "amount": "100g"
+      },
+      {
+        "name": "[B] バター",
+        "amount": "15g"
+      }
+    ],
+    "steps": [
+      "りんごを4等分にして芯を取り、7mm〜1cmの厚さに切る",
+      "フライパンに[A]のバター、砂糖、切ったりんごを入れて弱火にかける",
+      "バターが溶けてきたらひっくり返して蓋をし、約3分煮込む"
+    ],
+    "tips": "りんごを煮込むときは弱火でじっくり加熱すると甘みが引き立ちます",
+    "emoji": "🍎",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_IndMkairDKY",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ガトーかぼちゃ",
+    "desc": "生クリームやバターを使わずレンジで簡単に作れる濃厚なかぼちゃケーキ",
+    "category": "スイーツ",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/IndMkairDKY/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=IndMkairDKY",
+    "source_url": "https://www.youtube.com/watch?v=IndMkairDKY",
+    "ingredients": [
+      {
+        "name": "かぼちゃ",
+        "amount": "1/4個"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 卵",
+        "amount": "1個"
+      },
+      {
+        "name": "[A] 薄力粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 牛乳",
+        "amount": "50ml"
+      }
+    ],
+    "steps": [
+      "かぼちゃの種とワタを取り除き、一口大に切って耐熱容器に入れ、レンジで柔らかくなるまで加熱する",
+      "柔らかくなったかぼちゃをフォークなどで滑らかになるまで潰す",
+      "[A]を順に加えてその都度よく混ぜ合わせる",
+      "タッパーなどの容器に流し込み、レンジで加熱して火を通す"
+    ],
+    "tips": "かぼちゃの水分量によって牛乳の量を調整すると滑らかに仕上がります",
+    "emoji": "🎃",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_-uKr9gV7suc",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ひとくちドーナツ",
+    "desc": "ホットケーキミックスで簡単に作れるひとくちドーナツ",
+    "category": "スイーツ",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/-uKr9gV7suc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=-uKr9gV7suc",
+    "source_url": "https://www.youtube.com/watch?v=-uKr9gV7suc",
+    "ingredients": [
+      {
+        "name": "たまご",
+        "amount": "1個"
+      },
+      {
+        "name": "砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "牛乳",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "ホットケーキミックス",
+        "amount": "200g"
+      },
+      {
+        "name": "油(揚げる用)",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "ボウルに卵を入れてほぐし、砂糖と牛乳を加えて混ぜる",
+      "ホットケーキミックスを加えてゴムベラで混ぜ、手でひとつにまとめる",
+      "生地をひとつまみずつ取って表面がなめらかになるように丸める",
+      "フライパンに油を2〜3cm入れて150〜160度に熱し、きつね色になるまで揚げる"
+    ],
+    "tips": "生地がまとまりにくい時は牛乳を小さじ半分ずつ加えて調整してください",
+    "emoji": "🍩",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_Tsr1kricHGk",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ホットケーキミックスで作る簡単チュロス",
+    "desc": "ホットケーキミックスと水だけで作るカリもち食感の簡単チュロス",
+    "category": "スイーツ",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/Tsr1kricHGk/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=Tsr1kricHGk",
+    "source_url": "https://www.youtube.com/watch?v=Tsr1kricHGk",
+    "ingredients": [
+      {
+        "name": "ホットケーキミックス",
+        "amount": "150g"
+      },
+      {
+        "name": "熱湯",
+        "amount": "110〜120ml"
+      },
+      {
+        "name": "油(揚げる用)",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "耐熱ボウルにホットケーキミックスと熱湯を入れ、ゴムベラで手早く混ぜる",
+      "絞り袋に口金をセットして生地を入れる",
+      "フライパンに油を2〜3cm入れて160度に熱し、生地を絞り出してハサミで切り落とす",
+      "きつね色になるまで揚げてバットにあげる"
+    ],
+    "tips": "熱湯を加えたらダマにならないよう手早く混ぜるのがポイントです",
+    "emoji": "🍩",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_-hAF3A_FW_I",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "こねないチョコパン",
+    "desc": "こねずに95分で焼き上げる簡単でおいしいチョコパン",
+    "category": "スイーツ",
+    "time": 95,
+    "image_url": "https://i.ytimg.com/vi/-hAF3A_FW_I/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=-hAF3A_FW_I",
+    "source_url": "https://www.youtube.com/watch?v=-hAF3A_FW_I",
+    "ingredients": [
+      {
+        "name": "[A] 水",
+        "amount": "85g"
+      },
+      {
+        "name": "[A] 牛乳",
+        "amount": "70g"
+      },
+      {
+        "name": "[A] ドライイースト",
+        "amount": "3g"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "1g"
+      },
+      {
+        "name": "強力粉",
+        "amount": "200g"
+      },
+      {
+        "name": "森永純ココア",
+        "amount": "15g"
+      },
+      {
+        "name": "塩",
+        "amount": "3g"
+      },
+      {
+        "name": "砂糖",
+        "amount": "15g"
+      },
+      {
+        "name": "はちみつ",
+        "amount": "16g"
+      },
+      {
+        "name": "無塩バター",
+        "amount": "20g"
+      },
+      {
+        "name": "お好みのチョコ",
+        "amount": "適量"
+      },
+      {
+        "name": "粉糖",
+        "amount": "お好みで"
+      }
+    ],
+    "steps": [
+      "[A]を混ぜ合わせて予備発酵させる",
+      "ボウルに強力粉、ココア、塩、砂糖、はちみつ、無塩バターと予備発酵させた[A]を入れて生地を作る",
+      "生地でチョコを包み形を整えて二次発酵させる",
+      "オーブンで焼き上げて仕上げに粉糖を振る"
+    ],
+    "tips": "冷めると中のチョコが固まるので食べる前に電子レンジで20秒ほど温めるととろけて美味しくなります",
+    "emoji": "🍞",
+    "tags": []
+  },
+  {
+    "id": "yt_vHsgaWv7NR4",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ガトーショコラ",
+    "desc": "材料3つで作る驚くほど濃厚なしっとりガトーショコラ",
+    "category": "スイーツ",
+    "time": 45,
+    "image_url": "https://i.ytimg.com/vi/vHsgaWv7NR4/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=vHsgaWv7NR4",
+    "source_url": "https://www.youtube.com/watch?v=vHsgaWv7NR4",
+    "ingredients": [
+      {
+        "name": "板チョコレート（ブラック）",
+        "amount": "150g（3枚）"
+      },
+      {
+        "name": "卵黄",
+        "amount": "3個分"
+      },
+      {
+        "name": "卵白",
+        "amount": "3個分"
+      },
+      {
+        "name": "グラニュー糖",
+        "amount": "40g"
+      }
+    ],
+    "steps": [
+      "細かく割ったチョコレートを湯煎で溶かす。",
+      "溶かしたチョコレートに卵黄を1つずつ加え、その都度よく混ぜる。",
+      "別のボウルで卵白にグラニュー糖を数回に分けて加え、しっかりとしたメレンゲを作る。",
+      "チョコレートのボウルにメレンゲを3回に分けて加え、泡を潰さないように優しく混ぜ合わせる。",
+      "型に流し入れ、170℃に予熱したオーブンで焼く。"
+    ],
+    "tips": "メレンゲを混ぜ合わせる際は、泡が消えないようにゴムベラで底からすくい上げるように手早く混ぜてください。",
+    "emoji": "🍫",
+    "tags": []
+  },
+  {
+    "id": "yt_m1rNiLEZDrc",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "れんこんとピーマンの塩昆布かつお炒め",
+    "desc": "シャキシャキれんこんに甘辛にんにく味が絡むご飯が進む副菜",
+    "category": "副菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/m1rNiLEZDrc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=m1rNiLEZDrc",
+    "source_url": "https://www.youtube.com/watch?v=m1rNiLEZDrc",
+    "ingredients": [
+      {
+        "name": "れんこん",
+        "amount": "1個（約125g）"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "2個（約90g）"
+      },
+      {
+        "name": "塩昆布",
+        "amount": "大さじ1.5（約7.5g）"
+      },
+      {
+        "name": "かつお節",
+        "amount": "1袋（約2g）"
+      },
+      {
+        "name": "太白ごま油",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "酒",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "いりごま",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] 鶏ガラスープの素",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "[A] にんにくチューブ",
+        "amount": "1cm"
+      }
+    ],
+    "steps": [
+      "れんこんは皮付きのまま3mmのいちょう切りにして水に5分さらして水気を拭き、ピーマンは細切りにし、[A]は混ぜ合わせておく",
+      "フライパンに太白ごま油を熱してれんこんを4分ほど炒め、酒を加えてふたをし弱めの中火で3分ほど蒸し焼きにする",
+      "ふたを取ってピーマンを加えて2分ほど炒め、[A]を加えて全体に絡めながら30秒ほど炒め合わせる",
+      "塩昆布を加えてさらに30秒ほど炒め、火を止めてかつお節といりごまを加えてさっと混ぜ合わせる"
+    ],
+    "tips": "れんこんの水気はキッチンペーパーでしっかり拭き取ると、調味料がよく絡みシャキッとした食感に仕上がります。",
+    "emoji": "🥢",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_EpciWEE1QwA",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "さば缶とナスの味噌炒め",
+    "desc": "さば味噌煮缶の旨味を吸ったナスがジューシーでご飯がすすむおかず",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/EpciWEE1QwA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=EpciWEE1QwA",
+    "source_url": "https://www.youtube.com/watch?v=EpciWEE1QwA",
+    "ingredients": [
+      {
+        "name": "ナス",
+        "amount": "2本"
+      },
+      {
+        "name": "さばの味噌煮缶",
+        "amount": "1缶"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "1個"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "ナスは一口大の乱切りにし、ピーマンは食べやすい大きさに切る",
+      "フライパンにサラダ油を熱し、ナスを入れてしんなりするまで炒める",
+      "ピーマンとさばの味噌煮缶を汁ごと加え、全体を炒め合わせる"
+    ],
+    "tips": "さば味噌煮缶のタレをそのまま味付けに使うことで調味料不要で美味しく仕上がります",
+    "emoji": "🍆",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_KZqLbrOJF3w",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "なすと豚肉の香味ポン酢",
+    "desc": "レンジ加熱でトロトロになったなすと豚肉を特製ダレで食べる絶品おかず",
+    "category": "時短",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/KZqLbrOJF3w/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=KZqLbrOJF3w",
+    "source_url": "https://www.youtube.com/watch?v=KZqLbrOJF3w",
+    "ingredients": [
+      {
+        "name": "なす",
+        "amount": "2〜3本"
+      },
+      {
+        "name": "豚肉",
+        "amount": "150g"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] ポン酢",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] おろし生姜",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] おろしニンニク",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] 長ネギみじん切り",
+        "amount": "大さじ2"
+      }
+    ],
+    "steps": [
+      "なすのヘタを取り、ラップでふんわり包んで電子レンジ600Wで約4〜5分加熱する",
+      "加熱後、ラップごと冷水につけて色止めをし、粗熱を取ってから手で食べやすい大きさに裂く",
+      "[A]のポン酢、おろし生姜、おろしニンニク、刻みネギを混ぜ合わせて特製ダレを作る",
+      "豚肉に塩少々を振ってフライパンでサッと炒める",
+      "おさらに裂いたなすと豚肉を盛り付け、[A]をかける"
+    ],
+    "tips": "なすはレンジ加熱後に冷水につけることで鮮やかな色を保てます",
+    "emoji": "🍆",
+    "tags": [
+      "フライパンだけ",
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_97YDGEOruHE",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ピーマンと豚肉のさっぱり梅煮",
+    "desc": "ピーマンと豚肉を梅干しでさっと煮た柔らかいおかず",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/97YDGEOruHE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=97YDGEOruHE",
+    "source_url": "https://www.youtube.com/watch?v=97YDGEOruHE",
+    "ingredients": [
+      {
+        "name": "ピーマン",
+        "amount": "4〜5個"
+      },
+      {
+        "name": "豚肩ロース薄切り",
+        "amount": "150g"
+      },
+      {
+        "name": "梅干し",
+        "amount": "2個"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "300ml"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "ピーマンを切り、熱湯で下茹でして取り出す",
+      "同じ湯で豚肉を湯通ししてから取り出し、食べやすい大きさに切る",
+      "鍋に[A]を合わせて煮立たせ、下茹でしたピーマンと豚肉、梅干しを加える",
+      "落し蓋をして弱火で煮込み、味が馴染んだら器に盛り付ける"
+    ],
+    "tips": "ピーマンと豚肉をあらかじめ下茹ですることで、苦みが和らぎとろっと柔らかく仕上がります",
+    "emoji": "🍑",
+    "tags": []
+  },
+  {
+    "id": "yt_5HNRmM9rqso",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "濃厚ナス丼",
+    "desc": "中毒性のあるタレが絡む絶品のナスと豚バラのスタミナ丼",
+    "category": "ご飯・麺",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/5HNRmM9rqso/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=5HNRmM9rqso",
+    "source_url": "https://www.youtube.com/watch?v=5HNRmM9rqso",
+    "ingredients": [
+      {
+        "name": "ナス",
+        "amount": "1本"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "2個"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/4個"
+      },
+      {
+        "name": "豚バラ肉",
+        "amount": "100g"
+      },
+      {
+        "name": "ご飯",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] コチュジャン",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] ニンニクチューブ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 料理酒",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "ナス、ピーマン、玉ねぎを食べやすい大きさに切り、豚バラ肉も一口大に切る",
+      "[A]の調味料を合わせて混ぜておく",
+      "フライパンで豚バラ肉と野菜を炒め、火が通ったら[A]を加えて全体に絡めるように炒め合わせる",
+      "どんぶりに盛ったご飯の上に炒めた具材をのせる"
+    ],
+    "tips": "野菜は油を吸いやすいので、豚バラ肉から出た脂をしっかり吸わせながら炒めると美味しく仕上がります",
+    "emoji": "🍆",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_oA7_Rpy1iiA",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "サンマーメン",
+    "desc": "袋麺とカット野菜で作る絶品野菜あんかけラーメン",
+    "category": "ご飯・麺",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/oA7_Rpy1iiA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=oA7_Rpy1iiA",
+    "source_url": "https://www.youtube.com/watch?v=oA7_Rpy1iiA",
+    "ingredients": [
+      {
+        "name": "日清ラ王 醤油",
+        "amount": "1袋"
+      },
+      {
+        "name": "カット野菜",
+        "amount": "250g"
+      },
+      {
+        "name": "豚こま肉",
+        "amount": "20g"
+      },
+      {
+        "name": "おろし生姜",
+        "amount": "5cm"
+      },
+      {
+        "name": "米油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 鶏ガラ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 甜菜糖",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "[A] 味塩コショウ",
+        "amount": "5振り"
+      },
+      {
+        "name": "[A] オイスターソース",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] 熱湯",
+        "amount": "400ml"
+      },
+      {
+        "name": "[B] 水溶き片栗粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "ごま油",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "フライパンに米油とおろし生姜、豚こま肉、カット野菜を入れて炒める",
+      "[A]を加えて沸騰させ、付属の液体スープを入れる",
+      "[B]を加えてとろみをつけ、ごま油を回しかける",
+      "茹でた麺に熱々の野菜あんをたっぷりとかける"
+    ],
+    "tips": "野菜をしっかり炒めてからスープを加えるとシャキッとした食感に仕上がります。",
+    "emoji": "🍜",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_Iqfs1b1TGM0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "なす味噌のおばんざい",
+    "desc": "冷蔵庫で1週間保存できる便利な常備菜",
+    "category": "副菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/Iqfs1b1TGM0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=Iqfs1b1TGM0",
+    "source_url": "https://www.youtube.com/watch?v=Iqfs1b1TGM0",
+    "ingredients": [
+      {
+        "name": "なす",
+        "amount": "2本"
+      },
+      {
+        "name": "長ねぎ",
+        "amount": "1/4本"
+      },
+      {
+        "name": "茗荷",
+        "amount": "1.5本"
+      },
+      {
+        "name": "大葉",
+        "amount": "5枚"
+      },
+      {
+        "name": "[A] 味噌",
+        "amount": "大さじ2.5"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ3/4"
+      },
+      {
+        "name": "[A] ごま油",
+        "amount": "大さじ0.5"
+      },
+      {
+        "name": "すりごま",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "なすは1.5cm角に切り、長ねぎと茗荷は1cm幅に切り、大葉は軸を除いて1cm幅に切る",
+      "[A]を混ぜ合わせてみそだれを作る",
+      "フライパンにサラダ油を熱し、中強火でなすとしんなりするまで炒める",
+      "長ねぎと茗荷を加えてさらに炒め、[A]を加えて全体に絡め、水分が飛ぶまで弱火で炒める",
+      "すりごまとかつお節を加え、全体が均等に混ざったら火を止める"
+    ],
+    "tips": "みそだれは野菜を炒める前にあらかじめ合わせておき、野菜の炒め順を守ると美味しく仕上がります。",
+    "emoji": "🍆",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_KOpam-FnM0Y",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "なす味噌炒め",
+    "desc": "ひき肉と野菜を炒めて特製味噌で味付けした白メシが進む定食",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/KOpam-FnM0Y/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=KOpam-FnM0Y",
+    "source_url": "https://www.youtube.com/watch?v=KOpam-FnM0Y",
+    "ingredients": [
+      {
+        "name": "豚ひき肉",
+        "amount": "100g"
+      },
+      {
+        "name": "ナス",
+        "amount": "2本"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "2個"
+      },
+      {
+        "name": "[A] 味噌",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "ナスは乱切りにし、ピーマンは一口大に切る。[A]の調味料を合わせて混ぜておく",
+      "フライパンにサラダ油を熱し、豚ひき肉の色が変わるまで炒める",
+      "ナスとピーマンを加えてしんなりするまで炒め合わせる",
+      "[A]を加えて全体に絡めながら汁気が飛ぶまで炒め合わせる"
+    ],
+    "tips": "ナスにしっかり油を吸わせることでコクが増し白メシに抜群に合う味わいになります",
+    "emoji": "🍆",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_vEKxUBl4aRw",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "茄子とピーマンのみそ炒め",
+    "desc": "低コストで作れるご飯が進む定番のみそ炒め",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/vEKxUBl4aRw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=vEKxUBl4aRw",
+    "source_url": "https://www.youtube.com/watch?v=vEKxUBl4aRw",
+    "ingredients": [
+      {
+        "name": "なす",
+        "amount": "2本"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "3個"
+      },
+      {
+        "name": "豚肉",
+        "amount": "150g"
+      },
+      {
+        "name": "[A] 味噌",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] しょうゆ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] ショウガ",
+        "amount": "少々"
+      }
+    ],
+    "steps": [
+      "なすとピーマンと豚肉を食べやすい大きさに切る",
+      "フライパンで具材を強火で一気に炒める",
+      "火が通ったら[A]を加えて全体にしっかりと絡める"
+    ],
+    "tips": "強火で一気に炒めることで野菜の食感が良くなり美味しく仕上がります",
+    "emoji": "🍆",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_ANqI51pDv80",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "麻婆もやし",
+    "desc": "麻婆茄子の素を使って安くて美味しいもやしを炒める",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/ANqI51pDv80/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=ANqI51pDv80",
+    "source_url": "https://www.youtube.com/watch?v=ANqI51pDv80",
+    "ingredients": [
+      {
+        "name": "もやし",
+        "amount": "1袋"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "2個"
+      },
+      {
+        "name": "冷凍ニンジン",
+        "amount": "適量"
+      },
+      {
+        "name": "豚ひき肉",
+        "amount": "150g"
+      },
+      {
+        "name": "麻婆ナスの素",
+        "amount": "1袋"
+      },
+      {
+        "name": "米油",
+        "amount": "大さじ1.5"
+      }
+    ],
+    "steps": [
+      "フライパンに米油を敷き、もやし、ピーマン、冷凍ニンジンを強火でしんなりするまで炒めて皿に取り出す",
+      "同じフライパンに豚ひき肉を入れて中火で色が変わるまで炒める",
+      "麻婆ナスの素を入れて混ぜながら炒める",
+      "炒めた野菜を戻し入れて全体がよく混ざり熱が通るまで炒め合わせる"
+    ],
+    "tips": "野菜を一度取り出すことで食感が良くなり美味しく仕上がります",
+    "emoji": "🍳",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_8-yQoVYTxds",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "茄子ピーマンの味噌炒め",
+    "desc": "白米がよく進むボリューム満点な味噌炒め",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/8-yQoVYTxds/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=8-yQoVYTxds",
+    "source_url": "https://www.youtube.com/watch?v=8-yQoVYTxds",
+    "ingredients": [
+      {
+        "name": "茄子",
+        "amount": "2本"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "4個"
+      },
+      {
+        "name": "厚揚げ",
+        "amount": "1枚"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 料理酒",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 味噌",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "胡麻油",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "茄子とピーマンを食べやすい大きさに切り、厚揚げも一口大に切る",
+      "ボウルに[A]を合わせて混ぜておく",
+      "フライパンに胡麻油を熱し、茄子とピーマン、厚揚げを炒める",
+      "具材に火が通ったら[A]を加えて全体に絡める"
+    ],
+    "tips": "茄子にしっかりと油を吸わせることでジューシーな仕上がりになります",
+    "emoji": "🍆",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_eu9aiSyaNAU",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "茄子と鶏挽き肉のとろみ炒め",
+    "desc": "鶏挽き肉の旨味が茄子にしっかり染み込んだとろみ炒め",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/eu9aiSyaNAU/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=eu9aiSyaNAU",
+    "source_url": "https://www.youtube.com/watch?v=eu9aiSyaNAU",
+    "ingredients": [
+      {
+        "name": "茄子",
+        "amount": "2本"
+      },
+      {
+        "name": "鶏挽き肉",
+        "amount": "150g"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "50ml"
+      }
+    ],
+    "steps": [
+      "茄子を一口大の乱切りにする",
+      "フライパンで鶏挽き肉と茄子を炒め合わせる",
+      "[A]を混ぜ合わせて回し入れ、とろみがつくまで炒め絡める"
+    ],
+    "tips": "茄子をあらかじめレンジで少し加熱しておくと油を吸いすぎず時短になります",
+    "emoji": "🍆",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_PDIPJxVzYCs",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "お揚げつくね",
+    "desc": "油揚げに鶏肉とチーズを詰めて焼き上げた絶品おかず",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/PDIPJxVzYCs/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=PDIPJxVzYCs",
+    "source_url": "https://www.youtube.com/watch?v=PDIPJxVzYCs",
+    "ingredients": [
+      {
+        "name": "油揚げ",
+        "amount": "3枚"
+      },
+      {
+        "name": "鶏ひき肉",
+        "amount": "200g"
+      },
+      {
+        "name": "スライスチーズ",
+        "amount": "2枚"
+      },
+      {
+        "name": "えのき",
+        "amount": "1/2袋"
+      },
+      {
+        "name": "長ネギ",
+        "amount": "1/3本"
+      },
+      {
+        "name": "片栗粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "塩胡椒",
+        "amount": "適量"
+      },
+      {
+        "name": "にんにくチューブ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "しょうがチューブ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "鶏がらスープの素",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] めんつゆ(3倍濃縮)",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "ねぎ",
+        "amount": "お好みで"
+      }
+    ],
+    "steps": [
+      "袋に鶏ひき肉、カットしたえのきと長ネギ、片栗粉、調味料を入れてよく揉み混ぜる。",
+      "半分に切った油揚げに肉ダネを詰め、中央にチーズを入れてさらに肉ダネで蓋をする。",
+      "フライパンに油をひき、肉の面から中火で焼き、焼き色がついたら油揚げの面も焼いて蓋をし火を通す。",
+      "[A]の調味料を混ぜ合わせて回しかけ、中火でタレにとろみがつくまで煮詰める。"
+    ],
+    "tips": "油揚げに肉ダネを詰める際は、破けないように優しく絞り入れると綺麗に仕上がります。",
+    "emoji": "🍢",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_55N20pNRlCg",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "卵と鶏ひき肉の2色丼",
+    "desc": "鶏ひき肉と卵で作る経済的でおいしい2色丼",
+    "category": "ご飯・麺",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/55N20pNRlCg/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=55N20pNRlCg",
+    "source_url": "https://www.youtube.com/watch?v=55N20pNRlCg",
+    "ingredients": [
+      {
+        "name": "鶏ひき肉",
+        "amount": "150g"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "ご飯",
+        "amount": "どんぶり2杯"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[B] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[B] 塩",
+        "amount": "ひとつまみ"
+      }
+    ],
+    "steps": [
+      "フライパンに鶏ひき肉と[A]を入れて混ぜ合わせ、中火で炒り煮にしてそぼろを作る。",
+      "別のボウルで卵を溶きほぐし、[B]を加える。",
+      "フライパンをきれいにして卵液を流し入れ、かき混ぜながら炒り卵を作る。",
+      "温かいご飯の上に鶏そぼろと炒り卵を綺麗に盛り付ける。"
+    ],
+    "tips": "ひき肉を炒めるときに菜箸数本を使うと、きれいな細かいそぼろに仕上がります。",
+    "emoji": "🍱",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_WTH2YapNdg8",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "麻婆たまご",
+    "desc": "豆腐の代わりに卵を使ったご飯が進む節約おかず",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/WTH2YapNdg8/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=WTH2YapNdg8",
+    "source_url": "https://www.youtube.com/watch?v=WTH2YapNdg8",
+    "ingredients": [
+      {
+        "name": "卵",
+        "amount": "5個"
+      },
+      {
+        "name": "豚ひき肉",
+        "amount": "200g"
+      },
+      {
+        "name": "長ねぎ",
+        "amount": "1/2本"
+      },
+      {
+        "name": "生姜",
+        "amount": "少々"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1かけ"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1と1/2"
+      },
+      {
+        "name": "ごま油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 豆板醤",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] 料理酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 鶏ガラスープの素",
+        "amount": "小さじ1.5"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "300ml"
+      },
+      {
+        "name": "[B] 片栗粉",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[B] 水",
+        "amount": "大さじ3"
+      }
+    ],
+    "steps": [
+      "フライパンにサラダ油を熱し、溶きほぐした卵をふんわりと炒めて一度取り出す。",
+      "同じフライパンでみじん切りにした長ねぎ、生姜、にんにく、豚ひき肉を炒める。",
+      "肉の色が変わったら[A]を加えて煮立たせ、旨みを引き出す。",
+      "[B]の水溶き片栗粉を回し入れてとろみをつけ、炒めた卵を戻し入れて全体を優しく混ぜ合わせる。",
+      "仕上げにごま油を回しかけて香りを付ける。"
+    ],
+    "tips": "卵は完全に火を通しすぎず、ふんわりとした状態で一度取り出すと食感が良くなります。",
+    "emoji": "🍳",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_BXH5tmFc3Kc",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "ナスの煮浸し",
+    "desc": "ノンフライヤーで作る簡単でジューシーな絶品副菜",
+    "category": "副菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/BXH5tmFc3Kc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=BXH5tmFc3Kc",
+    "source_url": "https://www.youtube.com/watch?v=BXH5tmFc3Kc",
+    "ingredients": [
+      {
+        "name": "ナス",
+        "amount": "2本"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] ごま油",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "ナスを食べやすい大きさに切り、耐熱容器やノンフライヤーのバスケットに入れる",
+      "予熱なしのノンフライヤー200℃で15分加熱する（途中でシェイクする）",
+      "熱いうちに[A]を加えてよく和え、味を染み込ませる"
+    ],
+    "tips": "予熱なしで調理でき、途中で一度シェイクすると全体に均一に火が通ります",
+    "emoji": "🍆",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_XUCIPyDfvvc",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "チキンときのこの濃厚チーズリゾット",
+    "desc": "フライパン1つで作るお店のような濃厚リゾット",
+    "category": "ご飯・麺",
+    "time": 25,
+    "image_url": "https://i.ytimg.com/vi/XUCIPyDfvvc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=XUCIPyDfvvc",
+    "source_url": "https://www.youtube.com/watch?v=XUCIPyDfvvc",
+    "ingredients": [
+      {
+        "name": "生米",
+        "amount": "1合"
+      },
+      {
+        "name": "鶏もも肉",
+        "amount": "250g"
+      },
+      {
+        "name": "しいたけ",
+        "amount": "4個"
+      },
+      {
+        "name": "舞茸",
+        "amount": "4個"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "にんにくチューブ",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "お湯",
+        "amount": "600ml"
+      },
+      {
+        "name": "コンソメスープの素",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "チーズ",
+        "amount": "適量"
+      },
+      {
+        "name": "バター",
+        "amount": "20g"
+      },
+      {
+        "name": "塩こしょう",
+        "amount": "適量"
+      },
+      {
+        "name": "パセリ",
+        "amount": "適量"
+      },
+      {
+        "name": "ブラックペッパー",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "しいたけは薄切り、舞茸はほぐし、玉ねぎはみじん切りにする。",
+      "フライパンでバター10gを溶かして鶏もも肉と玉ねぎを炒め、きのこ、オリーブオイル、塩こしょう、にんにくチューブを加えてさらに炒める。",
+      "生米を加えて軽く炒め、コンソメを溶かしたお湯を少しずつ加えながら約20分煮込む。",
+      "お米がお好みのかたさになったら弱火にし、チーズと残りのバターを加えて溶かしながら混ぜ合わせる。"
+    ],
+    "tips": "お湯は一気に入れず、水分が少なくなったら少量ずつ追加していくことでお米に芯が残らず美味しく仕上がります。",
+    "emoji": "🧀",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_l-yyJRjRcoQ",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "チキンの香草パン粉焼き",
+    "desc": "外はサクッと中はジューシーな香草パン粉焼き",
+    "category": "主菜",
+    "time": 25,
+    "image_url": "https://i.ytimg.com/vi/l-yyJRjRcoQ/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=l-yyJRjRcoQ",
+    "source_url": "https://www.youtube.com/watch?v=l-yyJRjRcoQ",
+    "ingredients": [
+      {
+        "name": "鶏モモ肉",
+        "amount": "2枚"
+      },
+      {
+        "name": "塩、コショウ",
+        "amount": "適量"
+      },
+      {
+        "name": "粒マスタード",
+        "amount": "12g"
+      },
+      {
+        "name": "[A] パン粉",
+        "amount": "30g"
+      },
+      {
+        "name": "[A] ハーブソルト",
+        "amount": "3g"
+      },
+      {
+        "name": "[A] おろしニンニク",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "[A] オリーブオイル",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 乾燥パセリ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "鶏モモ肉に塩、コショウを振り、フライパンでこんがりと焼き色がつくまで焼き上げる",
+      "[A]の材料をボウルに合わせてよく混ぜ合わせ、香草パン粉を作る",
+      "焼き上げた鶏モモ肉に粒マスタードを塗り、その上に混ぜ合わせた[A]をたっぷりのせる",
+      "トースターに移し、パン粉にこんがりと焼き色がつくまで加熱する"
+    ],
+    "tips": "フライパンで焼き色をつけてからトースターで仕上げることで、外はサクッと中はジューシーに仕上がります",
+    "emoji": "🍗",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_ZeWH5FD9aM0",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "牛のたたき",
+    "desc": "焼いて冷やして切るだけで作れる絶品牛肉料理",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/ZeWH5FD9aM0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=ZeWH5FD9aM0",
+    "source_url": "https://www.youtube.com/watch?v=ZeWH5FD9aM0",
+    "ingredients": [
+      {
+        "name": "塊牛肉",
+        "amount": "1個"
+      },
+      {
+        "name": "塩コショウ",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] ポン酢",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] おろしニンニク",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "カットネギ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "塊牛肉に塩コショウをしっかり振る",
+      "フライパンで牛肉の全面を香ばしく焼き上げる",
+      "焼いた牛肉をビニール袋に入れて氷水でしっかりと冷やす",
+      "冷えたら食べやすい厚さにカットする",
+      "器に盛り付け[A]を合わせて作ったニンニクポン酢とネギをかける"
+    ],
+    "tips": "しっかり氷水で冷やすことで綺麗に切れやすくなります。食卓に並んだら早めにお召し上がりください",
+    "emoji": "🥩",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_eqgQEJyxI88",
     "date": "2026-12-21",
     "source": "YouTube",
