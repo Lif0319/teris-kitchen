@@ -1,5 +1,272 @@
 [
   {
+    "id": "yt_xMQAcs9u4ho",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "白菜と厚揚げのとろとろ煮",
+    "desc": "厚揚げの旨味が染み込んだ白菜がとろとろの絶品煮物",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/xMQAcs9u4ho/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=xMQAcs9u4ho",
+    "source_url": "https://www.youtube.com/watch?v=xMQAcs9u4ho",
+    "ingredients": [
+      {
+        "name": "白菜",
+        "amount": "1/4袋(約500g)"
+      },
+      {
+        "name": "厚揚げ",
+        "amount": "2枚(約130g)"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "200ml"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] しょうゆ",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 和風だし",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] しょうがチューブ",
+        "amount": "6cm"
+      }
+    ],
+    "steps": [
+      "白菜は食べやすい大きさに切り、厚揚げは油抜きして一口大に切る",
+      "フライパンに白菜と厚揚げを重ねずに並べる",
+      "[A]を全て混ぜ合わせてフライパンに回し入れる",
+      "蓋をして中火で約10分、白菜がとろっとするまで煮込む"
+    ],
+    "tips": "具材をフライパンに重ねず並べることで煮崩れを防ぎ均一に味が染み込みます",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_RZ8a487_SyA",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "豆腐とカニカマのとろとろ煮",
+    "desc": "白菜と豆腐がとろとろで体の中から温まる優しい味わいの煮物",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/RZ8a487_SyA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=RZ8a487_SyA",
+    "source_url": "https://www.youtube.com/watch?v=RZ8a487_SyA",
+    "ingredients": [
+      {
+        "name": "絹ごし豆腐",
+        "amount": "150g"
+      },
+      {
+        "name": "かにかま",
+        "amount": "6本"
+      },
+      {
+        "name": "白菜",
+        "amount": "2枚"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "200ml"
+      },
+      {
+        "name": "[A] 中華スープの素",
+        "amount": "小さじ1.5"
+      },
+      {
+        "name": "[A] 酒",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] おろししょうが",
+        "amount": "1cm"
+      },
+      {
+        "name": "[B] 片栗粉",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[B] 水",
+        "amount": "小さじ2"
+      }
+    ],
+    "steps": [
+      "白菜は食べやすい大きさに切り、豆腐は一口大に切る。",
+      "鍋に[A]と白菜を入れて火が通るまで煮る。",
+      "豆腐とかにかまを加え、温まったら[B]の水溶き片栗粉を回し入れてとろみをつける。"
+    ],
+    "tips": "お好みで卵白を加えるとふわふわとした食感になりさらに美味しく仕上がります",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_fenLp0M5H74",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "大根とベーコンの旨いやつ",
+    "desc": "ごろっと大きめ大根にベーコンの旨みが染み込む和洋折衷おかず",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/fenLp0M5H74/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=fenLp0M5H74",
+    "source_url": "https://www.youtube.com/watch?v=fenLp0M5H74",
+    "ingredients": [
+      {
+        "name": "大根",
+        "amount": "400g"
+      },
+      {
+        "name": "厚切りベーコン",
+        "amount": "60g"
+      },
+      {
+        "name": "油",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "500ml"
+      },
+      {
+        "name": "[A] コンソメ",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "バター",
+        "amount": "10g"
+      },
+      {
+        "name": "黒こしょう",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "大根は厚めのないちょう切りにし、ベーコンは食べやすい大きさに切る",
+      "フライパンに油を熱し、大根とベーコンを焼き色がつくまで炒める",
+      "[A]を加えて沸騰したら蓋をし、大根が柔らかくなるまで弱火で煮込む",
+      "バターと黒こしょうを加えて全体を絡め、器に盛り付ける"
+    ],
+    "tips": "大根はしっかり焼き色をつけることで香ばしさと旨みが増します。黒こしょうはしっかりめに振るのがおすすめです。",
+    "emoji": "🥓",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_iKY0ZZEbb-4",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "鶏大根",
+    "desc": "旬の大根で作る味のしみたつやつや照り照りの鶏大根",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/iKY0ZZEbb-4/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=iKY0ZZEbb-4",
+    "source_url": "https://www.youtube.com/watch?v=iKY0ZZEbb-4",
+    "ingredients": [
+      {
+        "name": "大根",
+        "amount": "350g"
+      },
+      {
+        "name": "鶏肉",
+        "amount": "1枚"
+      },
+      {
+        "name": "小ネギ",
+        "amount": "2本"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 胡椒",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] にんにくチューブ",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[B] 油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[B] 砂糖",
+        "amount": "小さじ1/3"
+      },
+      {
+        "name": "[B] 豆板醤",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[B] 醤油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[B] オイスターソース",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[B] お酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[B] 粗挽き胡椒",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "鶏肉に[A]をもみ込んで下味をつける",
+      "フライパンに油を熱し、鶏肉と一口大に切った大根を炒める",
+      "[B]を加えて全体に味をからめながら炒め合わせる",
+      "器に盛り付けて小ネギを散らす"
+    ],
+    "tips": "大根はあらかじめレンジで加熱しておくと時短になり味がしみた美味しく仕上がります",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_f27cDlgKa4Q",
     "date": "2026-12-21",
     "source": "YouTube",
