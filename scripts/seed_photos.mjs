@@ -115,7 +115,13 @@ async function main() {
     try {
       const ledger = await readLedgerRecipes();
       sheetsToken = ledger.token;
-      if (ledger.recipes.length > 0) base = ledger.recipes;
+      if (ledger.recipes.length > 0) {
+        const localMap = new Map(base.map((r) => [r.id, r]));
+        for (const lr of ledger.recipes) {
+          if (!localMap.has(lr.id)) localMap.set(lr.id, lr);
+        }
+        base = Array.from(localMap.values());
+      }
     } catch (err) {
       console.warn("Sheets 読み込み失敗:", err.message);
     }
@@ -126,15 +132,15 @@ async function main() {
   const seenTitles = base.map((r) => r.title).filter(Boolean);
   const rawPool = [];
 
-  const MAX_ADD_PER_RUN = Number(process.env.MAX_ADD_PER_RUN || 60);
+  const MAX_ADD_PER_RUN = Number(process.env.MAX_ADD_PER_RUN || 200);
   const shuffledQueries = [...YT_QUERIES].sort(() => Math.random() - 0.5);
 
-  // 1. YouTube 多ジャンル一括取得（各ジャンル人気上位4本まで、最大80候補集まったら整形へ）
+  // 1. YouTube 多ジャンル一括取得（各ジャンル人気上位15本まで、最大240候補集まったら整形へ）
   for (const q of shuffledQueries) {
-    if (rawPool.length >= MAX_ADD_PER_RUN + 20) break;
+    if (rawPool.length >= MAX_ADD_PER_RUN + 40) break;
     const res = await fetchYouTubeRecipes({
       query: q,
-      perQueryLimit: 4,
+      perQueryLimit: 15,
       excludeIds: seenIds,
     });
     if (res.status === "SUCCESS") {
