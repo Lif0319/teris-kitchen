@@ -7,7 +7,6 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fetchRakutenRecipes } from "./fetch_rakuten.mjs";
 import { fetchYouTubeRecipes } from "./fetch_youtube.mjs";
-import { fetchTheMealDBRecipes } from "./fetch_themealdb.mjs";
 import { normalizeExternalRecipeWithGemini } from "./normalize_gemini.mjs";
 import {
   isSheetsConfigured,
@@ -152,11 +151,7 @@ async function main() {
     await sleep(250);
   }
 
-  // 2. TheMealDB（キー不要・写真付き）
-  const mealRes = await fetchTheMealDBRecipes({ count: 8 });
-  if (mealRes.status === "SUCCESS") rawPool.push(...mealRes.items);
-
-  // 3. 楽天レシピ（キーがある場合のみ）
+  // 2. 楽天レシピ（キーがある場合のみ）※TheMealDBは日本の家庭料理方針に基づき停止
   const rakutenRes = await fetchRakutenRecipes({ limit: 4 });
   if (rakutenRes.status === "SUCCESS") rawPool.push(...rakutenRes.items);
 

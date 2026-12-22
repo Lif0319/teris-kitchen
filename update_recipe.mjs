@@ -9,7 +9,6 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fetchRakutenRecipes } from "./scripts/fetch_rakuten.mjs";
 import { fetchYouTubeRecipes } from "./scripts/fetch_youtube.mjs";
-import { fetchTheMealDBRecipes } from "./scripts/fetch_themealdb.mjs";
 import {
   normalizeExternalRecipeWithGemini,
   generateDailyAiRecipe,
@@ -100,8 +99,12 @@ async function main() {
       sheetsToken = ledger.token;
       sheetsReadOk = true;
       if (ledger.recipes.length > 0) {
-        // 台帳を正とすることで、スプシ側での修正・削除も recipes.json に反映される
-        baseRecipes = deduplicateRecipes(ledger.recipes);
+        // recipes.json（[A]表記等のローカル整備済み）を正として維持し、Sheetsにのみ存在するIDを補完
+        const localMap = new Map(baseRecipes.map((r) => [r.id, r]));
+        for (const lr of ledger.recipes) {
+          if (lr?.id && !localMap.has(lr.id)) localMap.set(lr.id, lr);
+        }
+        baseRecipes = deduplicateRecipes(Array.from(localMap.values()));
       }
       console.log(`Google Sheets 台帳読み込み: ${ledger.recipes.length}件`);
     } catch (err) {
@@ -121,11 +124,10 @@ async function main() {
   const existingTitles = baseRecipes.map((r) => r.title).filter(Boolean);
   const newlyAdded = [];
 
-  // 2. 各ソースから独立して取得
+  // 2. 各ソースから独立して取得（TheMealDBは日本の家庭料理方針に基づき停止）
   const externalResults = await Promise.all([
     fetchRakutenRecipes({ limit: 2 }),
     fetchYouTubeRecipes({ limit: 4, excludeIds: existingIds }),
-    fetchTheMealDBRecipes({ count: 1 }),
   ]);
 
   for (const res of externalResults) {

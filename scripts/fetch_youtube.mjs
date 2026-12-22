@@ -5,11 +5,28 @@
  * - 曜日ローテーションで publishedAfter（直近90日 / 直近1年 / 全期間）を切り替え、頭打ちを防止
  */
 
+import fs from "node:fs";
+import path from "node:path";
+
 const YT_SEARCH_URL = "https://www.googleapis.com/youtube/v3/search";
 const YT_VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos";
+const NG_LIST_PATH = path.resolve("./scripts/ng_list.json");
 
-const EXCLUDE_TERMS = "-大食い -ASMR -モッパン -検証 -開封 -爆食 -ドッキリ";
-const EXCLUDE_REGEX = /(大食い|ASMR|モッパン|検証|開封|爆食|ドッキリ|食べてみた|大盛りチャレンジ)/i;
+function loadNgList() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(NG_LIST_PATH, "utf-8"));
+    return {
+      videoIds: new Set(Array.isArray(raw?.videoIds) ? raw.videoIds : []),
+      channelIds: new Set(Array.isArray(raw?.channelIds) ? raw.channelIds : []),
+    };
+  } catch {
+    return { videoIds: new Set(), channelIds: new Set() };
+  }
+}
+
+const EXCLUDE_TERMS = "-大食い -ASMR -モッパン -検証 -開封 -爆食 -ドッキリ -切り抜き -Vlog -ルーティン -#shorts";
+const EXCLUDE_REGEX = /(大食い|ASMR|モッパン|検証|開封|爆食|ドッキリ|食べてみた|大盛りチャレンジ|#shorts|切り抜き|Vlog|モーニングルーティン|ルーティン|購入品|雑談|Q&A|質問コーナー|\d+選|まとめ作り)/i;
+const COOKING_SIGNAL_REGEX = /(レシピ|作り方|料理|おかず|おつまみ|副菜|主菜|汁物|スープ|弁当|炒め|煮|焼|揚|蒸|茹|ゆで|和え|混ぜ|漬け|大さじ|小さじ|分で作|時短|簡単)/;
 const JAPANESE_REGEX = /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/;
 
 const DEFAULT_YT_QUERIES = [
@@ -38,11 +55,20 @@ function getRotatedPublishedAfter() {
   return "";
 }
 
-function classifySkipReason(snippet) {
+function classifySkipReason(snippet, ngList = null, videoId = "") {
+  if (ngList) {
+    if (videoId && (ngList.videoIds.has(videoId) || ngList.videoIds.has(`yt_${videoId}`))) {
+      return "ngList";
+    }
+    if (snippet?.channelId && ngList.channelIds.has(snippet.channelId)) {
+      return "ngList";
+    }
+  }
   const title = String(snippet?.title || "");
   if (!JAPANESE_REGEX.test(title)) return "nonJapanese";
   const text = `${title} ${snippet?.description || ""}`;
   if (EXCLUDE_REGEX.test(text)) return "excludedKeyword";
+  if (!COOKING_SIGNAL_REGEX.test(text)) return "noCookingSignal";
   return null;
 }
 
@@ -51,6 +77,7 @@ async function searchTopVideosForQuery({
   query,
   channelId,
   excludeIds,
+  ngList,
   publishedAfter,
   skipStats,
   take = 1,
@@ -82,7 +109,7 @@ async function searchTopVideosForQuery({
   for (const i of searchData?.items || []) {
     const vid = i?.id?.videoId;
     if (!vid) continue;
-    const reason = classifySkipReason(i?.snippet);
+    const reason = classifySkipReason(i?.snippet, ngList, vid);
     if (reason) {
       skipStats[reason]++;
       continue;
@@ -94,7 +121,7 @@ async function searchTopVideosForQuery({
     videoIds.push(vid);
   }
 
-  if (videoIds.length === 0) return null;
+  if (videoIds.length === 0) return [];
 
   const videosUrl = new URL(YT_VIDEOS_URL);
   videosUrl.searchParams.set("key", apiKey);
@@ -108,7 +135,7 @@ async function searchTopVideosForQuery({
   const videosData = await videosRes.json();
   const candidates = (videosData?.items || [])
     .filter((v) => {
-      const reason = classifySkipReason(v?.snippet);
+      const reason = classifySkipReason(v?.snippet, ngList, v?.id);
       if (reason) {
         skipStats[reason]++;
         return false;
@@ -162,9 +189,16 @@ export async function fetchYouTubeRecipes({
       : [...DEFAULT_YT_QUERIES].sort(() => Math.random() - 0.5).slice(0, limit);
     const publishedAfter = getRotatedPublishedAfter();
 
+    const ngList = loadNgList();
     const items = [];
-    const localSeen = new Set(excludeIds);
-    const skipStats = { nonJapanese: 0, excludedKeyword: 0, alreadyInLedger: 0 };
+    const localSeen = new Set([...excludeIds, ...ngList.videoIds]);
+    const skipStats = {
+      nonJapanese: 0,
+      excludedKeyword: 0,
+      noCookingSignal: 0,
+      ngList: 0,
+      alreadyInLedger: 0,
+    };
 
     for (const q of queries) {
       let picked = await searchTopVideosForQuery({
@@ -172,6 +206,7 @@ export async function fetchYouTubeRecipes({
         query: q,
         channelId,
         excludeIds: localSeen,
+        ngList,
         publishedAfter,
         skipStats,
         take: perQueryLimit,
@@ -183,6 +218,7 @@ export async function fetchYouTubeRecipes({
           query: q,
           channelId,
           excludeIds: localSeen,
+          ngList,
           publishedAfter: "",
           skipStats,
           take: perQueryLimit,
@@ -194,7 +230,7 @@ export async function fetchYouTubeRecipes({
       }
     }
 
-    const skipSummary = `非日本語:${skipStats.nonJapanese}/除外ワード:${skipStats.excludedKeyword}/登録済:${skipStats.alreadyInLedger}`;
+    const skipSummary = `非日本語:${skipStats.nonJapanese}/除外ワード:${skipStats.excludedKeyword}/料理シグナル無:${skipStats.noCookingSignal}/NG:${skipStats.ngList}/登録済:${skipStats.alreadyInLedger}`;
     return {
       source: "YouTube",
       status: "SUCCESS",
