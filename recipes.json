@@ -1,5 +1,127 @@
 [
   {
+    "id": "yt_sdE10wVtjlc",
+    "date": "2026-12-23",
+    "source": "YouTube",
+    "title": "くるくるクレープ",
+    "desc": "ホットケーキミックスとレンジで簡単に作れる",
+    "category": "スイーツ",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/sdE10wVtjlc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=sdE10wVtjlc",
+    "source_url": "https://www.youtube.com/watch?v=sdE10wVtjlc",
+    "ingredients": [
+      {
+        "name": "たまご",
+        "amount": "1個"
+      },
+      {
+        "name": "牛乳",
+        "amount": "100ml"
+      },
+      {
+        "name": "ホットケーキミックス",
+        "amount": "100g"
+      },
+      {
+        "name": "ホイップ(泡立て済み)",
+        "amount": "200ml"
+      },
+      {
+        "name": "フルーツ",
+        "amount": "お好みで"
+      }
+    ],
+    "steps": [
+      "ボウルにホットケーキミックスをいれ、牛乳を半量いれてかるくまぜたら、残りの牛乳もいれてよくまぜる",
+      "たまごをいれてさらにしっかりまぜ合わせる",
+      "ラップを張ったお皿に生地をおたま半分流して均一に伸ばす",
+      "600Wのレンジで1分10秒〜1分20秒加熱し、お皿のまま冷ます"
+    ],
+    "tips": "生地の周りは1〜2cmあけてラップに流すときれいに仕上がります",
+    "emoji": "🥞",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_rQEVTobmETc",
+    "date": "2026-12-23",
+    "source": "YouTube",
+    "title": "極上すき焼き",
+    "desc": "スーパーの切り落とし肉で作る本格和食の絶品すき焼き",
+    "category": "主菜",
+    "time": 25,
+    "image_url": "https://i.ytimg.com/vi/rQEVTobmETc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=rQEVTobmETc",
+    "source_url": "https://www.youtube.com/watch?v=rQEVTobmETc",
+    "ingredients": [
+      {
+        "name": "牛バラ肉（切り落とし）",
+        "amount": "230g"
+      },
+      {
+        "name": "焼き豆腐",
+        "amount": "150g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1個"
+      },
+      {
+        "name": "長ねぎ",
+        "amount": "1本"
+      },
+      {
+        "name": "しいたけ",
+        "amount": "5個"
+      },
+      {
+        "name": "砂糖",
+        "amount": "10g"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "50g"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "50g"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "150g"
+      },
+      {
+        "name": "[A] しょうゆ",
+        "amount": "200g"
+      },
+      {
+        "name": "牛脂",
+        "amount": "1個"
+      },
+      {
+        "name": "うどん",
+        "amount": "1玉"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      }
+    ],
+    "steps": [
+      "焼き豆腐は3cm角に切り、玉ねぎはくし切りにし、しいたけは半分に切り、長ねぎは斜め切りにする",
+      "ボウルに[A]を入れて混ぜ合わせ、フライパンに牛脂を熱して砂糖と牛バラ肉を並べて両面を焼く",
+      "焼き色がついたら[A]を入れてひと煮立ちさせ、豆腐・玉ねぎ・しいたけ・長ねぎの白い部分を加えて10分ほど煮る",
+      "長ねぎの青い部分を入れてさっと煮て器に盛り付ける"
+    ],
+    "tips": "肉を焼く際に砂糖をまぶすことで旨味が閉じ込められ美味しく仕上がります",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_ueT_RzQyQFE",
     "date": "2026-12-21",
     "source": "YouTube",
@@ -23420,6 +23542,728 @@
     ]
   },
   {
+    "id": "mealdb_53371",
+    "date": "2026-12-21",
+    "source": "TheMealDB",
+    "title": "インゲン豆の四川風炒め",
+    "desc": "ピリッとした辛みがアクセントになる四川風の炒め物",
+    "category": "副菜",
+    "time": 15,
+    "image_url": "https://www.themealdb.com/images/media/meals/i0610h1765659464.jpg",
+    "video_url": "https://www.youtube.com/watch?v=7mzLphZJ3xc",
+    "source_url": "https://www.simplyrecipes.com/recipes/sichuan_style_stir_fried_chinese_long_beans/",
+    "ingredients": [
+      {
+        "name": "インゲン豆",
+        "amount": "200g"
+      },
+      {
+        "name": "ピーナッツ油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "乾燥唐辛子",
+        "amount": "6本"
+      },
+      {
+        "name": "花椒",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "砂糖",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "ごま油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "醤油",
+        "amount": "少々"
+      }
+    ],
+    "steps": [
+      "インゲン豆を食べやすい大きさに切る。",
+      "油を熱したフライパンで唐辛子と花椒を炒め、香りを出す。",
+      "インゲン豆を加えて強火で炒め、調味料で味をととのえる。"
+    ],
+    "tips": "中華鍋がない場合は、深さのある大きめのフライパンを使用すると上手に炒められます。",
+    "emoji": "🥢",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "mealdb_52883",
+    "date": "2026-12-21",
+    "source": "TheMealDB",
+    "title": "スティッキー・トフィー・プディング",
+    "desc": "デーツと黒蜜のコクが広がる伝統的なイギリスのケーキ",
+    "category": "スイーツ",
+    "time": 50,
+    "image_url": "https://www.themealdb.com/images/media/meals/xqqqtu1511637379.jpg",
+    "video_url": "https://www.youtube.com/watch?v=Wytv3bjqJII",
+    "source_url": "https://www.bbc.co.uk/food/recipes/marys_sticky_toffee_41970",
+    "ingredients": [
+      {
+        "name": "バター",
+        "amount": "100g"
+      },
+      {
+        "name": "黒砂糖",
+        "amount": "175g"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "225g"
+      },
+      {
+        "name": "ベーキングパウダー",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "重曹",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "モラセス",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "牛乳",
+        "amount": "275ml"
+      }
+    ],
+    "steps": [
+      "オーブンを180度に予熱し、耐熱皿にバターを塗る",
+      "ボウルにバター、砂糖、卵、粉類、モラセスを入れて混ぜ、牛乳を加えて滑らかにする",
+      "生地を耐熱皿に流し込み、オーブンで35〜40分焼く",
+      "ソースの材料を鍋で加熱して溶かし、焼き上がったプディングにかける"
+    ],
+    "tips": "濃厚なトフィーソースをたっぷりとかけて温かいうちにお召し上がりください",
+    "emoji": "🍮",
+    "tags": []
+  },
+  {
+    "id": "yt_S9ulRL3KORc",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "お弁当の作り置きおかず10選",
+    "desc": "お弁当のおかずにぴったりな定番の作り置きおかずを集めました",
+    "category": "副菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/S9ulRL3KORc/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=S9ulRL3KORc",
+    "source_url": "https://www.youtube.com/watch?v=S9ulRL3KORc",
+    "ingredients": [
+      {
+        "name": "はんぺん",
+        "amount": "1枚"
+      },
+      {
+        "name": "ベーコン",
+        "amount": "4枚"
+      },
+      {
+        "name": "チーズ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "食材を食べやすい大きさに切る",
+      "フライパンや電子レンジで加熱して火を通す",
+      "味付けをしてよく絡ませる"
+    ],
+    "tips": "お弁当に入れる際はしっかりと冷ましてから詰めてください",
+    "emoji": "🍱",
+    "tags": []
+  },
+  {
+    "id": "yt_4SI8fGdZTzk",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "夏野菜の基本副菜3選",
+    "desc": "火を使わずに作れるさっぱりとした夏野菜の常備菜",
+    "category": "副菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/4SI8fGdZTzk/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=4SI8fGdZTzk",
+    "source_url": "https://www.youtube.com/watch?v=4SI8fGdZTzk",
+    "ingredients": [
+      {
+        "name": "切干大根",
+        "amount": "30g"
+      },
+      {
+        "name": "きゅうり",
+        "amount": "1本"
+      },
+      {
+        "name": "オクラ",
+        "amount": "8本"
+      },
+      {
+        "name": "なす",
+        "amount": "1本"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "5個"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      }
+    ],
+    "steps": [
+      "材料をそれぞれ食べやすい大きさに切る",
+      "調味料と和えて味をなじませる"
+    ],
+    "tips": "火を使わず簡単に作れるので作り置きに最適です",
+    "emoji": "🥒",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "mealdb_53056",
+    "date": "2026-12-21",
+    "source": "TheMealDB",
+    "title": "クロアチア風ラム肉のペカ",
+    "desc": "羊肉と野菜をオーブンでじっくり焼き上げる伝統料理",
+    "category": "主菜",
+    "time": 120,
+    "image_url": "https://www.themealdb.com/images/media/meals/pn59o51628769837.jpg",
+    "video_url": "https://www.youtube.com/watch?v=K0ipnz4fwJI",
+    "source_url": "https://flawlessfood.co.uk/croatian-lamb-peka/",
+    "ingredients": [
+      {
+        "name": "じゃがいも",
+        "amount": "150g"
+      },
+      {
+        "name": "ズッキーニ",
+        "amount": "1/4本"
+      },
+      {
+        "name": "にんじん",
+        "amount": "1/4本"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "1/4個"
+      },
+      {
+        "name": "なす",
+        "amount": "少々"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/4個"
+      },
+      {
+        "name": "ラム肩肉",
+        "amount": "200g"
+      },
+      {
+        "name": "ニンニクソース",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "トマトピューレ",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "20ml"
+      },
+      {
+        "name": "タイム",
+        "amount": "少々"
+      },
+      {
+        "name": "白ワイン",
+        "amount": "60ml"
+      },
+      {
+        "name": "黒こしょう",
+        "amount": "少々"
+      }
+    ],
+    "steps": [
+      "オーブンを200度に予熱し、ラム肉を食べやすい大きさに切る",
+      "オリーブオイル、ニンニク、トマトピューレ、塩こしょうを混ぜてマリネ液を作る",
+      "耐熱容器に切った野菜を敷き、その上にラム肉をのせてマリネ液と白ワインを回しかける",
+      "ハーブをのせて蓋をし、オーブンで約1時間半焼き上げる",
+      "蓋を外してさらに20〜30分焼き、全体に火を通す"
+    ],
+    "tips": "蓋がない場合はアルミホイルでしっかり覆ってからオーブンに入れてください",
+    "emoji": "🥩",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53446",
+    "date": "2026-12-21",
+    "source": "TheMealDB",
+    "title": "セモリナ団子のクリアスープ",
+    "desc": "バターの風味が豊かなもっちりセモリナ団子を浮かべた優しい味わいの温かいスープ",
+    "category": "汁物",
+    "time": 30,
+    "image_url": "https://www.themealdb.com/images/media/meals/qserum1780156275.jpg",
+    "video_url": "",
+    "source_url": "https://www.austria.info/en-gb/recipes/clear-soup-with-semolina-dumplings/",
+    "ingredients": [
+      {
+        "name": "セモリナ粉",
+        "amount": "60g"
+      },
+      {
+        "name": "バター",
+        "amount": "30g"
+      },
+      {
+        "name": "卵",
+        "amount": "1/2個"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "ナツメグ",
+        "amount": "少々"
+      },
+      {
+        "name": "ビーフスープ",
+        "amount": "500ml"
+      },
+      {
+        "name": "パセリ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "室温に戻したバターをボウルでクリーム状にし、塩とナツメグを加える",
+      "卵を加えてよく混ぜ、セモリナ粉を加えてなめらかになるまで混ぜて15〜20分休ませる",
+      "スプーンを使って生地を団子状に成形する",
+      "塩を加えた湯で団子を10〜15分ほど弱火で茹でる",
+      "温めたスープに茹で上がった団子を入れ、パセリを散らす"
+    ],
+    "tips": "生地を休ませることで団子がふっくらと仕上がります。茹でる際は強火で煮立たせないように注意してください。",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53398",
+    "date": "2026-12-21",
+    "source": "TheMealDB",
+    "title": "カドボラニ（アフガニスタンのカボチャ煮込み）",
+    "desc": "甘く煮込んだカボチャにヨーグルトソースを合わせた絶品料理",
+    "category": "副菜",
+    "time": 30,
+    "image_url": "https://www.themealdb.com/images/media/meals/walmi81779552709.jpg",
+    "video_url": "https://www.youtube.com/shorts/DQmh54vl4LE",
+    "source_url": "https://www.afghanaid.org.uk/kadu-borani-recipe",
+    "ingredients": [
+      {
+        "name": "カボチャ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1個"
+      },
+      {
+        "name": "ニンニク",
+        "amount": "1片"
+      },
+      {
+        "name": "青唐辛子",
+        "amount": "適量"
+      },
+      {
+        "name": "油",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] ターメリック",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "200ml"
+      },
+      {
+        "name": "プレーンヨーグルト",
+        "amount": "大さじ4"
+      }
+    ],
+    "steps": [
+      "カボチャは一口大に切り、玉ねぎは薄切り、ニンニクはすりおろす",
+      "フライパンに油を熱し、カボチャと玉ねぎをそれぞれ揚げ焼きにして取り出す",
+      "別の鍋に少量の油とターメリックを熱し、[A]を加えて煮立てる",
+      "カボチャ、玉ねぎ、ニンニクを重ねて入れ、弱火で水分が飛ぶまで煮込む",
+      "皿にヨーグルトを敷いてカボチャを盛り付け、さらにヨーグルトと青唐辛子をかける"
+    ],
+    "tips": "カボチャをあらかじめ揚げ焼きにすることで香ばしさとコクが増します",
+    "emoji": "🎃",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53133",
+    "date": "2026-12-21",
+    "source": "TheMealDB",
+    "title": "アサード",
+    "desc": "炭火でじっくり香ばしく焼き上げる本格アルゼンチン風牛肉のバーベキュー",
+    "category": "主菜",
+    "time": 120,
+    "image_url": "https://www.themealdb.com/images/media/meals/kgfh3q1763075438.jpg",
+    "video_url": "https://www.youtube.com/watch?v=q5f6Z6i1hQ8",
+    "source_url": "https://www.munchery.com/blog/the-ten-iconic-dishes-of-argentina-and-how-to-cook-them-at-home/",
+    "ingredients": [
+      {
+        "name": "牛肉の塊肉ミックス",
+        "amount": "2kg"
+      },
+      {
+        "name": "チョリソー",
+        "amount": "4本"
+      },
+      {
+        "name": "モルシージャ",
+        "amount": "2本"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "グリルで薪を燃やして炭火のゆきどまりを作る",
+      "牛肉のカット全体にたっぷりと塩を振る",
+      "厚い肉を炭から遠くに置き、途中でチョリソーとモルシージャを加えて焼く",
+      "時々返しながら好みの焼き加減になるまでじっくり火を通す",
+      "10分ほど休ませてからスライスし、お好みでソースを添える"
+    ],
+    "tips": "薪と炭を組み合わせることで安定した火加減と風味豊かな仕上がりになります",
+    "emoji": "🥩",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53196",
+    "date": "2026-12-21",
+    "source": "TheMealDB",
+    "title": "エビのトムヤムクン",
+    "desc": "本場の味が自宅で簡単に楽しめる酸っぱ辛いエスニックスープ",
+    "category": "汁物",
+    "time": 15,
+    "image_url": "https://www.themealdb.com/images/media/meals/9c5nlx1763424766.jpg",
+    "video_url": "https://www.youtube.com/watch?v=FJer_Cutb2I",
+    "source_url": "https://www.bbcgoodfood.com/recipes/tom-yum-hot-sour-soup-prawns",
+    "ingredients": [
+      {
+        "name": "鶏ガラスープ",
+        "amount": "700ml"
+      },
+      {
+        "name": "レモングラス",
+        "amount": "1本"
+      },
+      {
+        "name": "カー（タイ生姜）",
+        "amount": "5枚"
+      },
+      {
+        "name": "パクチーの根",
+        "amount": "6株分"
+      },
+      {
+        "name": "バイマックルー（コブミカンの葉）",
+        "amount": "3枚"
+      },
+      {
+        "name": "エビ",
+        "amount": "6尾"
+      },
+      {
+        "name": "[A] ナンプラー",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 青唐辛子",
+        "amount": "6本"
+      },
+      {
+        "name": "[A] ライム果汁",
+        "amount": "大さじ4"
+      }
+    ],
+    "steps": [
+      "鍋に鶏ガラスープを入れて沸騰させ、レモングラス、カー、パクチーの根、バイマックルーを加えて2分間煮込む",
+      "エビと[A]を加えて再び沸騰させ、味を調えてからパクチーの葉を飾る"
+    ],
+    "tips": "酸味と塩気はお好みでライム果汁とナンプラーを追加して調整してください",
+    "emoji": "🦐",
+    "tags": []
+  },
+  {
+    "id": "mealdb_52897",
+    "date": "2026-12-21",
+    "source": "TheMealDB",
+    "title": "キャロットケーキ",
+    "desc": "すりおろし人参とクルミがたっぷり入ったしっとり焼き菓子",
+    "category": "スイーツ",
+    "time": 95,
+    "image_url": "https://www.themealdb.com/images/media/meals/vrspxv1511722107.jpg",
+    "video_url": "https://www.youtube.com/watch?v=asjZ7iTrGKA",
+    "source_url": "https://www.bbc.co.uk/food/recipes/classic_carrot_cake_08513",
+    "ingredients": [
+      {
+        "name": "サラダ油",
+        "amount": "450ml"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "400g"
+      },
+      {
+        "name": "重曹",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "砂糖",
+        "amount": "550ml"
+      },
+      {
+        "name": "卵",
+        "amount": "5個"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "シナモン",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "人参",
+        "amount": "500g"
+      },
+      {
+        "name": "クルミ",
+        "amount": "150g"
+      },
+      {
+        "name": "[A] クリームチーズ",
+        "amount": "200g"
+      },
+      {
+        "name": "[A] カスターシュガー",
+        "amount": "150g"
+      },
+      {
+        "name": "[A] バター",
+        "amount": "100g"
+      }
+    ],
+    "steps": [
+      "オーブンを160度に予熱し、ケーキ型にシートを敷く",
+      "人参とクルミ以外の材料をボウルで混ぜ合わせ、すりおろし人参とクルミを加えて混ぜる",
+      "型に生地を流し入れ、オーブンで約1時間15分焼き、取り出して冷ます",
+      "[A]をボウルで泡立ててフロスティングを作り、冷めたケーキの上に塗る"
+    ],
+    "tips": "焼き上がったケーキは竹串を刺して生地がついてこないか確認してください",
+    "emoji": "🥕",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53213",
+    "date": "2026-12-21",
+    "source": "TheMealDB",
+    "title": "タイ風フィッシュヌードル",
+    "desc": "旨味たっぷりのエスニックな海鮮スープ麺",
+    "category": "ご飯・麺",
+    "time": 15,
+    "image_url": "https://www.themealdb.com/images/media/meals/a2ec961763587756.jpg",
+    "video_url": "https://www.youtube.com/watch?v=rRwnwCd5om8",
+    "source_url": "https://www.bbcgoodfood.com/recipes/thai-style-fish-broth-greens",
+    "ingredients": [
+      {
+        "name": "ブラウンライスヌードル",
+        "amount": "100g"
+      },
+      {
+        "name": "[A] 鶏ガラスープ",
+        "amount": "500ml"
+      },
+      {
+        "name": "[A] レッドカレーペースト",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] ライムの葉",
+        "amount": "4枚"
+      },
+      {
+        "name": "[A] ナンプラー",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "250ml"
+      },
+      {
+        "name": "白身魚",
+        "amount": "200g"
+      },
+      {
+        "name": "むきエビ",
+        "amount": "100g"
+      },
+      {
+        "name": "チンゲン菜",
+        "amount": "2株"
+      },
+      {
+        "name": "パクチー",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "ヌードルを表示通りに茹でて水気を切る",
+      "鍋に[A]を入れて煮立たせる",
+      "一口大に切った白身魚を加えて煮る",
+      "ヌードル、エビ、チンゲン菜を加えて火が通るまで煮る"
+    ],
+    "tips": "魚介に火が通りすぎないよう手早く煮込むのが美味しく仕上げるコツです",
+    "emoji": "🍜",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "mealdb_52916",
+    "date": "2026-12-21",
+    "source": "TheMealDB",
+    "title": "洋梨のタルトタタン",
+    "desc": "キャラメリゼした洋梨とりんごの風味が絶品のフランス風タルト",
+    "category": "スイーツ",
+    "time": 60,
+    "image_url": "https://www.themealdb.com/images/media/meals/rxvxrr1511797671.jpg",
+    "video_url": "https://www.youtube.com/watch?v=8U1tKWKDeWA",
+    "source_url": "https://www.bbcgoodfood.com/recipes/4778/pear-tarte-tatin",
+    "ingredients": [
+      {
+        "name": "洋梨",
+        "amount": "8個"
+      },
+      {
+        "name": "グラニュー糖",
+        "amount": "100g"
+      },
+      {
+        "name": "バター",
+        "amount": "100g"
+      },
+      {
+        "name": "スターアニス",
+        "amount": "2個"
+      },
+      {
+        "name": "カルダモン",
+        "amount": "3個"
+      },
+      {
+        "name": "シナモンスティック",
+        "amount": "1本"
+      },
+      {
+        "name": "ブランデー",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "冷凍パイ生地",
+        "amount": "500g"
+      }
+    ],
+    "steps": [
+      "洋梨の芯を取り、皮をむいて半分に切る",
+      "フライパンに砂糖、バター、スパイス類を入れて加熱し、キャラメル状にする",
+      "洋梨を加えてソースの中で絡めながら煮込み、ブランデーを振って取り出す",
+      "パイ生地をフライパンのサイズに合わせた円形にくり抜く",
+      "洋梨を並べたフライパンに生地をかぶせて端を押し込み、オーブンで焼き上げる"
+    ],
+    "tips": "洋梨はしっかりとキャラメリゼすることで香ばしさと深い味わいが増します",
+    "emoji": "🍐",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_KtMsO6lqMPE",
+    "date": "2026-12-21",
+    "source": "YouTube",
+    "title": "お弁当おかず5品まとめ作り",
+    "desc": "朝の弁当作りがラクになる冷凍ストックおかず",
+    "category": "時短",
+    "time": 60,
+    "image_url": "https://i.ytimg.com/vi/KtMsO6lqMPE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=KtMsO6lqMPE",
+    "source_url": "https://www.youtube.com/watch?v=KtMsO6lqMPE",
+    "ingredients": [
+      {
+        "name": "豚ひき肉",
+        "amount": "200g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "小松菜",
+        "amount": "1束"
+      },
+      {
+        "name": "人参",
+        "amount": "1/2本"
+      },
+      {
+        "name": "ちくわ",
+        "amount": "2本"
+      }
+    ],
+    "steps": [
+      "食材をそれぞれ下ごしらえしてハンバーグや副菜の調理を進める",
+      "卵焼きを焼き、人参のきんぴらと小松菜のおひたしを作る",
+      "ちくわの磯辺焼きを作り、すべての料理を冷ます",
+      "お弁当用のカップに小分けにして冷凍保存する"
+    ],
+    "tips": "冷凍保存する際はしっかりと粗熱を取り、空気が入らないように密閉するのがコツです。",
+    "emoji": "🍱",
+    "tags": []
+  },
+  {
     "id": "yt_jLiNGXdUBWw",
     "date": "2026-12-20",
     "source": "YouTube",
@@ -24026,6 +24870,193 @@
     ]
   },
   {
+    "id": "mealdb_53340",
+    "date": "2026-12-20",
+    "source": "TheMealDB",
+    "title": "ホッジポッジ",
+    "desc": "新じゃがいผูや人参などの野菜をミルクとバターで煮込んだ優しい味わいのスープ煮",
+    "category": "汁物",
+    "time": 30,
+    "image_url": "https://www.themealdb.com/images/media/meals/xihv0c1764447887.jpg",
+    "video_url": "",
+    "source_url": "https://canadianfoodfocus.org/recipes/classic-canadian-dish-hodge-podge/",
+    "ingredients": [
+      {
+        "name": "新じゃがいも",
+        "amount": "200g"
+      },
+      {
+        "name": "人参",
+        "amount": "200g"
+      },
+      {
+        "name": "インゲン",
+        "amount": "50g"
+      },
+      {
+        "name": "グリンピース",
+        "amount": "25g"
+      },
+      {
+        "name": "牛乳",
+        "amount": "300ml"
+      },
+      {
+        "name": "生クリーム",
+        "amount": "50ml"
+      },
+      {
+        "name": "バター",
+        "amount": "40g"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "黒こしょう",
+        "amount": "少々"
+      }
+    ],
+    "steps": [
+      "一口大に切った人参とじゃがいもを茹で、インゲンとグリンピースもさっと茹でて水気を切る",
+      "鍋でバターを溶かし、下茹でた野菜を入れて温める",
+      "牛乳と生クリームを加えて沸騰させ、弱火にして塩こしょうで味を調える",
+      "ハーブを加えて弱火で10分ほど煮込んで仕上げる"
+    ],
+    "tips": "野菜は柔らかくなるまでしっかり茹でておくことで、ミルクと合わせたときに味がよく馴染みます。",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53405",
+    "date": "2026-12-20",
+    "source": "TheMealDB",
+    "title": "長ねぎと米のオーブン焼き",
+    "desc": "長ねぎの甘みとスパイスが香る香ばしいベジタリアンオーブン焼き",
+    "category": "主菜",
+    "time": 75,
+    "image_url": "https://www.themealdb.com/images/media/meals/p5m3w21779644533.jpg",
+    "video_url": "https://www.youtube.com/watch?v=uRAmHFjVMEA",
+    "source_url": "https://www.myalbanianfood.com/recipe/albanian-tave-presh-meatless-leek-bake/",
+    "ingredients": [
+      {
+        "name": "長ねぎ",
+        "amount": "500g"
+      },
+      {
+        "name": "赤ピーマン",
+        "amount": "3個"
+      },
+      {
+        "name": "米",
+        "amount": "200g"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1片"
+      },
+      {
+        "name": "野菜スープ",
+        "amount": "1L"
+      },
+      {
+        "name": "パプリカパウダー",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "オレガノ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "パセリ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "バジル",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "オリーブオイルで長ねぎをきつね色になるまで炒める",
+      "赤ピーマン、にんにく、スープ、スパイス、米を加えて混ぜる",
+      "沸騰させてから2分ほど煮込む",
+      "耐熱皿に流し込み、180度のオーブンで1時間焼く"
+    ],
+    "tips": "焼き上がった後はオーブンの中で10分ほど冷ますと味が落ち着きます",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "mealdb_52764",
+    "date": "2026-12-20",
+    "source": "TheMealDB",
+    "title": "エビのサガナキ風",
+    "desc": "旨みたっぷりのトマトソースにフェタチーズが絡むギリシャの伝統料理",
+    "category": "主菜",
+    "time": 45,
+    "image_url": "https://www.themealdb.com/images/media/meals/wuvryu1468232995.jpg",
+    "video_url": "https://www.youtube.com/watch?v=uO0ejc85zSE",
+    "source_url": "https://www.themealdb.com/meal/52764",
+    "ingredients": [
+      {
+        "name": "エビ",
+        "amount": "500g"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1個"
+      },
+      {
+        "name": "パセリ",
+        "amount": "適量"
+      },
+      {
+        "name": "白ワイン",
+        "amount": "250ml"
+      },
+      {
+        "name": "カットトマト缶",
+        "amount": "1缶(400g)"
+      },
+      {
+        "name": "にんにく",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "フェタチーズ",
+        "amount": "200g"
+      }
+    ],
+    "steps": [
+      "エビを茹でて殻をむき、頭と尾を残して下処理をする",
+      "鍋に油を熱し、玉ねぎをしんなりするまで炒めてからパセリ、白ワイン、トマト、にんにく、オリーブオイルを加え、とろみがつくまで煮込む",
+      "ソースにとろみがついたらエビを加え、さらに約5分煮込む",
+      "フェタチーズを加え、火から下ろしてチーズが溶け始めるまで待つ"
+    ],
+    "tips": "ソースを煮詰める際は焦げ付かないよう時々かき混ぜ、パンと一緒に温かいうちにお召し上がりください",
+    "emoji": "🦐",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_lKBT18YC7q8",
     "date": "2026-12-19",
     "source": "YouTube",
@@ -24197,6 +25228,145 @@
       "再び弱火で温めて、沸騰する直前に火を止める"
     ],
     "tips": "レシピにこだわらず、その時にある旬の食材をたっぷりと使って自由に作るのが美味しく作るコツです",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53466",
+    "date": "2026-12-19",
+    "source": "TheMealDB",
+    "title": "ベルギー風チキン煮込み",
+    "desc": "鶏肉と野菜をクリームで煮込んだベルギーの伝統料理",
+    "category": "主菜",
+    "time": 40,
+    "image_url": "https://www.themealdb.com/images/media/meals/nmxec11782498644.jpg",
+    "video_url": "",
+    "source_url": "https://junedarville.com/waterzooi.html",
+    "ingredients": [
+      {
+        "name": "鶏もも肉",
+        "amount": "1枚"
+      },
+      {
+        "name": "鶏むね肉",
+        "amount": "1枚"
+      },
+      {
+        "name": "ニンジン",
+        "amount": "1/2本"
+      },
+      {
+        "name": "長ネギ",
+        "amount": "1本"
+      },
+      {
+        "name": "セロリ",
+        "amount": "1/2本"
+      },
+      {
+        "name": "ジャガイモ",
+        "amount": "100g"
+      },
+      {
+        "name": "ニンニク",
+        "amount": "2片"
+      },
+      {
+        "name": "バター",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "生クリーム",
+        "amount": "150ml"
+      },
+      {
+        "name": "卵黄",
+        "amount": "1個分"
+      },
+      {
+        "name": "塩コショウ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "鍋に鶏肉と水、ニンニクを入れて茹で、スープを取り出してから鶏肉を食べやすく切る",
+      "バターで千切りにした野菜を炒め、鶏肉を加える",
+      "スープと生クリーム、ジャガイモを加えて柔らかくなるまで煮込む",
+      "卵黄を少量のクリームで溶いてから鍋に加え、とろみをつける"
+    ],
+    "tips": "仕上げに卵黄を加えることでスープにとろみがつき、本場のまろやかな味わいに仕上がります",
+    "emoji": "🍲",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53057",
+    "date": "2026-12-19",
+    "source": "TheMealDB",
+    "title": "クロアチア風ビーフシチュー",
+    "desc": "牛肉と野菜をじっくり煮込んだ伝統的なクロアチアのグーラッシュ",
+    "category": "主菜",
+    "time": 120,
+    "image_url": "https://www.themealdb.com/images/media/meals/n1hcou1628770088.jpg",
+    "video_url": "https://www.youtube.com/watch?v=ipEz5u2T7KM",
+    "source_url": "https://www.chasingthedonkey.com/croatian-recipes-traditional-croatian-goulash/",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "amount": "300g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1個"
+      },
+      {
+        "name": "にんじん",
+        "amount": "1本"
+      },
+      {
+        "name": "にんにく",
+        "amount": "1片"
+      },
+      {
+        "name": "赤ワイン",
+        "amount": "100ml"
+      },
+      {
+        "name": "水",
+        "amount": "1000ml"
+      },
+      {
+        "name": "マスタード",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "塩",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "パプリカパウダー",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "ローリエ",
+        "amount": "1枚"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "牛肉を一口大に切り、マスタードとスパイスで下味をつけて1時間ほど冷蔵庫で寝かせる",
+      "鍋に油を熱し、牛肉の表面をこんがりと焼いて一度取り出す",
+      "みじん切りにした玉ねぎとすりおろしたにんじんを弱火で15分ほど炒める",
+      "野菜が柔らかくなったら肉と調味料、ワインを加え、アルコールを飛ばしながら煮込む",
+      "水を加え、蓋をして弱火で柔らかくなるまでじっくり煮込む"
+    ],
+    "tips": "肉をあらかじめマスタードとスパイスに漬け込むことで、お肉が柔らかく風味豊かに仕上がります。",
     "emoji": "🍲",
     "tags": []
   },
@@ -24393,6 +25563,122 @@
     "emoji": "🐟",
     "tags": [
       "フライパンだけ"
+    ]
+  },
+  {
+    "id": "mealdb_53131",
+    "date": "2026-12-18",
+    "source": "TheMealDB",
+    "title": "ノルウェープリンスケーキ",
+    "desc": "香ばしいアーモンドフィリングをタルト生地で包んで焼き上げる北欧の伝統菓子",
+    "category": "スイーツ",
+    "time": 60,
+    "image_url": "https://www.themealdb.com/images/media/meals/9zqrod1763075574.jpg",
+    "video_url": "https://www.youtube.com/watch?v=MBh7sQcdzwo",
+    "source_url": "https://scandinaviancookbook.com/fyrstekake-norwegian-prince-cake/",
+    "ingredients": [
+      {
+        "name": "砂糖",
+        "amount": "大さじ6"
+      },
+      {
+        "name": "バニラエッセンス",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "バター",
+        "amount": "80g"
+      },
+      {
+        "name": "卵黄",
+        "amount": "2個"
+      },
+      {
+        "name": "薄力粉",
+        "amount": "200g"
+      },
+      {
+        "name": "ベーキングパウダー",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "アーモンド",
+        "amount": "120g"
+      },
+      {
+        "name": "ブラウンシュガー",
+        "amount": "大さじ6"
+      },
+      {
+        "name": "溶かしバター",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      }
+    ],
+    "steps": [
+      "砂糖、バニラ、バターを混ぜ合わせ、卵黄、薄力粉、ベーキングパウダーを加えて滑らかになるまでこね、冷蔵庫で30分以上休ませる",
+      "フードプロセッサーでアーモンドと砂糖を細かく砕き、バター、卵、香料を混ぜ合わせてフィリングを作る",
+      "生地の3/2を型に敷き詰め、アーモンドフィリングを均等に広げる",
+      "残りの生地を棒状にして格子状に上に乗せ、溶き卵を塗って175度のオーブンで45分焼く"
+    ],
+    "tips": "生地を型に敷き込む際は、側面まで均等の厚さになるようにしっかりと押さえてください",
+    "emoji": "🥮",
+    "tags": []
+  },
+  {
+    "id": "mealdb_53492",
+    "date": "2026-12-18",
+    "source": "TheMealDB",
+    "title": "ブルガリアン グリーンサラダ",
+    "desc": "シャキシャキ野菜をビネガーとオリーブオイルでさっぱり味わう",
+    "category": "副菜",
+    "time": 10,
+    "image_url": "https://www.themealdb.com/images/media/meals/6awyvm1782685205.jpg",
+    "video_url": "",
+    "source_url": "https://cookinglsl.com/bulgarian-green-salad-recipe/#wprm-recipe-container-24454",
+    "ingredients": [
+      {
+        "name": "レタス",
+        "amount": "1/4玉"
+      },
+      {
+        "name": "ラディッシュ",
+        "amount": "3〜4個"
+      },
+      {
+        "name": "きゅうり",
+        "amount": "1/2本"
+      },
+      {
+        "name": "青ネギ",
+        "amount": "2本"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      },
+      {
+        "name": "りんご酢",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "ボウルに食べやすく切ったレタスを入れる。",
+      "薄切りにしたラディッシュ、きゅうり、小口切りの青ネギを加える。",
+      "酢とオリーブオイルを回しかけ、塩を振って優しく和える。",
+      "お好みでゆで卵やハーブをトッピングして仕上げる。"
+    ],
+    "tips": "野菜の水気をしっかり切ることでドレッシングがよく馴染み美味しく仕上がります。",
+    "emoji": "🥗",
+    "tags": [
+      "火を使わない"
     ]
   }
 ]
