@@ -1,5 +1,167 @@
 [
   {
+    "id": "yt_9_mFfayQbYA",
+    "date": "2026-12-24",
+    "source": "YouTube",
+    "title": "ワンパンハンバーグ",
+    "desc": "フライパンひとつで簡単に作れるジューシーなハンバーグ",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/9_mFfayQbYA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=9_mFfayQbYA",
+    "source_url": "https://www.youtube.com/watch?v=9_mFfayQbYA",
+    "ingredients": [
+      {
+        "name": "合挽き肉",
+        "amount": "200g"
+      },
+      {
+        "name": "玉ねぎ",
+        "amount": "1/2個"
+      },
+      {
+        "name": "パン粉",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "牛乳",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] ケチャップ",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 中濃ソース",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "50ml"
+      }
+    ],
+    "steps": [
+      "ボウルに合い挽き肉、みじん切りにした玉ねぎ、パン粉、牛乳を入れてよくこね、小判型に成形する",
+      "フライパンに油を引いて中火で熱し、成形したタネの両面にこんがりと焼き色がつくまで焼く",
+      "[A]を加えて蓋をし、弱火で5分ほど蒸し焼きにしてソースをからめる"
+    ],
+    "tips": "蓋をして蒸し焼きにすることで中までしっかり火が通りふっくら仕上がります",
+    "emoji": "🍳",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_hMrf6fa7rIw",
+    "date": "2026-12-24",
+    "source": "YouTube",
+    "title": "大根の千枚漬け風",
+    "desc": "塩麹と甘酢で漬けたさっぱりとした千枚漬け風",
+    "category": "副菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/hMrf6fa7rIw/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=hMrf6fa7rIw",
+    "source_url": "https://www.youtube.com/watch?v=hMrf6fa7rIw",
+    "ingredients": [
+      {
+        "name": "大根",
+        "amount": "1/2本(500g)"
+      },
+      {
+        "name": "塩麹",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 米酢",
+        "amount": "大さじ4"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ1と1/2"
+      },
+      {
+        "name": "昆布(細切り)",
+        "amount": "適量"
+      },
+      {
+        "name": "ゆず皮(細切り)",
+        "amount": "適量"
+      },
+      {
+        "name": "赤唐辛子",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "大根の皮をむき、薄くスライスする",
+      "大根に塩麹を揉み込んでしばらく置き、水気をしっかりと絞る",
+      "ボウルに[A]を合わせて混ぜて漬けダレを作る",
+      "密閉容器に水気を絞った大根、昆布、ゆず皮、赤唐辛子を入れ、[A]を回しかけて15分漬け込む"
+    ],
+    "tips": "冷蔵庫で3〜4日保存可能なので作り置きにもおすすめです",
+    "emoji": "🥢",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_vmHdB00DINE",
+    "date": "2026-12-24",
+    "source": "YouTube",
+    "title": "リンゴのフレンチトースト",
+    "desc": "ジューシーなリンゴを挟んで焼き上げる絶品フレンチトースト",
+    "category": "スイーツ",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/vmHdB00DINE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=vmHdB00DINE",
+    "source_url": "https://www.youtube.com/watch?v=vmHdB00DINE",
+    "ingredients": [
+      {
+        "name": "[A] りんご",
+        "amount": "1個"
+      },
+      {
+        "name": "[A] グラニュー糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] レモン汁",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "食パン",
+        "amount": "4枚"
+      },
+      {
+        "name": "[B] 卵",
+        "amount": "2個"
+      },
+      {
+        "name": "[B] 牛乳",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[B] 砂糖",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "バター",
+        "amount": "10g"
+      }
+    ],
+    "steps": [
+      "耐熱容器に薄切りしたりんごを入れ、[A]を加えて混ぜ合わせたら電子レンジで加熱してコンポートを作る",
+      "食パンを麺棒などで薄く伸ばし、作ったコンポートを挟む",
+      "ボウルに[B]を混ぜ合わせて卵液を作り、挟んだ食パンを浸す",
+      "フライパンにバターを溶かし、浸した食パンを両面こんがりと焼く"
+    ],
+    "tips": "りんごを電子レンジで加熱することで時短になり、柔らかくジューシーな食感に仕上がります。",
+    "emoji": "🍎",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_sdE10wVtjlc",
     "date": "2026-12-23",
     "source": "YouTube",
