@@ -1,5 +1,247 @@
 [
   {
+    "id": "yt_ghfSKYL9EHU",
+    "date": "2026-12-25",
+    "source": "YouTube",
+    "title": "極上サイコロステーキ",
+    "desc": "焼き過ぎの失敗なしで肉の旨味を閉じ込める極上のサイコロステーキ",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/ghfSKYL9EHU/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=ghfSKYL9EHU",
+    "source_url": "https://www.youtube.com/watch?v=ghfSKYL9EHU",
+    "ingredients": [
+      {
+        "name": "牛ステーキ肉",
+        "amount": "300g"
+      },
+      {
+        "name": "塩",
+        "amount": "少々"
+      },
+      {
+        "name": "胡椒",
+        "amount": "少々"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] ニンニクチューブ",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "牛肉に塩と胡椒をしっかりと下味として振る",
+      "フライパンにサラダ油を熱し、牛肉の全面を香ばしく焼き上げる",
+      "火を弱めて[A]を加えて全体にからめながら軽く煮詰める",
+      "食べやすい大きさに切り分けて器に盛り付ける"
+    ],
+    "tips": "強火で一気に表面を焼き固めることで、肉汁を閉じ込めてジューシーに仕上がります",
+    "emoji": "🥩",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_jXUywxJvQ6I",
+    "date": "2026-12-25",
+    "source": "YouTube",
+    "title": "ツナマヨ弁当",
+    "desc": "火を使わず簡単に作れる絶品ツナマヨ弁当",
+    "category": "ご飯・麺",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/jXUywxJvQ6I/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=jXUywxJvQ6I",
+    "source_url": "https://www.youtube.com/watch?v=jXUywxJvQ6I",
+    "ingredients": [
+      {
+        "name": "ご飯",
+        "amount": "200g"
+      },
+      {
+        "name": "ツナ缶",
+        "amount": "1缶"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      },
+      {
+        "name": "油",
+        "amount": "少量"
+      },
+      {
+        "name": "[A] マヨネーズ",
+        "amount": "大さじ1半"
+      },
+      {
+        "name": "[A] ほんだし",
+        "amount": "小さじ1/3"
+      },
+      {
+        "name": "醤油",
+        "amount": "1回し"
+      },
+      {
+        "name": "味の素",
+        "amount": "2振り"
+      },
+      {
+        "name": "刻み海苔",
+        "amount": "適量"
+      },
+      {
+        "name": "鰹粉",
+        "amount": "2g"
+      },
+      {
+        "name": "小ネギ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "油を切ったツナ缶に[A]を入れて混ぜる",
+      "タッパーに油を引いて卵を割り入れ、軽くラップをして600Wで1分10秒レンジ加熱する",
+      "ご飯の上に刻み海苔、小ネギ、醤油、味の素、鰹粉、目玉焼き、ツナマヨをのせる"
+    ],
+    "tips": "レンジで卵を加熱する際は爆発を防ぐために必ず軽くラップをかけてください",
+    "emoji": "🍱",
+    "tags": [
+      "レンジだけ",
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_XCD248pC738",
+    "date": "2026-12-25",
+    "source": "YouTube",
+    "title": "松茸の茶碗蒸し",
+    "desc": "市販のお吸い物を使うだけで驚くほど簡単に料亭の味が自宅で作れます",
+    "category": "副菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/XCD248pC738/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=XCD248pC738",
+    "source_url": "https://www.youtube.com/watch?v=XCD248pC738",
+    "ingredients": [
+      {
+        "name": "卵",
+        "amount": "1個"
+      },
+      {
+        "name": "ぬるま湯",
+        "amount": "120ml"
+      },
+      {
+        "name": "[A] 松茸の味 お吸い物",
+        "amount": "1P"
+      },
+      {
+        "name": "かまぼこ",
+        "amount": "2切れ"
+      },
+      {
+        "name": "銀杏",
+        "amount": "2個"
+      }
+    ],
+    "steps": [
+      "ボウルに卵を溶きほぐし、ぬるま湯と[A]松茸の味お吸い物を加えてよく混ぜ合わせる",
+      "耐熱容器にかまぼこと銀杏を入れ、混ぜ合わせた卵液を静かに注ぎ入れる",
+      "蒸し器や電子レンジを使って中まで火が通るまで加熱する"
+    ],
+    "tips": "卵液を一度濾すことで、なめらかな口当たりに仕上がります",
+    "emoji": "🍮",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_bFw8Z3CK2mM",
+    "date": "2026-12-25",
+    "source": "YouTube",
+    "title": "豚こま大葉チーズボール",
+    "desc": "外はカリッと中はもっちりとろりとするやみつきおかず",
+    "category": "主菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/bFw8Z3CK2mM/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=bFw8Z3CK2mM",
+    "source_url": "https://www.youtube.com/watch?v=bFw8Z3CK2mM",
+    "ingredients": [
+      {
+        "name": "豚こま切れ肉",
+        "amount": "200g"
+      },
+      {
+        "name": "大葉",
+        "amount": "5〜6枚"
+      },
+      {
+        "name": "[A] ピザ用チーズ",
+        "amount": "50g"
+      },
+      {
+        "name": "[A] マヨネーズ",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] にんにくチューブ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 塩こしょう",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] かつお節",
+        "amount": "ひとつまみ"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[B] 醤油",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "[B] みりん",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "[B] 酒",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "[B] 砂糖",
+        "amount": "小さじ2"
+      }
+    ],
+    "steps": [
+      "豚こま切れ肉を細かく切り、刻んだ大葉と[A]の材料を全てボウルに入れてよく混ぜ合わせる",
+      "一口サイズに丸めてフライパンに並べ、サラダ油を回しかけて中火で全体に焼き色がつくまで焼く",
+      "[B]を混ぜ合わせたタレを回し入れ、タレにとろみがつくまで煮詰める"
+    ],
+    "tips": "豚こま肉は細かく切ることでまとまりやすくなり、チーズが溶け出しにくくなります",
+    "emoji": "🧀",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_9_mFfayQbYA",
     "date": "2026-12-24",
     "source": "YouTube",
