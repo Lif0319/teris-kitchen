@@ -1,5 +1,152 @@
 [
   {
+    "id": "yt_TFs43Ppg3Yo",
+    "date": "2026-12-26",
+    "source": "YouTube",
+    "title": "アジのペペロンチーノ",
+    "desc": "アジと青唐辛子醤油の風味が抜群な絶品和風パスタ",
+    "category": "ご飯・麺",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/TFs43Ppg3Yo/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=TFs43Ppg3Yo",
+    "source_url": "https://www.youtube.com/watch?v=TFs43Ppg3Yo",
+    "ingredients": [
+      {
+        "name": "スパゲティ",
+        "amount": "160g"
+      },
+      {
+        "name": "アジ",
+        "amount": "1匹"
+      },
+      {
+        "name": "にんにく",
+        "amount": "2個"
+      },
+      {
+        "name": "青唐辛子醤油",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "大葉",
+        "amount": "2〜3枚"
+      },
+      {
+        "name": "塩",
+        "amount": "適量"
+      },
+      {
+        "name": "オリーブオイル",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "白ワイン",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "すだちまたはレモン",
+        "amount": "お好みで"
+      }
+    ],
+    "steps": [
+      "にんにくと大葉を刻み、アジは三枚におろして骨を取り除き塩を振る",
+      "フライパンにオリーブオイルを熱し、アジを皮目から焼く",
+      "にんにくを加え、アジの身をほぐしながら火を通す",
+      "白ワインと青唐辛子醤油を加え、茹でたスパゲティを絡める",
+      "器に盛り、大葉を散らす"
+    ],
+    "tips": "アジを香ばしく焼き、身をほぐしながら炒めることで旨味がオイル全体に広がります。",
+    "emoji": "🍝",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_o7WFgiqNCdQ",
+    "date": "2026-12-26",
+    "source": "YouTube",
+    "title": "大根と豚ひき肉のとろとろ煮",
+    "desc": "とろとろの餡から豚ひき肉の旨みがあふれる絶品煮込み",
+    "category": "主菜",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/o7WFgiqNCdQ/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=o7WFgiqNCdQ",
+    "source_url": "https://www.youtube.com/watch?v=o7WFgiqNCdQ",
+    "ingredients": [
+      {
+        "name": "大根",
+        "amount": "400g"
+      },
+      {
+        "name": "豚ひき肉",
+        "amount": "240g"
+      },
+      {
+        "name": "小ネギ",
+        "amount": "2本"
+      },
+      {
+        "name": "油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "豆板醤",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "胡椒",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] お酒",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] 中国溜まり醤油",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "小さじ1/3"
+      },
+      {
+        "name": "[A] 鶏がらスープ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "ごま油",
+        "amount": "少々"
+      },
+      {
+        "name": "[B] 水",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[B] 片栗粉",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "フライパンに油と豆板醤を熱し、豚ひき肉を炒める",
+      "切った大根を加えて焼き、[A]を加えて煮込む",
+      "[B]の水溶き片栗粉を回し入れてとろみをつける",
+      "ごま油をまわしかけ、小ネギを散らす"
+    ],
+    "tips": "大根を香ばしく焼きつけてから煮込むことで、味が染み込みやすく美味しく仕上がります。",
+    "emoji": "radish",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_ghfSKYL9EHU",
     "date": "2026-12-25",
     "source": "YouTube",
