@@ -1,5 +1,177 @@
 [
   {
+    "id": "yt_nsFvYc9jhZ0",
+    "date": "2026-12-27",
+    "source": "YouTube",
+    "title": "たたききゅうりのピリ辛ナムル",
+    "desc": "あと一品やおつまみにぴったりのピリ辛ナムル",
+    "category": "副菜",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/nsFvYc9jhZ0/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=nsFvYc9jhZ0",
+    "source_url": "https://www.youtube.com/watch?v=nsFvYc9jhZ0",
+    "ingredients": [
+      {
+        "name": "きゅうり",
+        "amount": "2本"
+      },
+      {
+        "name": "[A] ごま油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 鶏ガラスープの素",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] にんにくチューブ",
+        "amount": "小さじ1/4"
+      },
+      {
+        "name": "[A] 鷹の爪",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "きゅうりはめん棒などで叩いて食べやすい大きさにちぎる",
+      "ポリ袋にきゅうりと[A]を入れてよく揉み込む",
+      "器に盛り付けて白ごまを散らす"
+    ],
+    "tips": "きゅうりを叩くことで味が染み込みやすくなります。しっかり空気を抜いて揉み込むのがコツです。",
+    "emoji": "🥒",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_EbIgumy-UwA",
+    "date": "2026-12-27",
+    "source": "YouTube",
+    "title": "納豆汁",
+    "desc": "東北の郷土料理をアレンジした低糖質で旨味たっぷりの絶品味噌汁",
+    "category": "汁物",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/EbIgumy-UwA/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=EbIgumy-UwA",
+    "source_url": "https://www.youtube.com/watch?v=EbIgumy-UwA",
+    "ingredients": [
+      {
+        "name": "納豆",
+        "amount": "1パック"
+      },
+      {
+        "name": "エノキ",
+        "amount": "100g"
+      },
+      {
+        "name": "絹豆腐",
+        "amount": "150g"
+      },
+      {
+        "name": "水",
+        "amount": "300cc"
+      },
+      {
+        "name": "白だし",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "味噌",
+        "amount": "大さじ1.5"
+      },
+      {
+        "name": "小ネギ",
+        "amount": "適量"
+      },
+      {
+        "name": "からし",
+        "amount": "お好みで適量"
+      }
+    ],
+    "steps": [
+      "エノキは石づきを落として切り、絹豆腐は食べやすい大きさに切る",
+      "鍋に水、白だし、エノキ、豆腐を入れて火にかけ、沸騰させる",
+      "火を弱めて味噌を溶かし入れ、納豆を加える",
+      "器に盛り付け、お好みで小ネギやからしを散らす"
+    ],
+    "tips": "納豆は加熱しすぎないように最後に加えることで風味よく仕上がります",
+    "emoji": "🥣",
+    "tags": []
+  },
+  {
+    "id": "yt_7VyOs0dAATE",
+    "date": "2026-12-27",
+    "source": "YouTube",
+    "title": "レンジ焼きそば",
+    "desc": "電子レンジで作る驚くほど旨い焼きそば",
+    "category": "ご飯・麺",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/7VyOs0dAATE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=7VyOs0dAATE",
+    "source_url": "https://www.youtube.com/watch?v=7VyOs0dAATE",
+    "ingredients": [
+      {
+        "name": "マルちゃん焼そば",
+        "amount": "1P"
+      },
+      {
+        "name": "MIX野菜",
+        "amount": "1P"
+      },
+      {
+        "name": "豚バラ肉",
+        "amount": "2枚"
+      },
+      {
+        "name": "[A] 付属の粉末ソース",
+        "amount": "1P"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] ウスターソース",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] オイスターソース",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] ラード",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 味塩コショウ",
+        "amount": "少々"
+      },
+      {
+        "name": "かつおぶし",
+        "amount": "適量"
+      },
+      {
+        "name": "青のり",
+        "amount": "適量"
+      },
+      {
+        "name": "紅生姜",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "耐熱容器にMIX野菜、豚バラ肉、麺の順に重ねて入れる",
+      "[A]を混ぜ合わせてから全体に回しかける",
+      "ラップをかけて電子レンジで加熱する",
+      "全体をよく混ぜ合わせて器に盛り、かつおぶし、青のり、紅生姜をトッピングする"
+    ],
+    "tips": "ラードを加えることでレンジ調理でもコクと旨味がしっかりと出ます",
+    "emoji": "🍜",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
     "id": "yt_TFs43Ppg3Yo",
     "date": "2026-12-26",
     "source": "YouTube",
