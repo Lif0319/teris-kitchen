@@ -1,5 +1,141 @@
 [
   {
+    "id": "yt_8ZQq-eLD_EM",
+    "date": "2026-12-28",
+    "source": "YouTube",
+    "title": "タッパープリン",
+    "desc": "材料4つで混ぜて冷やすだけのなめらかプリン",
+    "category": "スイーツ",
+    "time": 180,
+    "image_url": "https://i.ytimg.com/vi/8ZQq-eLD_EM/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=8ZQq-eLD_EM",
+    "source_url": "https://www.youtube.com/watch?v=8ZQq-eLD_EM",
+    "ingredients": [
+      {
+        "name": "牛乳",
+        "amount": "400ml"
+      },
+      {
+        "name": "砂糖",
+        "amount": "大さじ4"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "粉ゼラチン",
+        "amount": "10g"
+      }
+    ],
+    "steps": [
+      "ボウルに牛乳、砂糖、卵を入れてよく混ぜ合わせる",
+      "ふやかしたゼラチンを加えてさらに混ぜる",
+      "タッパーなどの容器に流し入れる",
+      "冷蔵庫で固まるまでしっかり冷やす"
+    ],
+    "tips": "容器に流し入れる前に一度濾すと、よりなめらかな口当たりになります。",
+    "emoji": "🍮",
+    "tags": [
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_MLNvr24LSZY",
+    "date": "2026-12-28",
+    "source": "YouTube",
+    "title": "無限ピーマン",
+    "desc": "ピーマンとツナをレンジで加熱し和えるだけのお手軽副菜",
+    "category": "副菜",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/MLNvr24LSZY/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=MLNvr24LSZY",
+    "source_url": "https://www.youtube.com/watch?v=MLNvr24LSZY",
+    "ingredients": [
+      {
+        "name": "ピーマン",
+        "amount": "4個"
+      },
+      {
+        "name": "ツナ缶",
+        "amount": "1缶"
+      },
+      {
+        "name": "[A] 鶏ガラスープの素",
+        "amount": "小さじ1/2"
+      },
+      {
+        "name": "[A] ごま油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 塩コショウ",
+        "amount": "少々"
+      }
+    ],
+    "steps": [
+      "ピーマンは細切りにする",
+      "耐熱容器にピーマンと油を切ったツナを入れる",
+      "[A]を加えて全体を混ぜ合わせる",
+      "ふんわりとラップをかけて電子レンジで加熱する"
+    ],
+    "tips": "加熱後はよく混ぜ合わせることで味がしっかりと馴染みます",
+    "emoji": "🫑",
+    "tags": [
+      "レンジだけ",
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_G3Tr-00Gl3Y",
+    "date": "2026-12-28",
+    "source": "YouTube",
+    "title": "レタスと海苔のナムル",
+    "desc": "レンジで簡単に作れるレタスと海苔のナムル",
+    "category": "副菜",
+    "time": 3,
+    "image_url": "https://i.ytimg.com/vi/G3Tr-00Gl3Y/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=G3Tr-00Gl3Y",
+    "source_url": "https://www.youtube.com/watch?v=G3Tr-00Gl3Y",
+    "ingredients": [
+      {
+        "name": "レタス",
+        "amount": "1玉"
+      },
+      {
+        "name": "[A] にんにくすりおろし",
+        "amount": "1/2かけ"
+      },
+      {
+        "name": "[A] しょうゆ",
+        "amount": "大さじ1〜"
+      },
+      {
+        "name": "[A] ごま油",
+        "amount": "大さじ1〜"
+      },
+      {
+        "name": "焼きのり",
+        "amount": "2枚"
+      },
+      {
+        "name": "白いりごま",
+        "amount": "大さじ1/2"
+      }
+    ],
+    "steps": [
+      "レタスを一口大にちぎって耐熱容器に入れ、レンジで加熱する",
+      "[A]を混ぜ合わせておく",
+      "水気を切ったレタスにちぎった焼きのりと[A]を加えて和える",
+      "仕上げに白いりごまを振る"
+    ],
+    "tips": "味を見ながら醤油とごま油の量を調整してください",
+    "emoji": "🥬",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
     "id": "yt_nsFvYc9jhZ0",
     "date": "2026-12-27",
     "source": "YouTube",
