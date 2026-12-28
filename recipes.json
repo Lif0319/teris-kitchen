@@ -1,5 +1,128 @@
 [
   {
+    "id": "yt_dgt1s4GgOeM",
+    "date": "2026-12-29",
+    "source": "YouTube",
+    "title": "鶏むねチャーシュー",
+    "desc": "レンジ加熱で簡単に作れるジューシーな鶏むね肉のチャーシュー",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/dgt1s4GgOeM/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=dgt1s4GgOeM",
+    "source_url": "https://www.youtube.com/watch?v=dgt1s4GgOeM",
+    "ingredients": [
+      {
+        "name": "鶏むね肉",
+        "amount": "1枚(400g)"
+      },
+      {
+        "name": "[A] 砂糖",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 濃口醤油",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] みりん",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 料理酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] オイスターソース",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] おろし生姜",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] おろしにんにく",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "耐熱容器に[A]を合わせてよく混ぜ合わせる",
+      "鶏むね肉の皮目を下にしてタレに入れ、ふんわりとラップをかける",
+      "電子レンジで加熱し、中まで火を通したらそのまま粗熱を取る",
+      "食べやすい厚さにスライスして器に盛り付ける"
+    ],
+    "tips": "レンジ加熱後はしばらく放置して余熱で火を通すと、しっとり柔らかく仕上がります",
+    "emoji": "🍖",
+    "tags": [
+      "レンジだけ",
+      "火を使わない"
+    ]
+  },
+  {
+    "id": "yt_h-CamVhGWmk",
+    "date": "2026-12-29",
+    "source": "YouTube",
+    "title": "高野豆腐とピーマンの鶏ガラごま和え",
+    "desc": "高野豆腐とピーマンをレンジで手軽に作れる風味豊かなごま和え",
+    "category": "副菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/h-CamVhGWmk/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=h-CamVhGWmk",
+    "source_url": "https://www.youtube.com/watch?v=h-CamVhGWmk",
+    "ingredients": [
+      {
+        "name": "高野豆腐",
+        "amount": "3〜4個"
+      },
+      {
+        "name": "ピーマン",
+        "amount": "3〜4個"
+      },
+      {
+        "name": "いりごま",
+        "amount": "大さじ1強"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 酢",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] 太白ごま油",
+        "amount": "大さじ1/2"
+      },
+      {
+        "name": "[A] 鶏ガラスープの素",
+        "amount": "小さじ1強"
+      },
+      {
+        "name": "[A] てんさい糖",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] しょうがチューブ",
+        "amount": "適量"
+      },
+      {
+        "name": "[A] にんにくチューブ",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "高野豆腐を水で戻し、水気をしっかり絞って細切りにし、ピーマンも細切りにする",
+      "耐熱容器に入れたピーマンにラップをして電子レンジで加熱し、水気を拭き取る",
+      "耐熱容器に細切りした高野豆腐と[A]を入れてよく和える",
+      "いりごまを加えてさっと混ぜ合わせる"
+    ],
+    "tips": "高野豆腐の水気はしっかり絞ることで味がしっかり馴染みます",
+    "emoji": "🥗",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
     "id": "yt_8ZQq-eLD_EM",
     "date": "2026-12-28",
     "source": "YouTube",
