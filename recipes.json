@@ -1,5 +1,90 @@
 [
   {
+    "id": "yt_fJxBVMDeqGE",
+    "date": "2026-12-30",
+    "source": "YouTube",
+    "title": "サッポロ一番塩ラーメンアレンジ",
+    "desc": "火も包丁も使わず簡単に作れる絶品塩ラーメンアレンジ",
+    "category": "ご飯・麺",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/fJxBVMDeqGE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=fJxBVMDeqGE",
+    "source_url": "https://www.youtube.com/watch?v=fJxBVMDeqGE",
+    "ingredients": [
+      {
+        "name": "サッポロ一番塩ラーメン",
+        "amount": "1袋"
+      },
+      {
+        "name": "酒",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "カニカマ",
+        "amount": "3本"
+      },
+      {
+        "name": "卵",
+        "amount": "1個"
+      },
+      {
+        "name": "小ネギ",
+        "amount": "適量"
+      },
+      {
+        "name": "黒胡椒",
+        "amount": "好みで"
+      }
+    ],
+    "steps": [
+      "耐熱容器にインスタントラーメンを入れ、酒と水を加えて加熱する",
+      "ほぐしたカニカマと卵を加える",
+      "付属のスープを加えて混ぜ合わせる",
+      "小ネギと黒胡椒をちらす"
+    ],
+    "tips": "麺は茹でずに耐熱容器と電子レンジを活用することで非常に手軽に作れます。粉チーズやパセリのトッピングもよく合います。",
+    "emoji": "🍜",
+    "tags": [
+      "レンジだけ"
+    ]
+  },
+  {
+    "id": "yt_4JdPqRmwsq4",
+    "date": "2026-12-30",
+    "source": "YouTube",
+    "title": "油揚げの煮物",
+    "desc": "副菜やおつまみにぴったりな油揚げの常備菜",
+    "category": "副菜",
+    "time": 7,
+    "image_url": "https://i.ytimg.com/vi/4JdPqRmwsq4/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=4JdPqRmwsq4",
+    "source_url": "https://www.youtube.com/watch?v=4JdPqRmwsq4",
+    "ingredients": [
+      {
+        "name": "油揚げ",
+        "amount": "4枚"
+      },
+      {
+        "name": "[A] めんつゆ",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "300ml"
+      }
+    ],
+    "steps": [
+      "油揚げの油分を拭き取り三角にカットしてフライパンに入れる",
+      "[A]を加えて沸騰させる",
+      "弱火で5分煮込む"
+    ],
+    "tips": "油揚げの油分をしっかり拭き取ることで味しみが良くなり口当たりも良くなります",
+    "emoji": "🍲",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_dgt1s4GgOeM",
     "date": "2026-12-29",
     "source": "YouTube",
