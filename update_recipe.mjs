@@ -21,6 +21,19 @@ import {
 } from "./scripts/sheets_sync.mjs";
 
 const RECIPES_PATH = path.resolve("./recipes.json");
+const NG_LIST_PATH = path.resolve("./scripts/ng_list.json");
+
+async function loadNgList() {
+  try {
+    const raw = JSON.parse(await fs.readFile(NG_LIST_PATH, "utf-8"));
+    return {
+      videoIds: new Set(Array.isArray(raw?.videoIds) ? raw.videoIds : []),
+      channelIds: new Set(Array.isArray(raw?.channelIds) ? raw.channelIds : []),
+    };
+  } catch {
+    return { videoIds: new Set(), channelIds: new Set() };
+  }
+}
 
 function getTodayJst() {
   const now = new Date();
@@ -90,23 +103,24 @@ async function main() {
   const logs = [];
   let sheetsToken = null;
 
-  // 1. 既存レシピの読み込み（Sheets連携成功時は台帳をマスター＝正として同期）
-  let baseRecipes = await loadLocalRecipes();
+  // 1. 既存レシピの読み込み（recipes.jsonを完全な正とし、台帳IDは再取得防止にのみ利用）
+  const ngList = await loadNgList();
+  let baseRecipes = (await loadLocalRecipes()).filter(
+    (r) => r && r.source !== "TheMealDB" && !ngList.videoIds.has(r.id)
+  );
+  const ledgerOnlyIds = new Set();
+  const ledgerOnlyUrls = new Set();
   let sheetsReadOk = false;
   if (isSheetsConfigured()) {
     try {
       const ledger = await readLedgerRecipes();
       sheetsToken = ledger.token;
       sheetsReadOk = true;
-      if (ledger.recipes.length > 0) {
-        // recipes.json（[A]表記等のローカル整備済み）を正として維持し、Sheetsにのみ存在するIDを補完
-        const localMap = new Map(baseRecipes.map((r) => [r.id, r]));
-        for (const lr of ledger.recipes) {
-          if (lr?.id && !localMap.has(lr.id)) localMap.set(lr.id, lr);
-        }
-        baseRecipes = deduplicateRecipes(Array.from(localMap.values()));
+      for (const lr of ledger.recipes) {
+        if (lr?.id) ledgerOnlyIds.add(lr.id);
+        if (lr?.source_url) ledgerOnlyUrls.add(lr.source_url);
       }
-      console.log(`Google Sheets 台帳読み込み: ${ledger.recipes.length}件`);
+      console.log(`Google Sheets 台帳読み込み: ${ledger.recipes.length}件（ローカル優先・書き戻し無効）`);
     } catch (err) {
       console.error("Sheets 読み込み失敗（ローカルのみで継続）:", err.message);
       logs.push({
@@ -119,8 +133,15 @@ async function main() {
     }
   }
 
-  const existingIds = new Set(baseRecipes.map((r) => r.id));
-  const existingUrls = new Set(baseRecipes.map((r) => r.source_url).filter(Boolean));
+  const existingIds = new Set([
+    ...baseRecipes.map((r) => r.id),
+    ...ledgerOnlyIds,
+    ...ngList.videoIds,
+  ]);
+  const existingUrls = new Set([
+    ...baseRecipes.map((r) => r.source_url).filter(Boolean),
+    ...ledgerOnlyUrls,
+  ]);
   const existingTitles = baseRecipes.map((r) => r.title).filter(Boolean);
   const newlyAdded = [];
 

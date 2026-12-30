@@ -118,6 +118,51 @@
     return text.trim();
   }
 
+  function isIngredientInFridge(ingNorm, fridgeList = state.fridgeItems) {
+    if (!ingNorm || !Array.isArray(fridgeList) || fridgeList.length === 0) return false;
+    return fridgeList.some(
+      (f) => f && f.normKey && (ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm))
+    );
+  }
+
+  function recipeMatchesFridgeItem(recipe, fridgeItem) {
+    if (!fridgeItem?.normKey) return false;
+    return recipe.ingredients.some((ing) => {
+      const ingNorm = ing._norm ?? normalizeText(ing.name);
+      return ingNorm && (ingNorm.includes(fridgeItem.normKey) || fridgeItem.normKey.includes(ingNorm));
+    });
+  }
+
+  function normalizeWeekPlanEntry(d) {
+    if (!d || typeof d !== "object" || typeof d.day !== "string") return null;
+    const extractId = (val, explicitId) => {
+      if (typeof explicitId === "string" && explicitId.trim()) return explicitId.trim();
+      if (typeof val === "string" && val.trim()) return val.trim();
+      if (val && typeof val === "object" && typeof val.id === "string" && val.id.trim()) {
+        return val.id.trim();
+      }
+      return "";
+    };
+    const mainId = extractId(d.main, d.mainId);
+    const sideId = extractId(d.side, d.sideId);
+    if (!mainId && !sideId) return null;
+    return {
+      day: d.day,
+      skipped: Boolean(d.skipped),
+      mainId,
+      sideId,
+      mainCooked: Boolean(d.mainCooked),
+      sideCooked: Boolean(d.sideCooked),
+      mainConsumedCount: Math.max(0, Math.floor(Number(d.mainConsumedCount) || 0)),
+      sideConsumedCount: Math.max(0, Math.floor(Number(d.sideConsumedCount) || 0)),
+    };
+  }
+
+  function resolveWeekRecipe(recipeId) {
+    if (!recipeId) return null;
+    return state.allRecipes.find((r) => r.id === recipeId) || null;
+  }
+
   // 今日の日付 (JST YYYY-MM-DD)
   function getTodayJst() {
     const now = new Date();
@@ -317,9 +362,10 @@
       : [],
     currentModalRecipeId: null,
     currentServings: 2,
-    weekPlan: Array.isArray(safeStorage.get(STORAGE_KEYS.WEEK_PLAN, []))
-      ? safeStorage.get(STORAGE_KEYS.WEEK_PLAN, [])
-      : [],
+    weekPlan: (() => {
+      const raw = safeStorage.get(STORAGE_KEYS.WEEK_PLAN, []);
+      return Array.isArray(raw) ? raw.map(normalizeWeekPlanEntry).filter(Boolean) : [];
+    })(),
     collapsedAisles: new Set(),
     hideCheckedShopping: false,
     shoppingLargeMode: Boolean(safeStorage.get(STORAGE_KEYS.SHOPPING_LARGE, false)),
@@ -329,12 +375,23 @@
         return Array.isArray(raw) ? raw.map((id) => String(id)) : [];
       })()
     ),
-    cookStats: safeStorage.get(STORAGE_KEYS.COOK_STATS, null) || {
-      totalCooked: 0,
-      totalConsumed: 0,
-      weekKey: "",
-      weekCooked: 0,
-    },
+    cookStats: (() => {
+      const raw = safeStorage.get(STORAGE_KEYS.COOK_STATS, null);
+      if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+        return {
+          totalCooked: Math.max(0, Number(raw.totalCooked) || 0),
+          totalConsumed: Math.max(0, Number(raw.totalConsumed) || 0),
+          weekKey: typeof raw.weekKey === "string" ? raw.weekKey : "",
+          weekCooked: Math.max(0, Number(raw.weekCooked) || 0),
+        };
+      }
+      return {
+        totalCooked: 0,
+        totalConsumed: 0,
+        weekKey: "",
+        weekCooked: 0,
+      };
+    })(),
     recipeCookCounts: (() => {
       const raw = safeStorage.get(STORAGE_KEYS.RECIPE_COOK_COUNTS, null);
       return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
@@ -364,6 +421,7 @@
     viewFridge: document.getElementById("view-fridge"),
     viewGacha: document.getElementById("view-gacha"),
 
+    searchPanel: document.querySelector(".search-panel"),
     searchInput: document.getElementById("search-input"),
     clearFiltersBtn: document.getElementById("clear-filters-btn"),
     categoryChips: document.querySelectorAll(".category-scroll .chip"),
@@ -444,6 +502,7 @@
   };
 
   let toastTimer = null;
+  let searchDebounceTimer = null;
   function showToast(message, undoOpts = null) {
     if (!els.toast) return;
     els.toast.innerHTML = "";
@@ -452,11 +511,14 @@
     els.toast.appendChild(msgSpan);
 
     if (undoOpts && typeof undoOpts.onUndo === "function") {
+      let undone = false;
       const undoBtn = document.createElement("button");
       undoBtn.type = "button";
       undoBtn.className = "toast-undo-btn";
       undoBtn.textContent = undoOpts.label || "元に戻す";
       undoBtn.addEventListener("click", () => {
+        if (undone) return;
+        undone = true;
         clearTimeout(toastTimer);
         els.toast.hidden = true;
         undoOpts.onUndo();
@@ -596,7 +658,11 @@
         seenIds.add(id);
         if (sourceUrl) seenUrls.add(sourceUrl);
 
-        const ingredients = parseIngredients(raw.ingredients);
+        const ingredients = parseIngredients(raw.ingredients).map((ing) => ({
+          ...ing,
+          _norm: normalizeText(ing.name),
+          _aisle: categorizeIngredient(ing.name),
+        }));
         const steps = parseSteps(raw.steps);
         const tags = parseTags(raw.tags);
         const timeNum = Number(raw.time);
@@ -654,6 +720,9 @@
 
       state.loading = false;
       renderRecipesView();
+      if (state.activeView === "gacha" && state.weekPlan.length > 0) {
+        renderWeekPlan();
+      }
     } catch (err) {
       state.loading = false;
       state.loadError = err?.message || "レシピデータの読み込みに失敗しました";
@@ -663,16 +732,13 @@
 
   function getMissingNonSeasonings(recipe) {
     const nonSeasonings = recipe.ingredients.filter(
-      (ing) => categorizeIngredient(ing.name) !== "調味料"
+      (ing) => (ing._aisle ?? categorizeIngredient(ing.name)) !== "調味料"
     );
     if (nonSeasonings.length === 0) return null;
     if (state.fridgeItems.length === 0) return nonSeasonings;
-    return nonSeasonings.filter((ing) => {
-      const ingNorm = normalizeText(ing.name);
-      return !state.fridgeItems.some(
-        (f) => ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm)
-      );
-    });
+    return nonSeasonings.filter(
+      (ing) => !isIngredientInFridge(ing._norm ?? normalizeText(ing.name))
+    );
   }
 
   function canMakeNowWithFridge(recipe) {
@@ -699,9 +765,11 @@
       if (state.maxTime > 0 && (recipe.time <= 0 || recipe.time > state.maxTime)) {
         return false;
       }
-      for (const token of tokens) {
+      if (tokens.length > 0) {
         const noteNorm = normalizeText(state.recipeNotes[recipe.id] || "");
-        if (!recipe._searchIndex.includes(token) && !noteNorm.includes(token)) return false;
+        for (const token of tokens) {
+          if (!recipe._searchIndex.includes(token) && !noteNorm.includes(token)) return false;
+        }
       }
       if (state.memoOnlyMode && !(state.recipeNotes[recipe.id] || "").trim()) {
         return false;
@@ -715,12 +783,7 @@
         const missing = getMissingNonSeasonings(recipe);
         if (!Array.isArray(missing) || missing.length !== 1) return false;
       } else if (state.fridgeFilterMode) {
-        const hasMatch = state.fridgeItems.some((f) =>
-          recipe.ingredients.some((ing) => {
-            const ingNorm = normalizeText(ing.name);
-            return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
-          })
-        );
+        const hasMatch = state.fridgeItems.some((f) => recipeMatchesFridgeItem(recipe, f));
         if (!hasMatch) return false;
       }
       return true;
@@ -731,11 +794,7 @@
       const scoreUrgentFridge = (rec) => {
         let score = 0;
         for (const f of state.fridgeItems) {
-          const used = rec.ingredients.some((ing) => {
-            const ingNorm = normalizeText(ing.name);
-            return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
-          });
-          if (!used) continue;
+          if (!recipeMatchesFridgeItem(rec, f)) continue;
           const d = getExpiryDiffDays(f.expiry);
           score += d !== null && d <= 2 ? 10 : 1;
         }
@@ -745,12 +804,7 @@
     } else if (state.fridgeFilterMode) {
       sorted.sort((a, b) => {
         const countMatches = (rec) =>
-          state.fridgeItems.filter((f) =>
-            rec.ingredients.some((ing) => {
-              const ingNorm = normalizeText(ing.name);
-              return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
-            })
-          ).length;
+          state.fridgeItems.filter((f) => recipeMatchesFridgeItem(rec, f)).length;
         return countMatches(b) - countMatches(a);
       });
     } else if (state.sortBy === "time_asc") {
@@ -765,7 +819,11 @@
     } else if (state.sortBy === "fav_newest") {
       const favOrder = [...state.favorites];
       const rankMap = new Map(favOrder.map((id, i) => [id, i]));
-      sorted.sort((a, b) => (rankMap.get(b.id) ?? -1) - (rankMap.get(a.id) ?? -1));
+      sorted.sort(
+        (a, b) =>
+          (rankMap.get(b.id) ?? -1) - (rankMap.get(a.id) ?? -1) ||
+          b.date.localeCompare(a.date)
+      );
     } else if (state.sortBy === "fav_first") {
       sorted.sort((a, b) => {
         const fa = state.favorites.has(a.id) ? 1 : 0;
@@ -965,6 +1023,7 @@
     if (els.favoritesMiniBar) {
       const isFavView = state.activeView === "favorites";
       els.favoritesMiniBar.hidden = !isFavView;
+      els.searchPanel?.classList.toggle("is-favorites-mode", isFavView);
       if (isFavView) {
         els.favSortBtns.forEach((btn) => {
           btn.classList.toggle("is-active", btn.dataset.favSort === state.sortBy);
@@ -1303,7 +1362,7 @@
     els.modalFavBtn.setAttribute("aria-pressed", String(isFav));
 
     const linksHtml = [
-      recipe.source_url
+      recipe.source_url && recipe.source_url !== recipe.video_url
         ? `<a href="${escapeHtml(recipe.source_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 元レシピを見る</a>`
         : "",
       `<button type="button" id="modal-repeat-btn" class="btn btn-outline btn-sm${isRepeat ? " btn-repeat-active" : ""}" aria-pressed="${String(isRepeat)}">${isRepeat ? "⭐ リピ確定済" : "☆ リピ確定"}</button>`,
@@ -1360,13 +1419,11 @@
           ${recipe.ingredients
             .map((ing, idx) => {
               const scaled = scaleAmount(ing.amount, factor);
-              const normKey = normalizeText(ing.name);
+              const normKey = ing._norm ?? normalizeText(ing.name);
               const alreadyAdded = state.shoppingList.some(
                 (item) => !item.checked && item.normKey === normKey
               );
-              const inFridge = state.fridgeItems.some(
-                (f) => normKey.includes(f.normKey) || f.normKey.includes(normKey)
-              );
+              const inFridge = isIngredientInFridge(normKey);
               return `
                 <li class="ingredient-row">
                   <div class="ingredient-left">
@@ -1565,12 +1622,7 @@
         return;
       }
 
-      const matched = state.fridgeItems.filter((f) =>
-        recipe.ingredients.some((ing) => {
-          const ingNorm = normalizeText(ing.name);
-          return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
-        })
-      );
+      const matched = state.fridgeItems.filter((f) => recipeMatchesFridgeItem(recipe, f));
 
       if (matched.length === 0) {
         area.innerHTML = `<div class="cook-consume-box"><p class="cook-consume-title">このレシピと一致する冷蔵庫の食材はありませんでした</p></div>`;
@@ -1607,12 +1659,27 @@
           showToast("消す食材が選択されていません");
           return;
         }
+        const removedItems = state.fridgeItems.filter((i) => checkedIds.has(i.id));
         state.fridgeItems = state.fridgeItems.filter((i) => !checkedIds.has(i.id));
         saveFridgeItems();
-        updateCookStats(1, checkedIds.size, recipe.id);
+        updateCookStats(1, removedItems.length, recipe.id);
         if (state.activeView === "fridge") renderFridgeView();
-        area.innerHTML = `<div class="cook-consume-box"><p class="cook-consume-title">✓ ${checkedIds.size}品の食材を冷蔵庫から消しました！</p></div>`;
-        showToast(`冷蔵庫から ${checkedIds.size}品 を消費しました 🍳`);
+        if (state.activeView === "recipes" || state.activeView === "favorites") renderRecipesView();
+        if (state.currentModalRecipeId === recipe.id) renderModalContent(recipe);
+        showToast(`冷蔵庫から ${removedItems.length}品 を消費しました 🍳`, {
+          label: "元に戻す",
+          onUndo: () => {
+            const existingIds = new Set(state.fridgeItems.map((i) => i.id));
+            const toRestore = removedItems.filter((i) => !existingIds.has(i.id));
+            state.fridgeItems = [...state.fridgeItems, ...toRestore];
+            saveFridgeItems();
+            updateCookStats(-1, -removedItems.length, recipe.id);
+            if (state.activeView === "fridge") renderFridgeView();
+            if (state.activeView === "recipes" || state.activeView === "favorites") renderRecipesView();
+            if (state.currentModalRecipeId === recipe.id) renderModalContent(recipe);
+            showToast("消費を取り消して元に戻しました ↩️");
+          },
+        });
       });
     });
   }
@@ -1722,12 +1789,7 @@
         const targetFridge = urgentList.length > 0 ? urgentList : state.fridgeItems;
         const scored = pool
           .map((r) => {
-            const hits = targetFridge.filter((f) =>
-              r.ingredients.some((ing) => {
-                const ingNorm = normalizeText(ing.name);
-                return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
-              })
-            ).length;
+            const hits = targetFridge.filter((f) => recipeMatchesFridgeItem(r, f)).length;
             return { recipe: r, hits };
           })
           .filter((x) => x.hits > 0)
@@ -1798,12 +1860,7 @@
       const target = urgentList.length > 0 ? urgentList : state.fridgeItems;
       return [...pool].sort((a, b) => {
         const score = (rec) =>
-          target.filter((f) =>
-            rec.ingredients.some((ing) => {
-              const ingNorm = normalizeText(ing.name);
-              return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
-            })
-          ).length;
+          target.filter((f) => recipeMatchesFridgeItem(rec, f)).length;
         return score(b) - score(a) || Math.random() - 0.5;
       });
     }
@@ -1832,8 +1889,12 @@
     state.weekPlan = days.map((day) => ({
       day,
       skipped: false,
-      main: pickUnique(mainPool),
-      side: pickUnique(sidePool),
+      mainId: pickUnique(mainPool)?.id || "",
+      sideId: pickUnique(sidePool)?.id || "",
+      mainCooked: false,
+      sideCooked: false,
+      mainConsumedCount: 0,
+      sideConsumedCount: 0,
     }));
     saveWeekPlan();
     renderWeekPlan();
@@ -1842,17 +1903,20 @@
   function rerollWeekSlot(dayIndex, role) {
     const entry = state.weekPlan[dayIndex];
     if (!entry) return;
+    const idKey = `${role}Id`;
     const pool = getWeekSlotPool(role === "main" ? "主菜" : "副菜");
-    const currentId = entry[role]?.id;
+    const currentId = entry[idKey];
     const usedIds = new Set(
-      state.weekPlan.flatMap((d) => [d.main?.id, d.side?.id]).filter(Boolean)
+      state.weekPlan.flatMap((d) => [d.mainId, d.sideId]).filter(Boolean)
     );
     const candidates = pool.filter((r) => r.id !== currentId && !usedIds.has(r.id));
     const fallback = pool.filter((r) => r.id !== currentId);
     const pickFrom = candidates.length > 0 ? candidates : fallback.length > 0 ? fallback : pool;
     const next = pickFrom[Math.floor(Math.random() * pickFrom.length)];
     if (next) {
-      entry[role] = next;
+      entry[idKey] = next.id;
+      entry[`${role}Cooked`] = false;
+      entry[`${role}ConsumedCount`] = 0;
       saveWeekPlan();
       renderWeekPlan();
       showToast(`${entry.day}の${role === "main" ? "主菜" : "副菜"}を入れ替えました 🔄`);
@@ -1917,14 +1981,18 @@
   function cookWeekSlot(dayIndex, role) {
     const entry = state.weekPlan[dayIndex];
     if (!entry) return;
-    const rec = entry[role];
+    const rec = resolveWeekRecipe(entry[`${role}Id`]);
     if (!rec) return;
 
     const cookedKey = `${role}Cooked`;
+    const consumedKey = `${role}ConsumedCount`;
     const prevCooked = Boolean(entry[cookedKey]);
     if (prevCooked) {
+      const prevConsumed = Number(entry[consumedKey]) || 0;
       entry[cookedKey] = false;
+      entry[consumedKey] = 0;
       saveWeekPlan();
+      updateCookStats(-1, -prevConsumed, rec.id);
       renderWeekPlan();
       showToast(`${entry.day}の「${rec.title}」を未作成に戻しました`);
       return;
@@ -1933,10 +2001,7 @@
     const matchedItems = state.fridgeItems.filter(
       (f) =>
         categorizeIngredient(f.name) !== "調味料" &&
-        rec.ingredients.some((ing) => {
-          const ingNorm = normalizeText(ing.name);
-          return ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm);
-        })
+        recipeMatchesFridgeItem(rec, f)
     );
     const removedIds = new Set(matchedItems.map((i) => i.id));
     if (removedIds.size > 0) {
@@ -1944,6 +2009,7 @@
       saveFridgeItems();
     }
     entry[cookedKey] = true;
+    entry[consumedKey] = removedIds.size;
     saveWeekPlan();
     updateCookStats(1, removedIds.size, rec.id);
     renderWeekPlan();
@@ -1963,9 +2029,11 @@
           saveFridgeItems();
         }
         entry[cookedKey] = prevCooked;
+        entry[consumedKey] = 0;
         saveWeekPlan();
         updateCookStats(-1, -removedIds.size, rec.id);
         renderWeekPlan();
+        if (state.activeView === "fridge") renderFridgeView();
         showToast("取り消して元に戻しました ↩️");
       },
     });
@@ -1978,8 +2046,8 @@
     const usedIds = new Set(
       state.weekPlan
         .flatMap((d) => [
-          d.mainCooked ? d.main?.id : null,
-          d.sideCooked ? d.side?.id : null,
+          d.mainCooked ? d.mainId : null,
+          d.sideCooked ? d.sideId : null,
         ])
         .filter(Boolean)
     );
@@ -1995,7 +2063,7 @@
         const pickFrom = candidates.length > 0 ? candidates : pool;
         if (pickFrom.length > 0) {
           const picked = pickFrom[0];
-          d[role] = picked;
+          d[`${role}Id`] = picked.id;
           usedIds.add(picked.id);
           changed++;
         }
@@ -2039,18 +2107,17 @@
       for (const d of state.weekPlan) {
         if (d.skipped) continue;
         activeDays++;
-        for (const rec of [d.main, d.side]) {
+        for (const rec of [resolveWeekRecipe(d.mainId), resolveWeekRecipe(d.sideId)]) {
           if (!rec) continue;
           for (const ing of rec.ingredients) {
-            if (excludeFridge && state.fridgeItems.length > 0 && categorizeIngredient(ing.name) !== "調味料") {
-              const ingNorm = normalizeText(ing.name);
-              const inFridge = state.fridgeItems.some(
-                (f) => ingNorm.includes(f.normKey) || f.normKey.includes(ingNorm)
-              );
-              if (inFridge) {
-                skippedCount++;
-                continue;
-              }
+            if (
+              excludeFridge &&
+              state.fridgeItems.length > 0 &&
+              (ing._aisle ?? categorizeIngredient(ing.name)) !== "調味料" &&
+              isIngredientInFridge(ing._norm ?? normalizeText(ing.name))
+            ) {
+              skippedCount++;
+              continue;
             }
             addToShoppingList(ing.name, ing.amount, rec.title);
             addedCount++;
@@ -2073,8 +2140,10 @@
           lines.push(`・${d.day}：お休み（外食など）`);
           continue;
         }
-        const m = d.main ? `${d.mainCooked ? "✓" : ""}主菜「${d.main.title}」` : "";
-        const s = d.side ? `${d.sideCooked ? "✓" : ""}副菜「${d.side.title}」` : "";
+        const mRec = resolveWeekRecipe(d.mainId);
+        const sRec = resolveWeekRecipe(d.sideId);
+        const m = mRec ? `${d.mainCooked ? "✓" : ""}主菜「${mRec.title}」` : "";
+        const s = sRec ? `${d.sideCooked ? "✓" : ""}副菜「${sRec.title}」` : "";
         lines.push(`・${d.day}：${[m, s].filter(Boolean).join(" ／ ")}`);
       }
       const text = lines.join("\n");
@@ -2115,7 +2184,9 @@
       (acc, d) =>
         d.skipped
           ? acc
-          : acc + (d.main && !d.mainCooked ? 1 : 0) + (d.side && !d.sideCooked ? 1 : 0),
+          : acc +
+            (resolveWeekRecipe(d.mainId) && !d.mainCooked ? 1 : 0) +
+            (resolveWeekRecipe(d.sideId) && !d.sideCooked ? 1 : 0),
       0
     );
     if (remainingSlots > 0 && state.fridgeItems.length > 0) {
@@ -2189,7 +2260,7 @@
         ["main", "主菜"],
         ["side", "副菜"],
       ]) {
-        const rec = d[role];
+        const rec = resolveWeekRecipe(d[`${role}Id`]);
         if (!rec) continue;
         const isCooked = Boolean(d[`${role}Cooked`]);
         const slotEl = document.createElement("div");
@@ -2309,9 +2380,13 @@
   function searchRecipesByIngredient(ingredientName) {
     const clean = String(ingredientName ?? "").trim();
     if (!clean) return;
+    clearTimeout(searchDebounceTimer);
     state.fridgeFilterMode = false;
     state.exactFridgeMode = false;
     state.oneMoreFridgeMode = false;
+    state.memoOnlyMode = false;
+    state.repeatOnlyMode = false;
+    state.maxTime = 0;
     state.category = "すべて";
     state.selectedTags.clear();
     state.searchQuery = clean;
@@ -2322,6 +2397,9 @@
       c.setAttribute("aria-selected", String(active));
     });
     els.utensilChips.forEach((c) => c.classList.remove("is-active"));
+    els.timeChips.forEach((c) => c.classList.remove("is-active"));
+    els.memoOnlyChip?.classList.remove("is-active");
+    els.repeatOnlyChip?.classList.remove("is-active");
     switchView("recipes");
     showToast(`「${clean}」を使うレシピを表示中 🔍`);
   }
@@ -2543,9 +2621,7 @@
       saveFridgeItems();
     }
     if (Array.isArray(parsed.weekPlan)) {
-      state.weekPlan = parsed.weekPlan.filter(
-        (d) => d && typeof d.day === "string" && (d.main || d.side)
-      );
+      state.weekPlan = parsed.weekPlan.map(normalizeWeekPlanEntry).filter(Boolean);
       saveWeekPlan();
     }
     if (parsed.cookStats && typeof parsed.cookStats === "object" && !Array.isArray(parsed.cookStats)) {
@@ -2581,6 +2657,8 @@
       saveRecipeCookCounts();
     }
 
+    updateBadges();
+    renderBackupSummary();
     renderFridgeView();
     if (state.activeView === "shopping") renderShoppingList();
     if (state.activeView === "gacha") renderWeekPlan();
@@ -2617,6 +2695,7 @@
   }
 
   function clearFilters() {
+    clearTimeout(searchDebounceTimer);
     state.searchQuery = "";
     state.category = "すべて";
     state.selectedTags.clear();
@@ -2638,6 +2717,8 @@
     els.timeChips.forEach((c) => c.classList.remove("is-active"));
     els.exactFridgeChip?.classList.remove("is-active");
     els.oneMoreFridgeChip?.classList.remove("is-active");
+    els.memoOnlyChip?.classList.remove("is-active");
+    els.repeatOnlyChip?.classList.remove("is-active");
     renderRecipesView();
   }
 
@@ -2647,7 +2728,6 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    let searchDebounceTimer = null;
     els.searchInput.addEventListener("input", (e) => {
       const val = e.target.value;
       clearTimeout(searchDebounceTimer);
@@ -2694,12 +2774,6 @@
         return;
       }
       state.exactFridgeMode = !state.exactFridgeMode;
-      if (state.memoOnlyMode && !(state.recipeNotes[recipe.id] || "").trim()) {
-        return false;
-      }
-      if (state.repeatOnlyMode && !state.repeatRecipes.has(recipe.id)) {
-        return false;
-      }
       if (state.exactFridgeMode) {
         state.oneMoreFridgeMode = false;
         state.fridgeFilterMode = false;
@@ -2903,9 +2977,8 @@
         showToast("まず冷蔵庫に食材を追加してください");
         return;
       }
+      clearFilters();
       state.exactFridgeMode = true;
-      state.oneMoreFridgeMode = false;
-      state.fridgeFilterMode = false;
       switchView("recipes");
       showToast("冷蔵庫の食材だけで作れるレシピを表示中 ✨");
     });
@@ -2915,8 +2988,7 @@
         showToast("まず冷蔵庫に食材を追加してください");
         return;
       }
-      state.exactFridgeMode = false;
-      state.oneMoreFridgeMode = false;
+      clearFilters();
       state.fridgeFilterMode = true;
       switchView("recipes");
       showToast("冷蔵庫の食材で作れるレシピを表示中 🍳");

@@ -1,4 +1,4 @@
-const CACHE_NAME = "teris-kitchen-v1";
+const CACHE_NAME = "teris-kitchen-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -35,15 +35,18 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isRecipesJson = url.pathname.endsWith("/recipes.json");
+  const cacheKey = isRecipesJson ? new Request(`${url.origin}${url.pathname}`) : req;
+
   event.respondWith(
     fetch(req)
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+          caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy)).catch(() => {});
         }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }))
+      .catch(() => caches.match(cacheKey, { ignoreSearch: true }))
   );
 });

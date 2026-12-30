@@ -16,7 +16,20 @@ import {
 } from "./sheets_sync.mjs";
 
 const RECIPES_PATH = path.resolve("./recipes.json");
+const NG_LIST_PATH = path.resolve("./scripts/ng_list.json");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function loadNgList() {
+  try {
+    const raw = JSON.parse(await fs.readFile(NG_LIST_PATH, "utf-8"));
+    return {
+      videoIds: new Set(Array.isArray(raw?.videoIds) ? raw.videoIds : []),
+      channelIds: new Set(Array.isArray(raw?.channelIds) ? raw.channelIds : []),
+    };
+  } catch {
+    return { videoIds: new Set(), channelIds: new Set() };
+  }
+}
 
 const YT_QUERIES = [
   "クラシル 豚肉 簡単 レシピ",
@@ -102,32 +115,40 @@ async function main() {
   }
 
   const today = getTodayJst();
+  const ngList = await loadNgList();
   let base = [];
   try {
     base = JSON.parse(await fs.readFile(RECIPES_PATH, "utf-8"));
   } catch {
     base = [];
   }
+  base = base.filter((r) => r && r.source !== "TheMealDB" && !ngList.videoIds.has(r.id));
 
+  const ledgerOnlyIds = new Set();
+  const ledgerOnlyUrls = new Set();
   let sheetsToken = null;
   if (isSheetsConfigured()) {
     try {
       const ledger = await readLedgerRecipes();
       sheetsToken = ledger.token;
-      if (ledger.recipes.length > 0) {
-        const localMap = new Map(base.map((r) => [r.id, r]));
-        for (const lr of ledger.recipes) {
-          if (!localMap.has(lr.id)) localMap.set(lr.id, lr);
-        }
-        base = Array.from(localMap.values());
+      for (const lr of ledger.recipes) {
+        if (lr?.id) ledgerOnlyIds.add(lr.id);
+        if (lr?.source_url) ledgerOnlyUrls.add(lr.source_url);
       }
     } catch (err) {
       console.warn("Sheets 読み込み失敗:", err.message);
     }
   }
 
-  const seenIds = new Set(base.map((r) => r.id));
-  const seenUrls = new Set(base.map((r) => r.source_url).filter(Boolean));
+  const seenIds = new Set([
+    ...base.map((r) => r.id),
+    ...ledgerOnlyIds,
+    ...ngList.videoIds,
+  ]);
+  const seenUrls = new Set([
+    ...base.map((r) => r.source_url).filter(Boolean),
+    ...ledgerOnlyUrls,
+  ]);
   const seenTitles = base.map((r) => r.title).filter(Boolean);
   const rawPool = [];
 
