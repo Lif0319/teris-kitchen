@@ -1,5 +1,131 @@
 [
   {
+    "id": "yt_MiyXAas6k10",
+    "date": "2026-12-31",
+    "source": "YouTube",
+    "title": "ザクホク無限かぼちゃ",
+    "desc": "旬のかぼちゃを使ったザクホク食感が楽しめる神おかず",
+    "category": "副菜",
+    "time": 15,
+    "image_url": "https://i.ytimg.com/vi/MiyXAas6k10/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=MiyXAas6k10",
+    "source_url": "https://www.youtube.com/watch?v=MiyXAas6k10",
+    "ingredients": [
+      {
+        "name": "かぼちゃ",
+        "amount": "正味200g"
+      },
+      {
+        "name": "[A] 薄力粉",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 黒いりごま",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 塩",
+        "amount": "小さじ1/6"
+      },
+      {
+        "name": "[A] マヨネーズ",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "大さじ3"
+      }
+    ],
+    "steps": [
+      "かぼちゃは一口大の食べやすい大きさに切る",
+      "ボウルに[A]を合わせてよく混ぜ合わせる",
+      "切ったかぼちゃを衣にくぐらせる",
+      "フライパンに少量の油を熱し、揚げ焼きにする"
+    ],
+    "tips": "衣をしっかりとまぶして揚げ焼きにするとザクザクの食感に仕上がります",
+    "emoji": "🎃",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_GRP3R4ZY_54",
+    "date": "2026-12-31",
+    "source": "YouTube",
+    "title": "奇跡のツナたま丼",
+    "desc": "ツナ缶と卵だけで作れる中華風の絶品まかない丼",
+    "category": "ご飯・麺",
+    "time": 5,
+    "image_url": "https://i.ytimg.com/vi/GRP3R4ZY_54/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=GRP3R4ZY_54",
+    "source_url": "https://www.youtube.com/watch?v=GRP3R4ZY_54",
+    "ingredients": [
+      {
+        "name": "ツナ缶",
+        "amount": "1缶"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "味塩コショウ",
+        "amount": "少々"
+      },
+      {
+        "name": "オイスターソース",
+        "amount": "少々"
+      },
+      {
+        "name": "米油",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "[A] めんつゆ2倍濃縮",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "大さじ3"
+      },
+      {
+        "name": "[A] 料理酒",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[B] 片栗粉",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[B] 水",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "ごま油",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "ごはん",
+        "amount": "適量"
+      }
+    ],
+    "steps": [
+      "ボウルに卵を割りほぐし、ツナ缶、味塩コショウ、オイスターソースを加えて混ぜ合わせる",
+      "フライパンに米油を熱し、卵液を流し入れて半熟状の炒り卵を作り、ごはんを盛った丼にのせる",
+      "フライパンに[A]を合わせて火にかけて沸騰させ、[B]の水溶き片栗粉をとろみがつくまで混ぜながら加える",
+      "仕上げにごま油を回し入れ、あんをごはんと卵にかける"
+    ],
+    "tips": "卵は火を通しすぎず、半熟状でふんわりと仕上げると美味しくなります。",
+    "emoji": "丼",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_fJxBVMDeqGE",
     "date": "2026-12-30",
     "source": "YouTube",
