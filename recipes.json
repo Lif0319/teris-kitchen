@@ -1,5 +1,70 @@
 [
   {
+    "id": "yt_9Y0_sDAiq74",
+    "date": "2027-01-01",
+    "source": "YouTube",
+    "title": "玉ねぎと卵の炒め物",
+    "desc": "甘い玉ねぎととろふわ卵の簡単おかず",
+    "category": "主菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/9Y0_sDAiq74/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=9Y0_sDAiq74",
+    "source_url": "https://www.youtube.com/watch?v=9Y0_sDAiq74",
+    "ingredients": [
+      {
+        "name": "玉ねぎ",
+        "amount": "1個(約250g)"
+      },
+      {
+        "name": "卵",
+        "amount": "2個"
+      },
+      {
+        "name": "塩",
+        "amount": "ひとつまみ"
+      },
+      {
+        "name": "小葱",
+        "amount": "少々"
+      },
+      {
+        "name": "油",
+        "amount": "小さじ1.5"
+      },
+      {
+        "name": "[A] 水",
+        "amount": "50cc"
+      },
+      {
+        "name": "[A] 鶏がらスープ",
+        "amount": "小さじ1"
+      },
+      {
+        "name": "[A] 片栗粉",
+        "amount": "少々"
+      },
+      {
+        "name": "[A] 醤油",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] オイスターソース",
+        "amount": "小さじ1"
+      }
+    ],
+    "steps": [
+      "玉ねぎは薄切りにし、卵は塩ひとつまみを加えて溶いておく",
+      "フライパンに油を熱し、玉ねぎをしんなりするまで炒める",
+      "[A]を混ぜ合わせてからフライパンに加え、とろみをつける",
+      "溶き卵を回し入れ、ふんわりと炒め合わせたら皿に盛り小葱を散らす"
+    ],
+    "tips": "片栗粉の量は入れすぎに注意し、卵は火を通しすぎずふんわり仕上げると美味しいです",
+    "emoji": "🍳",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_MiyXAas6k10",
     "date": "2026-12-31",
     "source": "YouTube",
