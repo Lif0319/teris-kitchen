@@ -1,5 +1,143 @@
 [
   {
+    "id": "yt_5Gb370t4Ezo",
+    "date": "2027-01-02",
+    "source": "YouTube",
+    "title": "長芋チーズばんばん焼き",
+    "desc": "叩いて焼くだけの簡単でおいしい長芋とチーズの絶品おつまみ",
+    "category": "副菜",
+    "time": 10,
+    "image_url": "https://i.ytimg.com/vi/5Gb370t4Ezo/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=5Gb370t4Ezo",
+    "source_url": "https://www.youtube.com/watch?v=5Gb370t4Ezo",
+    "ingredients": [
+      {
+        "name": "長芋",
+        "amount": "250g"
+      },
+      {
+        "name": "[A] 白だし",
+        "amount": "小さじ2"
+      },
+      {
+        "name": "[A] わさび",
+        "amount": "好みで"
+      },
+      {
+        "name": "シュレッドチーズ",
+        "amount": "50g"
+      },
+      {
+        "name": "小ネギ",
+        "amount": "好みで"
+      },
+      {
+        "name": "海苔",
+        "amount": "好みで"
+      }
+    ],
+    "steps": [
+      "長芋を袋に入れて叩いて潰し、[A]を加えてよく混ぜ合わせる",
+      "フライパンに広げて焼き色がつくまで焼く",
+      "裏返してシュレッドチーズをのせ、蓋をしてチーズが溶けるまで蒸し焼きにする",
+      "皿に盛り付け、小ネギと海苔をちらす"
+    ],
+    "tips": "長芋は食感が少し残るくらいに粗く叩くのがおすすめです。わさびの風味がアクセントになります。",
+    "emoji": "🧀",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_DXhZeMmGzsU",
+    "date": "2027-01-02",
+    "source": "YouTube",
+    "title": "ふわふわもちもちパン",
+    "desc": "フライパンひとつで簡単に作れるふわもち食感のちぎりパン",
+    "category": "主菜",
+    "time": 30,
+    "image_url": "https://i.ytimg.com/vi/DXhZeMmGzsU/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=DXhZeMmGzsU",
+    "source_url": "https://www.youtube.com/watch?v=DXhZeMmGzsU",
+    "ingredients": [
+      {
+        "name": "強力粉",
+        "amount": "200g"
+      },
+      {
+        "name": "水・ぬるま湯",
+        "amount": "130ml"
+      },
+      {
+        "name": "砂糖",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "塩",
+        "amount": "3g"
+      },
+      {
+        "name": "ドライイースト",
+        "amount": "3g"
+      },
+      {
+        "name": "好みの油",
+        "amount": "20g"
+      }
+    ],
+    "steps": [
+      "フライパンの中で材料をすべて混ぜ合わせて生地を作る",
+      "生地を小分けにして丸め、そのままフライパンの中に並べる",
+      "発酵させてから、フライパンでそのまま焼き上げる"
+    ],
+    "tips": "フライパンの中で生地作りから焼き上げまで完結するので洗い物が少なく済みます",
+    "emoji": "🍞",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
+    "id": "yt_1fkmJ7SxY64",
+    "date": "2027-01-02",
+    "source": "YouTube",
+    "title": "くるくるさつまいも",
+    "desc": "材料1つで簡単に作れるカリカリ食感のさつまいもスイーツ",
+    "category": "スイーツ",
+    "time": 20,
+    "image_url": "https://i.ytimg.com/vi/1fkmJ7SxY64/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=1fkmJ7SxY64",
+    "source_url": "https://www.youtube.com/watch?v=1fkmJ7SxY64",
+    "ingredients": [
+      {
+        "name": "さつまいも",
+        "amount": "1本"
+      },
+      {
+        "name": "砂糖",
+        "amount": "大さじ2"
+      },
+      {
+        "name": "水",
+        "amount": "大さじ1"
+      },
+      {
+        "name": "サラダ油",
+        "amount": "大さじ1"
+      }
+    ],
+    "steps": [
+      "さつまいもを薄切りにして千切りにする",
+      "水にさらしたあと水気をしっかり拭き取る",
+      "フライパンに油を引いてさつまいもを丸めながら並べる",
+      "弱火でじっくり加熱しカリカリになったら取り出す"
+    ],
+    "tips": "さつまいもを薄く切ることで火が通りやすくカリカリに仕上がります",
+    "emoji": "🍠",
+    "tags": [
+      "フライパンだけ"
+    ]
+  },
+  {
     "id": "yt_9Y0_sDAiq74",
     "date": "2027-01-01",
     "source": "YouTube",
